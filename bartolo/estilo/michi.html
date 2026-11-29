@@ -4,16 +4,17 @@
 <script src="lib.js"></script><script src="lib_escenas.js"></script><script src="lib_bano.js"></script><script src="lib_gatos.js"></script><script src="lib_polvora.js"></script>
 <script>
 // Short "El refugio de Michi". Tiempos PROVISIONALES: se ajustan a la voz de ElevenLabs cuando llegue.
-const S=[0,3.5,8.5,14.0,18.0,27.5,31.5,40.5,46.0,49.5];
-const DUR=58;
+const S=[0,3.5,8.5,14.0,18.0,31.0,35.0,44.0,50.0,53.5];
+const DUR=62;
 const SUBS=[
  [0.1,3.3,['Esta es Michi.','Esta noche hay alborada.']],
  [3.6,8.3,['Con el primer estallido, Michi se asustó','y buscó dónde esconderse.']],
  [8.6,13.8,['Un gato asustado se mete en cualquier hueco...','o se escapa por una ventana.']],
  [18.1,27.3,['En un cuarto interior, una caja o su guacal','con una manta que huela a casa.']],
- [27.6,31.3,['Cierra ventanas y cortinas,','y pon música suave.']],
- [31.6,40.3,['Si se esconde, déjala.','Quédate cerca y tranquilo.']],
- [46.1,49.3,['Esta alborada,','Michi está a salvo.']]];
+ [27.5,30.8,['Rocía su refugio con feromonas','felinas en spray, con anticipación.']],
+ [31.1,34.8,['Cierra ventanas y cortinas,','y pon música suave.']],
+ [35.1,43.8,['Si se esconde, déjala.','Quédate cerca y tranquilo.']],
+ [50.1,53.3,['Esta alborada,','Michi está a salvo.']]];
 const MICHI={body:'#E39A55',dark:'#B86F33',inner:'#F4C9A8',nose:'#D58877'};
 function asMichi(f){const s=Object.assign({},LILA);Object.assign(LILA,MICHI);const r=f();Object.assign(LILA,s);return r;}
 const michi=(x,y,k,o)=>asMichi(()=>lila(x,y,k,o));
@@ -105,7 +106,7 @@ function tipBG(t,title){let g=`<rect width="1080" height="1920" fill="${P.night}
 const CASA=['...XX...','..XRRX..','.XRRRRX.','XRRRRRRX','.XCCCCX.','.XCXXCX.','.XCXXCX.','.XXXXXX.'];
 function e4(t,u){let g=tipBG(t,'ANTES DE LA NOCHE');
   const p=back(seg(u,0.3,0.8));g+=`<g transform="translate(540,900) scale(${p})">${pix(-136,-136,34,CASA,{X:P.navy,R:P.terra,C:P.cream})}</g>`;
-  const q=seg(u,1.4,1.9);if(q>0){const k=back(q);g+=`<g transform="translate(540,1380) scale(${k})"><text x="0" y="0" font-family="Comic Neue" font-weight="700" font-size="88" fill="${P.cream}" text-anchor="middle">Prepárale un</text><text x="0" y="110" font-family="Comic Neue" font-weight="700" font-size="120" fill="${P.terraL}" text-anchor="middle">REFUGIO</text></g>`;}
+  const q=seg(u,1.4,1.9);if(q>0){const k=back(q);g+=`<g transform="translate(540,1380) scale(${k})"><text x="0" y="0" font-family="Comic Neue" font-weight="700" font-size="88" fill="${P.cream}" text-anchor="middle">Con anticipación,</text><text x="0" y="110" font-family="Comic Neue" font-weight="700" font-size="88" fill="${P.cream}" text-anchor="middle">arma su</text><text x="0" y="240" font-family="Comic Neue" font-weight="700" font-size="130" fill="${P.terraL}" text-anchor="middle">REFUGIO</text></g>`;}
   return g;}
 function e5(t,u){let g=cuarto(t);
   const pg=back(seg(u,1.0,1.6)),pm=seg(u,3.2,4.0);
@@ -116,9 +117,11 @@ function e5(t,u){let g=cuarto(t);
   if(pa>0)g+=`<g opacity="${pa}">${platoS(250,1700,1.0,'agua')}</g>`;
   if(pc>0)g+=`<g opacity="${pc}">${platoS(420,1730,1.0,'comida')}</g>`;
   if(pr>0)g+=`<g opacity="${pr}">${cajaArena(170,1560,0.75,{clean:true,t})}</g>`;
-  g+=etiqueta(540,780,'CUARTO INTERIOR',seg(u,0.2,0.6));
-  g+=etiqueta(560,1170,'CAJA O GUACAL',seg(u,1.6,2.0));
-  g+=etiqueta(560,1260,'MANTA DE CASA',seg(u,3.6,4.0));
+  if(u>9.4){const on=u>9.9&&u<12.4;g+=`<g transform="translate(720,1310) scale(-1.9,1.9)">${spray(0,0,1,t,on)}</g>`;}
+  g+=etiqueta(540,1170,'FEROMONAS EN SPRAY',seg(u,9.8,10.2));
+  const hid=u>9.4?0:1;g+=etiqueta(540,780,'CUARTO INTERIOR',seg(u,0.2,0.6)*hid);
+  g+=etiqueta(560,1170,'CAJA O GUACAL',seg(u,1.6,2.0)*hid);
+  g+=etiqueta(560,1260,'MANTA DE CASA',seg(u,3.6,4.0)*hid);
   g+=etiqueta(640,1765,'AGUA · COMIDA · ARENERO',seg(u,6.0,6.4));
   return cam(g,1.0,540,1300);}
 function e6(t,u){HX=540;HY=980;let g=sala(t,{cur:ease(seg(u,0.3,1.6)),fw:[[220,160,(u*0.4)%1,'#C2624F',14,140]]});
@@ -139,7 +142,7 @@ function e7(t,u){HX=560;HY=1080;let g=cuarto(t);
   return cam(g,1.0+u*0.004,560,1300);}
 function e8(t,u){let g=tipBG(t,'');
   const p=back(seg(u,0.2,0.7));g+=`<g transform="translate(540,800) scale(${p})"><circle r="150" fill="${P.cream}" ${ol(6)}/><path d="M-30,-90 h60 v60 h60 v60 h-60 v60 h-60 v-60 h-60 v-60 h60 Z" fill="${P.terra}" ${ol(5)}/></g>`;
-  const lines=[['Si tu gato es muy miedoso,',P.cream,0.8],['consulta antes a',P.cream,1.4],['tu veterinario.',P.terraL,1.6],['Nunca lo mediques',P.cream,3.0],['por tu cuenta.',P.terraL,3.2]];
+  const lines=[['Estrés severo:',P.cream,0.8],['el veterinario puede',P.cream,1.4],['formularle un medicamento.',P.terraL,1.6],['Nunca lo mediques',P.cream,3.0],['por tu cuenta.',P.terraL,3.2]];
   lines.forEach(([l,c,a],i)=>{const q=seg(u,a,a+0.4);if(q>0)g+=`<text x="540" y="${1120+i*100+(i>2?40:0)}" font-family="Comic Neue" font-weight="700" font-size="70" fill="${c}" text-anchor="middle" opacity="${q}">${l}</text>`;});
   return g;}
 function e9(t,u){HX=540;HY=1080;let g=cuarto(t);
