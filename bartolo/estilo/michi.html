@@ -1,0 +1,169 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="lib.js"></script><script src="lib_escenas.js"></script><script src="lib_bano.js"></script><script src="lib_gatos.js"></script><script src="lib_polvora.js"></script>
+<script>
+// Short "El refugio de Michi". Tiempos PROVISIONALES: se ajustan a la voz de ElevenLabs cuando llegue.
+const S=[0,3.5,8.5,14.0,18.0,27.5,31.5,40.5,46.0,49.5];
+const DUR=58;
+const SUBS=[
+ [0.1,3.3,['Esta es Michi.','Esta noche hay alborada.']],
+ [3.6,8.3,['Con el primer estallido, Michi se asustó','y buscó dónde esconderse.']],
+ [8.6,13.8,['Un gato asustado se mete en cualquier hueco...','o se escapa por una ventana.']],
+ [18.1,27.3,['En un cuarto interior, una caja o su guacal','con una manta que huela a casa.']],
+ [27.6,31.3,['Cierra ventanas y cortinas,','y pon música suave.']],
+ [31.6,40.3,['Si se esconde, déjala.','Quédate cerca y tranquilo.']],
+ [46.1,49.3,['Esta alborada,','Michi está a salvo.']]];
+const MICHI={body:'#E39A55',dark:'#B86F33',inner:'#F4C9A8',nose:'#D58877'};
+function asMichi(f){const s=Object.assign({},LILA);Object.assign(LILA,MICHI);const r=f();Object.assign(LILA,s);return r;}
+const michi=(x,y,k,o)=>asMichi(()=>lila(x,y,k,o));
+const michiWalk=(x,y,k,o)=>asMichi(()=>lilaWalk(x,y,k,o));
+const michiSleep=(x,y,k,o)=>asMichi(()=>lilaSleep(x,y,k,o));
+function cam(g,k,cx=540,cy=1200){return `<g transform="translate(${cx},${cy}) scale(${k}) translate(${-cx},${-cy})">${g}</g>`;}
+function mv(u,a,b,x0,x1,f=ease){const p=seg(u,a,b);return {x:lerp(x0,x1,f(p)),m:p>0&&p<1};}
+function subs(t,col){let g='';for(const [a,b,L] of SUBS){if(t<a||t>b)continue;const op=Math.min(seg(t,a,a+0.3),1-seg(t,b-0.3,b));L.forEach((l,i)=>g+=`<text x="540" y="${250+i*68}" font-family="Comic Neue" font-weight="700" font-size="50" fill="${col}" text-anchor="middle" stroke="${P.night}" stroke-width="8" paint-order="stroke" opacity="${op}">${l}</text>`);}return g;}
+// Michi erizada: pelo de punta y temblor
+function erizo(x,y,k,t){const sh=Math.sin(t*60)*4;let g='';for(let i=0;i<9;i++){const a=-2.6+i*0.32,r=175;g+=`<path d="M${Math.cos(a)*r*0.8},${-90+Math.sin(a)*r*0.8} l${Math.cos(a)*30},${Math.sin(a)*30}" stroke="${P.cream}" stroke-width="5" stroke-linecap="round" opacity=".8"/>`;}
+  return `<g transform="translate(${x+sh},${y}) scale(${k})">${g}</g>`+michi(x+sh,y,k,{expr:'triste'});}
+// ---------- ambientes ----------
+function ventanaNoche(t,x,y,w,h,o={}){ // ventana con la ciudad de noche, fuegos opcionales y cortinas (0 abiertas..1 cerradas)
+  const id='cw'+x;let v=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0B1620"/>`;
+  for(let i=0;i<4;i++){const bx=x+i*w/4+10,bh=h*0.35+((i*37)%60);v+=`<rect x="${bx}" y="${y+h-bh}" width="${w/4-20}" height="${bh}" fill="#1E3A44"/>`;for(let r=0;r<3;r++)v+=`<rect x="${bx+14}" y="${y+h-bh+20+r*44}" width="18" height="18" fill="${XMAS[(i+r)%6]}" opacity="${0.5+0.5*Math.sin(t*3+i+r)}"/>`;}
+  (o.fw||[]).forEach(([cx,cy,p,c,n,r])=>v+=firework(x+cx,y+cy,p,c,n,r));
+  let g=`<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#${id})">${v}</g>`;
+  if(o.open){g+=`<path d="M${x+w/2},${y} L${x+w/2+90},${y+30} L${x+w/2+90},${y+h+30} L${x+w/2},${y+h} Z" fill="#9FC9D0" opacity=".3" ${ol(4)}/>`;}
+  g+=`<g filter="url(#wob)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" ${ol(8)}/>${o.open?'':`<path d="M${x+w/2},${y} V${y+h}" ${ol(6)}/>`}</g>`;
+  const c=clamp(o.cur||0),cw=(w/2+20)*lerp(0.25,1,c);
+  g+=`<g filter="url(#wob)"><path d="M${x-30},${y-20} h${cw} q-20,${h/2} 0,${h+40} h${-cw} Z" fill="${P.terra}" ${ol()}/><path d="M${x+w+30},${y-20} h${-cw} q20,${h/2} 0,${h+40} h${cw} Z" fill="${P.terra}" ${ol()}/></g>`;
+  g+=`<rect x="${x-50}" y="${y-36}" width="${w+100}" height="16" rx="8" fill="${P.line}"/>`;
+  return g;}
+function sala(t,o={}){
+  let g=`<rect width="1080" height="1920" fill="#1E3A44"/>`+garland(-20,420,1100,420,40,t,22,0);
+  g+=ventanaNoche(t,120,560,440,520,o);
+  g+=`<rect x="0" y="1480" width="1080" height="440" fill="#13252F"/><path d="M0,1480 H1080" ${ol()}/>`;
+  g+=`<g filter="url(#wob)"><rect x="600" y="1150" width="460" height="230" rx="50" fill="#5E7F86" ${ol()}/><rect x="580" y="1330" width="500" height="130" rx="40" fill="#6C8F96" ${ol()}/><path d="M620,1460 V1500 M1040,1460 V1500" stroke="${P.line}" stroke-width="14" stroke-linecap="round"/></g>`;
+  if(o.flash)g+=`<rect width="1080" height="1920" fill="#FFE3B0" opacity="${o.flash*0.35}"/>`;
+  return g;}
+function cocina(t){let g=`<rect width="1080" height="1920" fill="#22404A"/>`;
+  for(let r=0;r<6;r++)for(let c=0;c<9;c++)g+=`<rect x="${c*120+4}" y="${700+r*80}" width="112" height="72" fill="#2A4A55"/>`;
+  g+=`<g filter="url(#wob)"><rect x="40" y="1100" width="520" height="380" fill="#5A3E33" ${ol()}/><rect x="40" y="1080" width="520" height="30" fill="#C9B9A0" ${ol(4)}/></g>`;
+  g+=`<rect x="0" y="1480" width="1080" height="440" fill="#13252F"/><path d="M0,1480 H1080" ${ol()}/>`;return g;}
+function nevera(){return `<g filter="url(#wob)"><rect x="640" y="620" width="340" height="870" rx="24" fill="#D8E2E4" ${ol()}/><path d="M640,950 H980" ${ol(5)}/><rect x="680" y="820" width="16" height="100" rx="6" fill="${P.line}"/><rect x="680" y="990" width="16" height="140" rx="6" fill="${P.line}"/></g>`;}
+function cuarto(t,o={}){ // cuarto interior: sin ventanas, luz cálida
+  let g=`<rect width="1080" height="1920" fill="#3B3346"/><circle cx="540" cy="700" r="520" fill="#F4DBB9" opacity=".08" filter="url(#blur40)"/>`;
+  g+=`<g filter="url(#wob)"><path d="M540,380 V520" stroke="${P.line}" stroke-width="6"/><path d="M470,520 h140 l-30,60 h-80 Z" fill="${P.cream}" ${ol(5)}/></g><circle cx="540" cy="600" r="140" fill="#FFE3B0" opacity=".25" filter="url(#blur40)"/>`;
+  g+=`<g filter="url(#wob)"><rect x="80" y="800" width="260" height="420" rx="12" fill="#4A3F57" ${ol(5)}/><circle cx="300" cy="1010" r="10" fill="#E3A93B"/></g>`;
+  g+=`<rect x="0" y="1480" width="1080" height="440" fill="#2A2433"/><path d="M0,1480 H1080" ${ol()}/><ellipse cx="560" cy="1600" rx="420" ry="70" fill="${P.terra}" opacity=".5"/>`;
+  return g;}
+function guacal(x,y,k,o={}){ // guacal con manta; door 0 abierta..1 cerrada (nunca se cierra en el video)
+  let g=`<path d="M-150,0 L-150,-170 C-150,-230 150,-230 150,-170 L150,0 Z" fill="${P.teal}" ${ol()}/>`;
+  g+=`<rect x="-120" y="-160" width="40" height="22" rx="8" fill="${P.tealD}"/><rect x="80" y="-160" width="40" height="22" rx="8" fill="${P.tealD}"/>`;
+  g+=`<rect x="-90" y="-150" width="180" height="140" rx="20" fill="#0F1B26" ${ol(4)}/>`;
+  g+=`<path d="M-80,-14 C-60,-40 60,-40 80,-14 Z" fill="${P.cream}" ${ol(4)}/>`;
+  if(o.inside)g+=o.inside;
+  g+=`<rect x="-60" y="-236" width="120" height="22" rx="10" fill="${P.tealD}" ${ol(4)}/>`;
+  return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)">${g}</g>`;}
+function platoS(x,y,k,tipo){const c=tipo==='agua'?'#7FC6E0':'#9C6B3E';return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><path d="M-70,-26 L70,-26 L56,0 L-56,0 Z" fill="${tipo==='agua'?P.terraL:P.teal}" ${ol()}/><ellipse cx="0" cy="-28" rx="60" ry="12" fill="${c}" ${ol(4)}/></g>`;}
+function etiqueta(x,y,txt,p){if(p<=0)return '';const k=back(p);return `<g transform="translate(${x},${y}) scale(${k})"><rect x="${-txt.length*14-24}" y="-34" width="${txt.length*28+48}" height="64" rx="32" fill="${P.cream}" stroke="${P.navy}" stroke-width="5"/><text x="0" y="12" font-family="Inter" font-weight="800" font-size="36" fill="${P.navy}" text-anchor="middle">${txt}</text></g>`;}
+function parlante(x,y,t,on){let g=`<g filter="url(#wob)"><rect x="${x-50}" y="${y-90}" width="100" height="90" rx="14" fill="${P.navy}" ${ol(5)}/><circle cx="${x}" cy="${y-45}" r="24" fill="${P.line}"/></g>`;
+  if(on)for(let i=0;i<3;i++){const p=((t*0.5+i/3)%1);g+=`<text x="${x+40+Math.sin(p*6+i)*20}" y="${y-100-p*220}" font-family="Inter" font-weight="800" font-size="50" fill="${P.cream}" opacity="${1-p}">♪</text>`;}
+  return g;}
+// ---------- corazones ----------
+let HX=540,HY=900;
+function heartState(t){
+  if(t>=S[3]&&t<S[6])return null;if(t>=S[7]&&t<S[8])return null;if(t>=S[9])return null;
+  if(t<4.6)return {n:5};
+  if(t<5.4)return {n:4,hit:seg(t,4.6,5.0)};
+  if(t<10.5)return {n:3,hit:seg(t,5.4,5.8)};
+  if(t<12.6)return {n:2,hit:seg(t,10.5,10.9)};
+  if(t<S[3])return {n:1,hit:seg(t,12.6,13.0)<1?seg(t,12.6,13.0):0,pulse:true};
+  const G=S[6]+4.5;
+  if(t<G)return {n:1,dim:true};
+  if(t<G+2.8){const k=1+Math.min(4,Math.floor((t-G)/0.7)+1);return {n:k,gain:seg((t-G)%0.7,0,0.3)};}
+  return {n:5,shine:true};}
+// ---------- escenas ----------
+function e1(t,u){HX=540;HY=1125;let g=sala(t,{fw:[[300,140,(u*0.35)%1,'#E3A93B',12,90]]});
+  g+=michiSleep(830,1335,1.0,{t});
+  return cam(g,1.06-u*0.01,700,1250);}
+function e2(t,u){HX=540;HY=1125;const b=seg(u,0.6,1.6);
+  let g=sala(t,{fw:[[200,180,seg(u,0.5,2.0),'#C2624F',16,160],[330,120,seg(u,1.6,3.0),'#9FE3D9',14,130]],flash:u>0.5&&u<0.9?1-seg(u,0.5,0.9):0});
+  if(u<1.6)g+=erizo(820,1335-Math.sin(seg(u,0.6,1.1)*Math.PI)*120,1.0,t);
+  else{const m=mv(u,1.6,3.4,820,-200,p=>p*p);g+=michiWalk(m.x,1480,1.05,{walk:t*26,flip:true});for(let i=0;i<3;i++)g+=`<path d="M${m.x+140+i*40},${1400-i*30} h60" stroke="${P.cream}" stroke-width="6" stroke-linecap="round" opacity=".7"/>`;}
+  g+=boom(420,640,b);
+  return cam(g,1.02+u*0.01);}
+function e3(t,u){HX=540;HY=900;
+  if(u<2.8){let g=cocina(t);const m=mv(u,0.2,1.6,-150,700);
+    g+=michiWalk(m.x,1480,1.0,{walk:t*22});g+=nevera();
+    if(u>1.6)g+=`<g transform="translate(${990+Math.sin(t*50)*2},1440)"><circle cx="0" cy="-20" r="10" fill="${P.navy}"/><path d="M-6,-50 L6,-50 L2,-34 L-2,-34 Z" fill="#E3A93B"/></g><text x="1010" y="1400" font-family="Comic Neue" font-weight="700" font-size="80" fill="#E3A93B" stroke="${P.navy}" stroke-width="8" paint-order="stroke" text-anchor="middle">!</text>`;
+    return cam(g,1.02+u*0.01);}
+  const v=u-2.8;let g=sala(t,{open:true,fw:[[300,150,(v*0.5)%1,'#D58877',14,140]]});
+  g+=michi(420,1480,1.1,{expr:'triste',tailDown:true,flip:true});
+  g+=`<g transform="translate(560,820) scale(${back(seg(v,0.3,0.7))})"><circle r="60" fill="${P.terra}" ${ol(5)}/><text y="26" font-family="Inter" font-weight="900" font-size="80" fill="#fff" text-anchor="middle">!</text></g>`;
+  return cam(g,1.08+v*0.03,400,1150);}
+function tipBG(t,title){let g=`<rect width="1080" height="1920" fill="${P.night}"/><circle cx="540" cy="1050" r="600" fill="url(#tealglow)"/>`+garland(-20,160,1100,160,30,t,24,0);
+  if(title)g+=`<text x="540" y="470" font-family="Inter" font-weight="800" font-size="52" fill="${P.terraL}" text-anchor="middle" letter-spacing="3">${title}</text>`;return g;}
+const CASA=['...XX...','..XRRX..','.XRRRRX.','XRRRRRRX','.XCCCCX.','.XCXXCX.','.XCXXCX.','.XXXXXX.'];
+function e4(t,u){let g=tipBG(t,'ANTES DE LA NOCHE');
+  const p=back(seg(u,0.3,0.8));g+=`<g transform="translate(540,900) scale(${p})">${pix(-136,-136,34,CASA,{X:P.navy,R:P.terra,C:P.cream})}</g>`;
+  const q=seg(u,1.4,1.9);if(q>0){const k=back(q);g+=`<g transform="translate(540,1380) scale(${k})"><text x="0" y="0" font-family="Comic Neue" font-weight="700" font-size="88" fill="${P.cream}" text-anchor="middle">Prepárale un</text><text x="0" y="110" font-family="Comic Neue" font-weight="700" font-size="120" fill="${P.terraL}" text-anchor="middle">REFUGIO</text></g>`;}
+  return g;}
+function e5(t,u){let g=cuarto(t);
+  const pg=back(seg(u,1.0,1.6)),pm=seg(u,3.2,4.0);
+  g+=duena(lerp(1250,900,ease(seg(u,0,1.0))),1560,1.0,{walk:u<1.0?t*8:null,flip:true,expr:'feliz'});
+  if(pg>0)g+=`<g transform="translate(560,1560) scale(${pg}) translate(-560,-1560)">${guacal(560,1560,1.1,{})}</g>`;
+  if(pm>0)g+=`<g opacity="${pm}" transform="translate(0,${(1-pm)*-30})"><path d="M440,1540 C470,1480 650,1480 680,1540 Z" fill="#B8D3D0" ${ol(4)}/></g>`;
+  const pa=seg(u,5.8,6.3),pc=seg(u,6.6,7.1),pr=seg(u,7.6,8.1);
+  if(pa>0)g+=`<g opacity="${pa}">${platoS(250,1700,1.0,'agua')}</g>`;
+  if(pc>0)g+=`<g opacity="${pc}">${platoS(420,1730,1.0,'comida')}</g>`;
+  if(pr>0)g+=`<g opacity="${pr}">${cajaArena(170,1560,0.75,{clean:true,t})}</g>`;
+  g+=etiqueta(540,780,'CUARTO INTERIOR',seg(u,0.2,0.6));
+  g+=etiqueta(560,1170,'CAJA O GUACAL',seg(u,1.6,2.0));
+  g+=etiqueta(560,1260,'MANTA DE CASA',seg(u,3.6,4.0));
+  g+=etiqueta(640,1765,'AGUA · COMIDA · ARENERO',seg(u,6.0,6.4));
+  return cam(g,1.0,540,1300);}
+function e6(t,u){HX=540;HY=980;let g=sala(t,{cur:ease(seg(u,0.3,1.6)),fw:[[220,160,(u*0.4)%1,'#C2624F',14,140]]});
+  g+=parlante(960,1150,t,u>2.0);
+  g+=etiqueta(340,470,'VENTANAS Y CORTINAS',seg(u,0.6,1.0));
+  g+=etiqueta(830,960,'MÚSICA SUAVE',seg(u,2.2,2.6));
+  return cam(g,1.02);}
+function e7(t,u){HX=560;HY=1080;let g=cuarto(t);
+  g+=cajaArena(170,1560,0.75,{})+platoS(250,1700,1.0,'agua')+platoS(420,1730,1.0,'comida');
+  const m=mv(u,0.3,2.2,1250,600);const inG=u>2.4;
+  const eyes=`<circle cx="-30" cy="-80" r="9" fill="#E3A93B"/><circle cx="30" cy="-80" r="9" fill="#E3A93B"/><circle cx="-30" cy="-80" r="4" fill="${P.navy}"/><circle cx="30" cy="-80" r="4" fill="${P.navy}"/>`;
+  g+=guacal(560,1560,1.1,{inside:inG?eyes:''});
+  g+=`<path d="M440,1540 C470,1480 650,1480 680,1540 Z" fill="#B8D3D0" ${ol(4)}/>`;
+  if(!inG)g+=michiWalk(m.x,1640,0.9,{walk:t*10,flip:true});
+  g+=duena(940,1580,0.95,{flip:true,expr:'feliz'});
+  g+=etiqueta(540,700,'NO LA SAQUES A LA FUERZA',seg(u,3.0,3.4));
+  g+=etiqueta(540,800,'QUÉDATE CERCA Y TRANQUILO',seg(u,6.0,6.4));
+  return cam(g,1.0+u*0.004,560,1300);}
+function e8(t,u){let g=tipBG(t,'');
+  const p=back(seg(u,0.2,0.7));g+=`<g transform="translate(540,800) scale(${p})"><circle r="150" fill="${P.cream}" ${ol(6)}/><path d="M-30,-90 h60 v60 h60 v60 h-60 v60 h-60 v-60 h-60 v-60 h60 Z" fill="${P.terra}" ${ol(5)}/></g>`;
+  const lines=[['Si tu gato es muy miedoso,',P.cream,0.8],['consulta antes a',P.cream,1.4],['tu veterinario.',P.terraL,1.6],['Nunca lo mediques',P.cream,3.0],['por tu cuenta.',P.terraL,3.2]];
+  lines.forEach(([l,c,a],i)=>{const q=seg(u,a,a+0.4);if(q>0)g+=`<text x="540" y="${1120+i*100+(i>2?40:0)}" font-family="Comic Neue" font-weight="700" font-size="70" fill="${c}" text-anchor="middle" opacity="${q}">${l}</text>`;});
+  return g;}
+function e9(t,u){HX=540;HY=1080;let g=cuarto(t);
+  g+=cajaArena(170,1560,0.75,{})+platoS(250,1700,1.0,'agua')+platoS(420,1730,1.0,'comida');
+  g+=`<g opacity=".5">${firework(900,520,(u*0.4)%1,'#E3A93B',12,90)}</g>`;
+  g+=guacal(560,1560,1.1,{})+`<path d="M440,1540 C470,1480 650,1480 680,1540 Z" fill="#B8D3D0" ${ol(4)}/>`;
+  g+=michi(620,1600,0.85,{expr:'feliz'});
+  return cam(g,1.18-u*0.03,560,1400);}
+function e10(t,u){let g=`<rect width="1080" height="1920" fill="${P.night}"/><circle cx="540" cy="900" r="560" fill="url(#tealglow)"/>`+garland(-20,170,1100,170,40,t,24,0);
+  g+=`<text x="540" y="400" font-family="Comic Neue" font-weight="700" font-size="104" fill="${P.cream}" text-anchor="middle" opacity="${seg(u,0.1,0.5)}">Bartolo</text><text x="540" y="470" font-family="Comic Neue" font-weight="700" font-size="48" fill="${P.terraL}" text-anchor="middle" opacity="${seg(u,0.1,0.5)}">Pet Shop Delivery · Bello</text>`;
+  g+=`<ellipse cx="560" cy="1135" rx="230" ry="20" fill="#000" opacity=".3"/>`+bartolo(500,1130,1.7,{expr:'happy'});
+  const p=back(seg(u,2.2,2.6));g+=`<g transform="translate(540,1340) scale(${p})"><rect x="-430" y="-90" width="860" height="180" rx="40" fill="#fff" stroke="${P.navy}" stroke-width="8"/><text x="0" y="36" font-family="Inter" font-weight="800" font-size="104" fill="${P.terra}" text-anchor="middle">314 585 6688</text></g>`;
+  g+=`<text x="540" y="1530" font-family="Comic Neue" font-weight="700" font-size="50" fill="#fff" text-anchor="middle" opacity="${seg(u,2.0,2.3)}">Pide por WhatsApp</text>`;
+  g+=`<text x="540" y="1640" font-family="Inter" font-weight="800" font-size="64" fill="${P.cream}" text-anchor="middle" opacity="${seg(u,5.4,5.8)}">patitas.win</text>`;
+  return g;}
+const SC=[e1,e2,e3,e4,e5,e6,e7,e8,e9,e10];
+function render(t){
+  let i=0;while(i<S.length-1&&t>=S[i+1])i++;
+  let g=SC[i](t,t-S[i]);
+  g+=heartBar(HX,HY,7,heartState(t),t);
+  g+=`<rect width="1080" height="1920" fill="url(#vig)"/>`+subs(t,P.cream)+barsC(i<9);
+  let f=0;for(const c of S.slice(1))f=Math.max(f,1-Math.abs(t-c)/0.25);f=Math.max(f,1-t/0.4,1-(DUR-t)/0.8);
+  if(f>0)g+=`<rect width="1080" height="1920" fill="#000" opacity="${clamp(f)}"/>`;
+  document.getElementById('s').innerHTML=defs+DEFS_DIA+g;
+}
+window.render=render;render(parseFloat(new URLSearchParams(location.search).get('t'))||2);
+</script></body></html>
