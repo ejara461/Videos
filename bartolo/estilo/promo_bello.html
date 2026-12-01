@@ -12,7 +12,7 @@ function txt(s,x,y,p,o={}){if(p<=0)return '';const k=back(Math.min(1,p*1.6)),siz
   return `<g transform="translate(${x},${y}) scale(${k})"><text x="0" y="0" font-family="${font}" font-weight="${w}" font-size="${size}" fill="${col}" text-anchor="middle" stroke="${stroke}" stroke-width="${o.sw??10}" paint-order="stroke">${s}</text></g>`;}
 function corazon(x,y,k,col=GREEN){return `<g transform="translate(${x},${y}) scale(${k})">${pix(-9,-8,2,HEART,{X:P.navy,R:col,W:'#E6F7EC'})}</g>`;}
 function casita(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})"><path d="M-30,0 V-34 L0,-60 L30,-34 V0 Z" fill="${P.terra}" stroke="${P.navy}" stroke-width="5"/><rect x="-9" y="-24" width="18" height="24" fill="${P.cream}" stroke="${P.navy}" stroke-width="4"/></g>`;}
-function pin(x,y,k,label,p){if(p<=0)return '';const dy=(1-ease(Math.min(1,p*1.4)))*-500,sq=p>0.7&&p<0.9?0.12:0;
+function pin(x,y,k,label,p){if(p<=0)return '';const dy=(1-ease(Math.min(1,p*1.4)))*-260,sq=p>0.7&&p<0.9?0.12:0;
   return `<g transform="translate(${x},${y+dy}) scale(${k*(1+sq)},${k*(1-sq)})"><path d="M0,0 C-40,-50 -50,-80 -50,-100 A50,50 0 1 1 50,-100 C50,-80 40,-50 0,0 Z" fill="${P.terra}" stroke="${P.navy}" stroke-width="6"/><circle cy="-100" r="18" fill="${P.cream}"/></g>`+
     `<g opacity="${seg(p,0.7,1)}"><rect x="${x-label.length*15-20}" y="${y+14}" width="${label.length*30+40}" height="60" rx="30" fill="${P.cream}" stroke="${P.navy}" stroke-width="4"/><text x="${x}" y="${y+56}" font-family="Inter" font-weight="800" font-size="34" fill="${P.navy}" text-anchor="middle">${label}</text></g>`;}
 function bolsa(x,y,k,tipo){let g=`<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><path d="M-110,0 L-120,-300 Q-120,-330 -90,-330 L90,-330 Q120,-330 120,-300 L110,0 Z" fill="${tipo==='perro'?P.terra:P.teal}" ${ol()}/><path d="M-120,-280 H120" stroke="${P.navy}" stroke-width="6"/><circle cx="0" cy="-150" r="70" fill="${P.cream}" ${ol(5)}/>`;
@@ -25,7 +25,7 @@ function bello(t,mix){ // atardecer (mix 0) -> noche (mix 1) sobre la silueta de
   let g=`<defs>${sky}</defs><rect width="1080" height="1920" fill="url(#sk)"/>`;
   if(mix<1)g+=`<rect width="1080" height="1920" fill="#F2A36B" opacity="0"/>`;
   if(mix<0.5)g+=`<circle cx="760" cy="980" r="${120}" fill="#FFE0A0" opacity="${1-mix*2}"/>`;
-  if(mix>0.3){g+=`<circle cx="820" cy="420" r="60" fill="#F4F0E8" opacity="${seg(mix,0.3,0.8)}"/>`;for(let i=0;i<30;i++)g+=`<circle cx="${(i*97)%1080}" cy="${150+(i*53)%600}" r="${2+(i%3)}" fill="#fff" opacity="${seg(mix,0.4,1)*(0.4+0.4*Math.sin(t*3+i))}"/>`;}
+  if(mix>0.3){g+=`<circle cx="930" cy="760" r="55" fill="#F4F0E8" opacity="${seg(mix,0.3,0.8)}"/>`;for(let i=0;i<30;i++)g+=`<circle cx="${(i*97)%1080}" cy="${150+(i*53)%600}" r="${2+(i%3)}" fill="#fff" opacity="${seg(mix,0.4,1)*(0.4+0.4*Math.sin(t*3+i))}"/>`;}
   g+=`<path d="M0,1050 L160,900 L300,980 L460,860 L640,960 L820,870 L1080,1000 V1300 H0 Z" fill="${mix>0.5?'#1B2A3E':'#8E7BA8'}" opacity=".85"/>`;
   g+=`<path d="M0,1150 L220,1020 L420,1110 L600,1010 L800,1100 L1080,1040 V1400 H0 Z" fill="${mix>0.5?'#152235':'#6C5F8A'}"/>`;
   const B=[[0,1260,140,260],[150,1200,120,320],[280,1290,160,230],[450,1230,110,290],[570,1280,150,240],[730,1210,130,310],[870,1270,210,250]];
@@ -66,13 +66,13 @@ function render(t){
     g+=txt('Domicilio GRATIS',540,600,seg(u,0.9,1.25),{size:116,col:'#FFE7A8',stroke:P.navy,sw:12});
     g+=txt('+ 5% de descuento',540,740,seg(u,1.4,1.75),{size:96,col:'#fff',stroke:P.navy,sw:12});
   } else {g+=`<rect width="1080" height="1920" fill="${P.teal}"/><circle cx="540" cy="900" r="${560+25*(1-beat(t))}" fill="#3BA3A0"/>`;
-    g+=`<ellipse cx="560" cy="795" rx="170" ry="16" fill="#000" opacity=".25"/>`+bartolo(500,790-land(t)*12,1.0,{expr:'happy'});
-    g+=`<text x="540" y="290" font-family="Comic Neue" font-weight="700" font-size="84" fill="${P.cream}" text-anchor="middle" opacity="${seg(u,0.05,0.3)}">Bartolo</text>`;
-    const pul=1+0.05*Math.sin(t*6);g+=`<g transform="translate(540,960) scale(${back(seg(u,0.2,0.6))*pul})">${waBtn(0,0,1)}</g>`;
-    g+=txt('Te cotizamos al instante',540,1150,seg(u,0.5,0.8),{size:62,col:'#fff',stroke:P.navy,sw:8});
-    const p=back(seg(u,0.7,1.1));g+=`<g transform="translate(540,1320) scale(${p})"><rect x="-400" y="-80" width="800" height="160" rx="40" fill="#fff" stroke="${P.navy}" stroke-width="8"/><text x="0" y="32" font-family="Inter" font-weight="800" font-size="96" fill="${P.terra}" text-anchor="middle">314 585 6688</text></g>`;
-    const q=seg(u,1.2,1.5);if(q>0)g+=txt('¡Gracias por apoyar lo nuestro!',500,1530,q,{size:54,col:P.cream,stroke:P.navy,sw:7})+`<g transform="translate(965,1515) scale(${back(q)*2.2})">${corazon(0,0,1)}</g>`;
-    g+=`<text x="540" y="1650" font-family="Comic Neue" font-weight="700" font-size="46" fill="#fff" text-anchor="middle" opacity="${seg(u,1.4,1.7)}">Bartolo Pet Shop Delivery · Bello</text>`;
+    g+=`<ellipse cx="555" cy="705" rx="150" ry="14" fill="#000" opacity=".25"/>`+bartolo(505,700-land(t)*12,0.88,{expr:'happy'});
+    g+=`<text x="540" y="250" font-family="Comic Neue" font-weight="700" font-size="84" fill="${P.cream}" text-anchor="middle" opacity="${seg(u,0.05,0.3)}">Bartolo</text>`;
+    const pul=1+0.05*Math.sin(t*6);g+=`<g transform="translate(540,840) scale(${back(seg(u,0.2,0.6))*pul})">${waBtn(0,0,1)}</g>`;
+    g+=txt('Te cotizamos al instante',540,995,seg(u,0.5,0.8),{size:62,col:'#fff',stroke:P.navy,sw:8});
+    const p=back(seg(u,0.7,1.1));g+=`<g transform="translate(540,1140) scale(${p})"><rect x="-400" y="-80" width="800" height="160" rx="40" fill="#fff" stroke="${P.navy}" stroke-width="8"/><text x="0" y="32" font-family="Inter" font-weight="800" font-size="96" fill="${P.terra}" text-anchor="middle">314 585 6688</text></g>`;
+    const q=seg(u,1.2,1.5);if(q>0)g+=txt('¡Gracias por apoyar lo nuestro!',500,1300,q,{size:54,col:P.cream,stroke:P.navy,sw:7})+`<g transform="translate(965,1285) scale(${back(q)*2.2})">${corazon(0,0,1)}</g>`;
+    g+=`<text x="540" y="1390" font-family="Comic Neue" font-weight="700" font-size="46" fill="#fff" text-anchor="middle" opacity="${seg(u,1.4,1.7)}">Bartolo Pet Shop Delivery · Bello</text>`;
   }
   g+=barsC(i<5);
   for(const c of S.slice(1)){const f=1-Math.abs(t-c)/0.1;if(f>0)g+=`<rect width="1080" height="1920" fill="#fff" opacity="${f*0.6}"/>`;}
