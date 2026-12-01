@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="lib.js"></script><script src="lib_escenas.js"></script><script src="lib_bano.js"></script><script src="lib_lluvia.js"></script><script src="lib_ventana.js"></script>
+<script>
+// Short "Las uñas de Canela" — tiempos ajustados a la voz de ElevenLabs (voz_unas_elevenlabs.mp3, desplazada 0.3 s)
+const S=[0,4.5,7.6,14.0,20.4,22.9,31.3,37.6,43.5,47.7];
+const DUR=59.5;
+const SUBS=[
+ [0.3,4.3,['Cuando llegué con el pedido de Canela...','la escuché antes de verla.']],
+ [4.6,7.4,['Sus uñas sonaban','contra el piso.']],
+ [7.7,13.8,['Uñas muy largas le molestan al caminar','y se pueden enganchar o partir.']],
+ [14.1,20.2,['Su dueño quiso cortarlas con unas tijeras','de la casa... y Canela salió corriendo.']],
+ [23.0,31.1,['Dentro de la uña hay una parte viva,','con sangre y nervios. Corta solo la punta.']],
+ [31.4,37.4,['Usa un cortaúñas para mascotas, una uña','a la vez, y prémiala al terminar.']],
+ [43.6,47.5,['Ahora Canela camina en silencio...','y sin dolor.']]];
+function cam(g,k,cx=540,cy=1200){return `<g transform="translate(${cx},${cy}) scale(${k}) translate(${-cx},${-cy})">${g}</g>`;}
+function mv(u,a,b,x0,x1,f=ease){const p=seg(u,a,b);return {x:lerp(x0,x1,f(p)),m:p>0&&p<1};}
+function subs(t,col){let g='';for(const [a,b,L] of SUBS){if(t<a||t>b)continue;const op=Math.min(seg(t,a,a+0.3),1-seg(t,b-0.3,b));L.forEach((l,i)=>g+=`<text x="540" y="${250+i*68}" font-family="Comic Neue" font-weight="700" font-size="50" fill="${col}" text-anchor="middle" stroke="#fff" stroke-width="8" paint-order="stroke" opacity="${op}">${l}</text>`);}return g;}
+function big(lines,y,p,col=DAY.text,hl=P.terra,size=96){if(p<=0)return '';const k=back(Math.min(1,p*1.6));let g='';
+  lines.forEach((l,i)=>{const c=l.startsWith('*')?hl:col;const s=l.replace('*','');g+=`<text x="540" y="${y+i*size*1.12}" font-family="Comic Neue" font-weight="700" font-size="${size}" fill="${c}" text-anchor="middle" stroke="#fff" stroke-width="10" paint-order="stroke">${s}</text>`;});
+  return `<g transform="translate(540,${y}) scale(${k}) translate(-540,${-y})">${g}</g>`;}
+// ---------- piezas ----------
+function piso(){let g='';for(let i=0;i<10;i++)g+=`<path d="M${i*120},1480 L${i*120-180},1920" stroke="#B3A084" stroke-width="5"/>`;for(let j=0;j<4;j++)g+=`<path d="M0,${1540+j*100+j*j*10} H1080" stroke="#B3A084" stroke-width="5"/>`;return g;}
+function sala(t){return aptDay(t,{sun:true})+piso();}
+// uñas largas sobre las patas de Canela (mirando a la derecha); len 0..1
+function unasC(x,y,k,len,flip){const L=10+len*26;let g='';for(const fx of [-60,34])for(let i=0;i<3;i++)g+=`<path d="M${fx+4+i*9},-6 q${L*0.7},0 ${L},${L*0.45}" stroke="#F4F0E8" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${fx+4+i*9},-6 q${L*0.7},0 ${L},${L*0.45}" stroke="${P.navy}" stroke-width="1.5" fill="none" opacity=".5"/>`;
+  return `<g transform="translate(${x},${y}) scale(${flip?-k:k},${k})">${g}</g>`;}
+function canelaPaso(x,y,k,t,o={}){const hop=Math.abs(Math.sin(t*9))*14*(o.walk?1:0);return canela(x,y-hop,k,o)+unasC(x,y-hop,k,o.len??1,o.flip);}
+function tac(x,y,p){if(p<=0||p>=1)return '';const k=back(Math.min(1,p*3));return `<g transform="translate(${x},${y}) scale(${k}) rotate(-8)" opacity="${1-seg(p,0.6,1)}"><text font-family="Inter" font-weight="900" font-size="64" fill="${P.terra}" stroke="#fff" stroke-width="10" paint-order="stroke" text-anchor="middle">TAC</text></g>`;}
+function puerta(open){let g=`<g filter="url(#wob)"><rect x="700" y="880" width="320" height="600" fill="#F4F0E8" ${ol()}/></g>`;
+  if(open<1)g+=`<g filter="url(#wob)"><rect x="${720}" y="900" width="${280*(1-open)}" height="580" fill="#8A5A3B" ${ol(5)}/></g>`;return g;}
+function tijeras(x,y,r){return `<g transform="translate(${x},${y}) rotate(${r})"><circle cx="-40" cy="-14" r="16" fill="none" stroke="${P.terra}" stroke-width="8"/><circle cx="-40" cy="18" r="16" fill="none" stroke="${P.terra}" stroke-width="8"/><path d="M-26,-8 L60,8 M-26,12 L60,-4" stroke="#AEB8BE" stroke-width="9" stroke-linecap="round"/></g>`;}
+function cortaunas(x,y,r,cl){const a=cl?4:14;return `<g transform="translate(${x},${y}) rotate(${r})"><path d="M-70,-10 L10,-${a}" stroke="${P.teal}" stroke-width="18" stroke-linecap="round"/><path d="M-70,10 L10,${a}" stroke="${P.teal}" stroke-width="18" stroke-linecap="round"/><path d="M10,-${a} q26,${a} 0,${a*2}" stroke="#AEB8BE" stroke-width="10" fill="none"/></g>`;}
+function premio(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})">${pix(-32,-24,8,['WW....WW','WWW..WWW','.WWWWWW.','.WWWWWW.','WWW..WWW','WW....WW'],{W:'#E6C08A'})}</g>`;}
+function una(cx,cy,k,cut){ // uña vista de lado, muy grande: hueso/dedo, uña clara, zona rosada viva, línea de corte
+  let g=`<path d="M-320,-120 C-160,-170 40,-150 60,-60 C70,-10 20,40 -60,50 L-320,60 Z" fill="${CANELA.body}" ${ol()}/>`;
+  g+=`<path d="M20,-90 C160,-110 300,-40 330,${cut?40:120} C${cut?250:290},${cut?40:110} 200,30 40,20 Z" fill="#F4F0E8" ${ol()}/>`;
+  g+=`<path d="M30,-70 C110,-80 170,-50 190,-10 C150,0 100,4 36,6 Z" fill="#E7A6B4" ${ol(4)}/>`;
+  return `<g transform="translate(${cx},${cy}) scale(${k})" filter="url(#wob)">${g}</g>`;}
+function tipBG(){return `<rect width="1080" height="1920" fill="${DAY.cream}"/><circle cx="540" cy="1050" r="620" fill="url(#tealsoft)"/>`;}
+// ---------- corazones ----------
+let HX=540,HY=900;
+function heartState(t){
+  if(t<S[1]||(t>=S[4]&&t<S[6])||(t>=S[7]&&t<S[8])||t>=S[9])return null;
+  if(t<9.9)return {n:5};
+  if(t<11.6)return {n:4,hit:seg(t,9.9,10.3)};
+  if(t<18.1)return {n:3,hit:seg(t,11.6,12.0)};
+  if(t<S[4])return {n:2,hit:seg(t,18.1,18.5)<1?seg(t,18.1,18.5):0,pulse:true};
+  if(t<35.6)return {n:2,dim:true};
+  if(t<S[7]){const k=2+Math.min(2,Math.floor((t-35.6)/0.5)+1);return {n:k,gain:seg((t-35.6)%0.5,0,0.25)};}
+  if(t<45.2)return {n:4};
+  if(t<45.7)return {n:5,gain:seg(t,45.2,45.5)};
+  return {n:5,shine:true};}
+// ---------- escenas ----------
+function e1(t,u){let g=sala(t)+puerta(ease(seg(u,0.3,1.0)));
+  g+=bartolo(860,1480,1.0,{expr:'happy'})+`<g transform="translate(860,1480)" filter="url(#wob)"><rect x="-100" y="-290" width="96" height="82" rx="8" fill="${P.terra}" ${ol()}/>${paw(-52,-250,1.1,P.cream)}</g>`;
+  [1.6,2.1,2.6,3.1,3.6].forEach((a,i)=>g+=tac(200+i*110,1300-(i%2)*60,seg(u,a,a+0.6)));
+  return cam(g,1.04-u*0.01,760,1250);}
+function e2(t,u){HX=540;HY=1000;const m=mv(u,0,3.0,-150,520,p=>p);let g=sala(t);
+  g+=canelaPaso(m.x,1640,1.15,t,{walk:true});
+  for(let i=0;i<6;i++){const a=i*0.5;g+=tac(m.x+60-((u-a)*220),1700,seg(u,a,a+0.6));}
+  return cam(g,1.06,540,1450);}
+function e3(t,u){HX=540;HY=1000;let g=sala(t);
+  const sl=seg(u,1.0,1.6),slip=Math.sin(sl*Math.PI)*30;
+  g+=`<g transform="rotate(${-slip*0.3},560,1640)">${canelaPaso(520+slip*2,1640,1.15,t,{walk:u<1.0,scared:u>1.0&&u<2.4})}</g>`;
+  if(u>1.0&&u<1.8)for(let i=0;i<3;i++)g+=`<path d="M${480+i*50},1660 q20,-20 40,0" stroke="${P.terra}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  // lupa sobre las uñas
+  if(u>3.0){const p=back(seg(u,3.0,3.5));g+=`<g transform="translate(870,800) scale(${p})"><circle r="170" fill="#fff" stroke="${P.navy}" stroke-width="10"/><g transform="translate(-40,40) scale(.55)">${una(0,0,1,false).replace('filter="url(#wob)"','')}</g><path d="M120,120 L200,200" stroke="${P.navy}" stroke-width="22" stroke-linecap="round"/></g>`;
+    if(u>4.2){const cr=seg(u,4.2,4.6);g+=`<path d="M950,840 l20,20 l-14,8 l22,24" stroke="${P.terra}" stroke-width="7" fill="none" opacity="${cr}"/>`;}}
+  return cam(g,1.06,540,1450);}
+function e4(t,u){HX=540;HY=900;let g=sala(t);
+  const run=seg(u,3.6,4.8),cx=lerp(480,-300,run*run);
+  g+=canelaPaso(cx,1640,1.15,t,{scared:u>3.0,flip:u>3.6,walk:u>3.6,shake:u>3.0&&u<3.6});
+  const ap=ease(seg(u,0.6,1.6)),hx=lerp(1200,820,ap)-run*200,hy=1440;
+  g+=humanArm(hx,hy)+`<g transform="translate(${hx-20},${hy-10}) scale(1.8) translate(${-(hx-20)},${-(hy-10)})">`+tijeras(hx-20,hy-10,190+Math.sin(t*14)*6*(u>1.6?1:0))+`</g>`;
+  if(u>2.6){g+=`<g transform="translate(980,1100) scale(${back(seg(u,2.6,3.0))})"><circle r="56" fill="${P.terra}" ${ol(5)}/><path d="M-26,-26 L26,26 M26,-26 L-26,26" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g>`;}
+  if(u>3.6)for(let i=0;i<3;i++)g+=`<path d="M${cx+190+i*40},${1540-i*30} h60" stroke="${DAY.text}" stroke-width="6" stroke-linecap="round" opacity=".5"/>`;
+  return cam(g,1.04,600,1400);}
+function e5(t,u){let g=tipBG();
+  g+=big(['Así se hace'],760,seg(u,0.1,0.5),DAY.text,P.terra,130);
+  g+=big(['*con calma'],940,seg(u,1.0,1.4),DAY.text,P.terra,96);
+  g+=`<g transform="translate(590,1350) scale(${3*back(seg(u,0.4,0.9))})">${cortaunas(0,0,0,Math.sin(t*6)>0)}</g>`;
+  return g;}
+function e6(t,u){let g=tipBG();
+  g+=una(480,1060,1.35,u>6.0);
+  const pv=seg(u,1.2,1.6),pl=seg(u,4.6,5.0);
+  if(pv>0)g+=`<g opacity="${pv}"><path d="M640,980 L760,760" stroke="${P.navy}" stroke-width="5"/><rect x="600" y="660" width="380" height="110" rx="24" fill="#E7A6B4" stroke="${P.navy}" stroke-width="5"/><text x="790" y="712" font-family="Inter" font-weight="800" font-size="40" fill="${P.navy}" text-anchor="middle">PARTE VIVA</text><text x="790" y="752" font-family="Comic Neue" font-weight="700" font-size="32" fill="${P.navy}" text-anchor="middle">sangre y nervios</text></g>`;
+  if(pl>0){const x=lerp(780,860,0)+0;g+=`<g opacity="${pl}"><path d="M880,880 L880,1300" stroke="${P.terra}" stroke-width="8" stroke-dasharray="20 14"/><rect x="740" y="1320" width="300" height="90" rx="24" fill="#fff" stroke="${P.terra}" stroke-width="5"/><text x="890" y="1378" font-family="Inter" font-weight="800" font-size="40" fill="${P.terra}" text-anchor="middle">SOLO LA PUNTA</text></g>`;}
+  if(u>5.6&&u<6.4)g+=cortaunas(900,1090,180,u>6.0);
+  if(u>6.0){const p=seg(u,6.0,7.2);g+=`<path d="M900,${1110+p*300} l40,30" stroke="#F4F0E8" stroke-width="10" stroke-linecap="round" opacity="${1-p}" ${ol(2)}/>`;}
+  g+=big(['*Poquito a poco'],1560,seg(u,6.4,6.8),DAY.text,P.terra,84);
+  return g;}
+function e7(t,u){HX=420;HY=1000;let g=aptDay(t,{sun:true})+piso();
+  g+=canela(420,1640,1.2,{happy:u>4.2})+unasC(420,1640,1.2,u<2.2?1:0.15,false);
+  const hx=lerp(1200,640,ease(seg(u,0.2,1.0))),hy=1620;
+  if(u<3.6){g+=humanArm(hx,hy)+cortaunas(hx-40,hy-20,180,Math.sin(t*8)>0.3&&u>1.0);}
+  else{const p=ease(seg(u,3.6,4.4));const px=lerp(1100,600,p),py=lerp(1500,1440,p);g+=humanArm(px+40,py+20)+premio(px,py,1.2);}
+  if(u>1.2&&u<3.4)for(let i=0;i<3;i++){const q=((u*2+i/3)%1);g+=`<text x="${700+i*40}" y="${1520-q*80}" font-family="Inter" font-weight="900" font-size="38" fill="${P.teal}" opacity="${1-q}">clic</text>`;}
+  if(u>4.4)for(let i=0;i<4;i++){const a=i*1.6+u*2;g+=`<g transform="translate(${520+Math.cos(a)*170},${1250+Math.sin(a)*60})">${pix(-9,-8,2,HEART,{X:P.navy,R:P.terra,W:'#fff'})}</g>`;}
+  g+=`<g transform="translate(700,700)">`;
+  [['CORTAÚÑAS PARA MASCOTAS',0.3],['UNA UÑA A LA VEZ',2.2],['PREMIO AL TERMINAR',4.3]].forEach(([l,a],i)=>{const p=seg(u,a,a+0.4);if(p>0)g+=`<g transform="translate(-320,${i*90}) scale(${back(p)})"><rect x="-10" y="-40" width="${l.length*25+40}" height="66" rx="33" fill="${P.cream}" stroke="${P.navy}" stroke-width="5"/><text x="10" y="6" font-family="Inter" font-weight="800" font-size="36" fill="${P.navy}">${l}</text></g>`;});
+  g+=`</g>`;
+  return cam(g,1.02,540,1400);}
+function e8(t,u){let g=tipBG();
+  const p=back(seg(u,0.2,0.7));g+=`<g transform="translate(540,780) scale(${p})"><circle r="150" fill="#fff" ${ol(6)}/><path d="M-30,-90 h60 v60 h60 v60 h-60 v60 h-60 v-60 h-60 v-60 h60 Z" fill="${P.terra}" ${ol(5)}/></g>`;
+  const lines=[['¿Uñas oscuras?',DAY.text,0.3],['¿No te sientes seguro?',DAY.text,1.7],['Pídele a tu veterinario',P.terra,3.3],['que te enseñe.',P.terra,3.6]];
+  lines.forEach(([l,c,a],i)=>{const q=seg(u,a,a+0.4);if(q>0)g+=`<text x="540" y="${1120+i*105+(i>1?50:0)}" font-family="Comic Neue" font-weight="700" font-size="72" fill="${c}" text-anchor="middle" opacity="${q}">${l}</text>`;});
+  return g;}
+function e9(t,u){HX=600;HY=950;const m=mv(u,0,2.6,-120,430,p=>p);let g=sala(t)+puerta(1);
+  g+=bartolo(860,1480,1.0,{expr:'happy'});
+  g+=canelaPaso(m.x,1640,1.15,t,{walk:m.m,len:0.1,happy:true});
+  if(u>2.6)for(let i=0;i<3;i++){const a=i*2.1+u*2;g+=`<g transform="translate(${700+Math.cos(a)*110},${1200+Math.sin(a)*50})">${pix(-9,-8,2,HEART,{X:P.navy,R:P.terra,W:'#fff'})}</g>`;}
+  return cam(g,1.04,620,1350);}
+function e10(t,u){let g=`<rect width="1080" height="1920" fill="${P.teal}"/><circle cx="540" cy="900" r="560" fill="#3BA3A0"/>`;
+  g+=`<text x="540" y="400" font-family="Comic Neue" font-weight="700" font-size="104" fill="${P.cream}" text-anchor="middle" opacity="${seg(u,0.1,0.5)}">Bartolo</text><text x="540" y="470" font-family="Comic Neue" font-weight="700" font-size="48" fill="#fff" text-anchor="middle" opacity="${seg(u,0.1,0.5)}">Pet Shop Delivery · Bello</text>`;
+  g+=`<ellipse cx="560" cy="1135" rx="230" ry="20" fill="#000" opacity=".25"/>`+bartolo(500,1130,1.7,{expr:'happy'});
+  const p=back(seg(u,2.6,3.0));g+=`<g transform="translate(540,1340) scale(${p})"><rect x="-430" y="-90" width="860" height="180" rx="40" fill="#fff" stroke="${P.navy}" stroke-width="8"/><text x="0" y="36" font-family="Inter" font-weight="800" font-size="104" fill="${P.terra}" text-anchor="middle">314 585 6688</text></g>`;
+  g+=`<text x="540" y="1530" font-family="Comic Neue" font-weight="700" font-size="50" fill="#fff" text-anchor="middle" opacity="${seg(u,2.5,2.8)}">Pide por WhatsApp</text>`;
+  g+=`<text x="540" y="1640" font-family="Inter" font-weight="800" font-size="64" fill="${P.cream}" text-anchor="middle" opacity="${seg(u,8.1,8.5)}">patitas.win</text>`;
+  return g;}
+const SC=[e1,e2,e3,e4,e5,e6,e7,e8,e9,e10];
+function render(t){
+  let i=0;while(i<S.length-1&&t>=S[i+1])i++;
+  let g=SC[i](t,t-S[i]);
+  g+=heartBar(HX,HY,7,heartState(t),t);
+  g+=`<rect width="1080" height="1920" fill="url(#vigd)"/>`+subs(t,DAY.text)+barsC(i<9);
+  let f=0;for(const c of S.slice(1))f=Math.max(f,1-Math.abs(t-c)/0.25);f=Math.max(f,1-t/0.4,1-(DUR-t)/0.8);
+  if(f>0)g+=`<rect width="1080" height="1920" fill="#000" opacity="${clamp(f)}"/>`;
+  document.getElementById('s').innerHTML=defs+DEFS_DIA+g;
+}
+window.render=render;render(parseFloat(new URLSearchParams(location.search).get('t'))||2);
+</script></body></html>
