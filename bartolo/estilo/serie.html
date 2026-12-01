@@ -1,0 +1,167 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// Prueba "estilo serie animada" (22 s): más detalle (sombras con trama, textura de papel, luz de contorno, primeros planos),
+// narrador dramático (Gemini TTS, voz Podcaster 1) y subtítulos tipo karaoke. Voz desplazada 0.8 s.
+const DUR=22, V=0.8;
+const S=[0,3.9,7.9,10.8,13.8,18.8];
+const INK='#1E1A26';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>clamp((t-a)/(b-a)), lerp=(a,b,p)=>a+(b-a)*p;
+const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2, back=p=>p<=0?0:p>=1?1:1+2.7*Math.pow(p-1,3)+1.7*Math.pow(p-1,2);
+// ---- subtítulos karaoke: palabras repartidas por longitud dentro de cada frase detectada ----
+const FR=[[0.00,0.92,'En Bello...'],[1.38,3.02,'dicen que hay un perro...'],[3.46,6.76,'que nunca ha dejado a una mascota sin comida.'],
+ [7.50,8.16,'Llueva...'],[8.82,9.54,'o truene.'],[10.30,11.08,'Lo llaman...'],[11.68,12.52,'Bartolo.'],[13.30,15.10,'Y si tu concentrado se acaba...'],[15.98,17.52,'él ya va en camino.']];
+const WORDS=[];FR.forEach(([a,b,txt],fi)=>{const ws=txt.split(' '),tot=ws.reduce((s,w)=>s+w.length+1,0);let acc=0;ws.forEach(w=>{const s0=a+(b-a)*acc/tot;acc+=w.length+1;WORDS.push({w,a:s0+V,b:a+(b-a)*acc/tot+V,f:fi});});});
+function karaoke(t){ // muestra la frase actual (hasta 2 renglones), palabra dicha en amarillo
+  let fi=-1;for(let i=0;i<FR.length;i++){if(t>=FR[i][0]+V-0.1&&t<=(FR[i+1]?Math.min(FR[i+1][0]+V-0.1,FR[i][1]+V+0.6):FR[i][1]+V+0.8))fi=i;}
+  if(fi<0)return '';const ws=WORDS.filter(x=>x.f===fi);
+  const lines=[[]];let len=0;ws.forEach(x=>{if(len+x.w.length>22&&lines[lines.length-1].length){lines.push([]);len=0;}lines[lines.length-1].push(x);len+=x.w.length+1;});
+  let g='';lines.forEach((ln,li)=>{const y=1560+li*92;let spans='';ln.forEach((x,k)=>{const on=t>=x.a;const pop=on&&t<x.a+0.15?1.08:1;spans+=`<tspan fill="${on?'#FFE14D':'#FFFFFF'}" font-size="${74*pop}">${x.w}${k<ln.length-1?' ':''}</tspan>`;});
+    g+=`<text x="540" y="${y}" font-family="Comic Neue" font-weight="700" font-size="74" text-anchor="middle" stroke="${INK}" stroke-width="14" paint-order="stroke" stroke-linejoin="round">${spans}</text>`;});
+  return g;}
+// ---- definiciones: grano de papel, trama de sombra, degradados ----
+const DEFS=`<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.10  0 0 0 0 0.14  0 0 0 .55 0"/></filter>
+<filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter><filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter><filter id="blur60"><feGaussianBlur stdDeviation="60"/></filter>
+<pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="14" height="14" fill="none"/><path d="M0,0 V14" stroke="${INK}" stroke-width="2.4" opacity=".55"/></pattern>
+<pattern id="hatchL" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0,0 V22" stroke="${INK}" stroke-width="2" opacity=".35"/></pattern>
+<pattern id="brick" width="90" height="44" patternUnits="userSpaceOnUse"><rect width="90" height="44" fill="#B5654A"/><path d="M0,22 H90 M0,44 H90 M45,0 V22 M0,22 V44 M90,22 V44" stroke="#7A3D2C" stroke-width="3"/></pattern>
+<pattern id="plaid" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#C2624F"/><path d="M0,10 H40 M0,30 H40" stroke="#9B4434" stroke-width="6"/><path d="M10,0 V40 M30,0 V40" stroke="#E08A72" stroke-width="4" opacity=".8"/></pattern>
+<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262651"/><stop offset=".35" stop-color="#7D4569"/><stop offset=".6" stop-color="#E07A5A"/><stop offset=".78" stop-color="#FFC27A"/><stop offset="1" stop-color="#FFE3A8"/></linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1022"/><stop offset=".6" stop-color="#1C2A48"/><stop offset="1" stop-color="#2C3B58"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B5A66"/><stop offset="1" stop-color="#2E2733"/></linearGradient>
+<radialGradient id="sunG"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".3" stop-color="#FFE09A"/><stop offset="1" stop-color="#FFB46A" stop-opacity="0"/></radialGradient>
+<radialGradient id="warm"><stop offset="0" stop-color="#FFD9A0"/><stop offset="1" stop-color="#6E3E3A"/></radialGradient>
+<radialGradient id="head"><stop offset="0" stop-color="#FFF4DD" stop-opacity=".9"/><stop offset="1" stop-color="#FFF4DD" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+</defs>`;
+const ol=(w=6)=>`stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+// ---- cabeza de perro de frente, con sombras y trama. o: {body,dark,muzzle,cap,collar,expr,look,rim,id} ----
+function cabeza(cx,cy,s,o){
+  const id=o.id,B=o.body,D=o.dark,M=o.muzzle;
+  const head='M-190,-40 C-200,-190 -110,-260 0,-262 C110,-260 200,-190 190,-40 C182,60 120,150 0,160 C-120,150 -182,60 -190,-40 Z';
+  let g=`<defs><clipPath id="hc${id}"><path d="${head}"/></clipPath></defs>`;
+  // orejas caídas
+  const ear=(sx)=>`<path d="M${sx*150},-200 C${sx*250},-210 ${sx*300},-90 ${sx*270},40 C${sx*255},110 ${sx*200},120 ${sx*180},60 C${sx*170},-20 ${sx*170},-120 ${sx*150},-200 Z" fill="${D}" ${ol()}/><path d="M${sx*200},-120 C${sx*240},-60 ${sx*240},20 ${sx*215},70" stroke="${INK}" stroke-width="3" fill="none" opacity=".5"/>`;
+  g+=ear(-1)+ear(1);
+  g+=`<path d="${head}" fill="${B}" ${ol(7)}/>`;
+  // sombra de forma (lado derecho y bajo la frente) con trama
+  g+=`<g clip-path="url(#hc${id})"><path d="M60,-270 C190,-200 230,-40 170,90 C130,160 60,180 20,190 L260,190 L260,-270 Z" fill="${D}" opacity=".45"/><path d="M90,-270 C200,-190 230,-40 170,90 L260,190 L260,-270 Z" fill="url(#hatch)"/>`;
+  if(o.rim)g+=`<path d="${head}" fill="none" stroke="${o.rim}" stroke-width="22" transform="translate(-10,-6)" opacity=".85"/>`;
+  g+=`<ellipse cx="-70" cy="-150" rx="90" ry="60" fill="url(#head)" opacity=".5"/></g>`;
+  // pelo: trazos sueltos en la frente y mejillas
+  g+=`<path d="M-40,-230 q10,-18 22,-4 M10,-236 q12,-16 22,0 M-150,40 q-16,6 -22,22 M150,40 q16,6 22,22" stroke="${INK}" stroke-width="3.5" fill="none" opacity=".7"/>`;
+  // hocico
+  g+=`<path d="M-120,40 C-120,-30 -60,-50 0,-50 C60,-50 120,-30 120,40 C120,110 60,140 0,140 C-60,140 -120,110 -120,40 Z" fill="${M}" ${ol(6)}/>`;
+  g+=`<path d="M40,-40 C110,-20 125,50 100,100" stroke="${INK}" stroke-width="3" fill="none" opacity=".35"/>`;
+  // ojos
+  const eye=(sx)=>{const ex=sx*78,ey=-110,lx=(o.look||0)*10;let e=`<ellipse cx="${ex}" cy="${ey}" rx="40" ry="${o.expr==='sorpresa'?50:42}" fill="#FBF7EE" ${ol(5)}/>`;
+    e+=`<circle cx="${ex+lx}" cy="${ey+4}" r="${o.expr==='sorpresa'?16:22}" fill="${INK}"/><circle cx="${ex+lx-8}" cy="${ey-6}" r="7" fill="#fff"/>`;
+    if(o.expr==='decidido')e+=`<path d="M${ex-46},${ey-30} L${ex+46},${ey-14*sx*-1-16}" ${ol(9)}/>`;
+    else if(o.expr==='triste')e+=`<path d="M${ex-40},${ey-46-sx*12} Q${ex},${ey-62} ${ex+40},${ey-46+sx*12}" ${ol(7)} fill="none"/>`;
+    else e+=`<path d="M${ex-38},${ey-52} Q${ex},${ey-66} ${ex+38},${ey-52}" ${ol(6)} fill="none"/>`;
+    e+=`<path d="M${ex-34},${ey+40} Q${ex},${ey+50} ${ex+34},${ey+40}" stroke="${INK}" stroke-width="3" fill="none" opacity=".6"/>`;return e;};
+  g+=eye(-1)+eye(1);
+  // nariz con brillo
+  g+=`<path d="M-48,-14 C-48,-44 48,-44 48,-14 C48,14 14,30 0,30 C-14,30 -48,14 -48,-14 Z" fill="#1E1A26"/><ellipse cx="-16" cy="-22" rx="14" ry="8" fill="#fff" opacity=".7"/>`;
+  // boca
+  if(o.expr==='sonrisa'||o.expr==='decidido')g+=`<path d="M0,30 V58 M-52,64 Q-26,${o.expr==='sonrisa'?100:78} 0,58 Q26,${o.expr==='sonrisa'?100:78} 52,64" ${ol(6)} fill="none"/>`+(o.expr==='sonrisa'?`<path d="M-24,80 Q0,118 24,80 Z" fill="#E77C7C" ${ol(4)}/>`:'');
+  else g+=`<path d="M0,30 V56 M-40,74 Q0,52 40,74" ${ol(6)} fill="none"/>`;
+  // pecas del hocico
+  for(const [x,y] of [[-70,40],[-84,62],[-60,70],[70,40],[84,62],[60,70]])g+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${INK}" opacity=".55"/>`;
+  if(o.sweat)g+=`<path d="M150,-190 q-16,26 0,36 q16,-10 0,-36 Z" fill="#BFE6FF" ${ol(4)}/>`;
+  // collar
+  if(o.collar)g+=`<path d="M-120,150 Q0,200 120,150 L120,185 Q0,235 -120,185 Z" fill="${o.collar}" ${ol(6)}/><circle cx="0" cy="215" r="22" fill="#E3A93B" ${ol(5)}/>`;
+  // gorra de Bartolo
+  if(o.cap){g+=`<g transform="translate(0,-48)"><path d="M-175,-150 C-170,-300 170,-300 175,-150 Z" fill="${o.cap}" ${ol(7)}/><path d="M60,-290 C150,-260 175,-200 175,-150 L100,-150 C110,-200 100,-250 60,-290 Z" fill="#7C2E24" opacity=".55"/>`;
+    g+=`<path d="M-190,-150 Q0,-110 190,-150 Q200,-120 180,-108 Q0,-70 -180,-108 Q-200,-120 -190,-150 Z" fill="#A9483A" ${ol(6)}/>`;
+    g+=`<g transform="translate(0,-215)"><rect x="-44" y="-36" width="88" height="68" rx="12" fill="#F4DBB9" ${ol(4)}/><circle cx="0" cy="6" r="14" fill="#C2624F"/>${[[-18,-14],[-6,-22],[6,-22],[18,-14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#C2624F"/>`).join('')}</g></g>`;}
+  return `<g transform="translate(${cx},${cy}) scale(${s})">${g}</g>`;}
+const BART={body:'#F1D9AC',dark:'#C9A777',muzzle:'#4A4552',cap:'#C2624F',id:'b'};
+const MAX={body:'#E3987F',dark:'#B8664F',muzzle:'#F4DBB9',collar:'#2F8F8D',id:'m'};
+// ---- escenas ----
+function calleAtardecer(t,u){ // plano general: calle de Bello con perspectiva, postes y cables
+  const px=-u*40;let g=`<rect width="1080" height="1920" fill="url(#dusk)"/><circle cx="560" cy="980" r="420" fill="url(#sunG)"/><circle cx="560" cy="980" r="95" fill="#FFF3D0"/>`;
+  for(const [x,y,k] of [[180,520,1],[760,380,.8],[420,300,.6]]){const cx=x+t*10;g+=`<g transform="translate(${cx},${y}) scale(${k})"><ellipse rx="170" ry="44" fill="#F7B48A"/><ellipse cx="-60" cy="-26" rx="100" ry="40" fill="#F9C79E"/><ellipse cx="60" cy="-30" rx="110" ry="44" fill="#F9C79E"/><path d="M-170,10 Q0,40 170,10" stroke="#B96A6B" stroke-width="10" fill="none" opacity=".6"/></g>`;}
+  g+=`<path d="M0,1150 L180,1060 L330,1110 L520,1030 L700,1100 L900,1040 L1080,1110 V1300 H0 Z" fill="#8A5A7A" opacity=".8"/>`;
+  g+=`<g transform="translate(${px},0)">`;
+  // edificios izquierda (perspectiva hacia el centro)
+  const bl=[[-60,700,300,0],[230,880,170,1],[390,980,110,2]];for(const [x,y,w,i] of bl){const h=1500-y;g+=`<path d="M${x},${y} L${x+w},${y+40} L${x+w},1500 L${x},1500 Z" fill="url(#brick)" ${ol(5)}/><path d="M${x},${y} L${x+w},${y+40} L${x+w},1500 L${x},1500 Z" fill="#3A2440" opacity="${.15+i*.1}"/>`;for(let r=0;r<Math.floor(h/120);r++)g+=`<path d="M${x+w*.25},${y+60+r*120+r*2} l${w*.4},${8} v60 l${-w*.4},-8 Z" fill="${(r+i)%2?'#FFD27A':'#3B3150'}" ${ol(4)}/>`;}
+  const br=[[780,680,360],[640,900,150],[560,990,90]];for(const [x,y,w] of br){g+=`<path d="M${x},${y+40} L${x+w},${y} L${x+w},1500 L${x},1500 Z" fill="#E7C9A3" ${ol(5)}/><path d="M${x},${y+40} L${x+w},${y} L${x+w},1500 L${x},1500 Z" fill="url(#hatchL)"/>`;for(let r=0;r<5;r++)g+=`<rect x="${x+w*.3}" y="${y+90+r*110}" width="${w*.35}" height="60" fill="${r%2?'#FFD27A':'#5A4A6A'}" ${ol(4)}/>`;}
+  // postes y cables
+  for(const [x,h] of [[120,1300],[900,1320],[470,1060],[640,1060]]){g+=`<rect x="${x-8}" y="${1500-h+(x>400&&x<700?400:0)}" width="16" height="${h-(x>400&&x<700?400:0)}" fill="${INK}"/><rect x="${x-60}" y="${1500-h+(x>400&&x<700?400:0)+40}" width="120" height="10" fill="${INK}"/>`;}
+  g+=`<path d="M60,240 Q300,330 470,480 M180,240 Q330,320 470,480 M960,220 Q760,320 640,480 M840,220 Q720,330 640,480" stroke="${INK}" stroke-width="4" fill="none"/>`;
+  g+=`</g>`;
+  g+=`<path d="M0,1500 L1080,1500 L1080,1920 L0,1920 Z" fill="url(#road)"/><path d="M540,1500 L520,1920 M540,1500 L560,1920" stroke="#F4E3B0" stroke-width="10" stroke-dasharray="60 50" opacity=".8"/><path d="M380,1500 L0,1800 M700,1500 L1080,1800" ${ol(5)}/>`;
+  return `<g transform="translate(540,1100) scale(${1.04+u*0.03}) translate(-540,-1100)">${g}</g>`;}
+function maxPlato(t,u){ // primer plano: Max mira el plato vacío
+  let g=`<rect width="1080" height="1920" fill="url(#warm)"/><rect x="0" y="0" width="1080" height="1920" fill="#3E2A33" opacity=".35"/>`;
+  g+=`<g filter="url(#blur8)" opacity=".7"><rect x="80" y="300" width="300" height="420" fill="#8A5A4A"/><rect x="720" y="260" width="260" height="380" fill="#FFD9A0" opacity=".6"/></g>`;
+  const k=1.55+u*0.06;g+=cabeza(540,860+Math.sin(t*2)*4,k,{...MAX,expr:'triste',look:0,sweat:u>1.6});
+  // plato vacío en primer plano, metálico
+  g+=`<g transform="translate(540,1520)"><ellipse cx="0" cy="40" rx="430" ry="70" fill="#000" opacity=".35"/><path d="M-400,-40 L400,-40 L330,90 L-330,90 Z" fill="#7FA8B0" ${ol(8)}/><path d="M-400,-40 L400,-40 L380,0 L-380,0 Z" fill="#B9D6DB"/><ellipse cx="0" cy="-40" rx="400" ry="70" fill="#5E8088" ${ol(8)}/><ellipse cx="0" cy="-30" rx="300" ry="44" fill="#4A6A72"/><path d="M-220,-60 Q-120,-80 -40,-70" stroke="#DDF1F4" stroke-width="10" fill="none" opacity=".8"/><path d="M200,-10 L260,60" stroke="url(#hatch)" stroke-width="40"/></g>`;
+  if(u>2.6){const p=seg(u,2.6,3.0);g+=`<text x="860" y="660" font-family="Comic Neue" font-weight="700" font-size="${110*back(p)}" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke" text-anchor="middle" transform="rotate(10,860,660)">?</text>`;}
+  return g;}
+function tormenta(t,u){ // noche de lluvia; relámpago en "truene"; un faro se acerca
+  const fl=t>9.55&&t<9.75?1:(t>9.75&&t<9.9?0.4:0);
+  let g=`<rect width="1080" height="1920" fill="url(#night)"/>`;
+  if(fl>0)g+=`<path d="M640,0 L590,260 L660,280 L560,560 L690,330 L620,310 L700,0 Z" fill="#FFFBE0"/>`;
+  g+=`<path d="M0,1080 L200,980 L420,1040 L640,960 L860,1030 L1080,970 V1500 H0 Z" fill="#141C30"/>`;
+  for(const [x,y,w] of [[0,900,260],[300,1000,180],[760,880,320]]){g+=`<rect x="${x}" y="${y}" width="${w}" height="${1500-y}" fill="#10162A" ${ol(4)}/>`;for(let r=0;r<5;r++)g+=`<rect x="${x+30}" y="${y+40+r*100}" width="${w*.3}" height="44" fill="${(r+x)%3?'#2A3350':'#E8C46A'}"/>`;}
+  g+=`<rect x="0" y="1500" width="1080" height="420" fill="#1B2232"/><path d="M540,1500 L500,1920 M540,1500 L580,1920" stroke="#E8D9A0" stroke-width="8" stroke-dasharray="50 50" opacity=".5"/>`;
+  // faro acercándose
+  const p=seg(u,0.6,2.8),r=lerp(8,90,p*p),y=lerp(1520,1640,p);
+  g+=`<path d="M${540-r*0.6},${y} L${540-r*6},1920 L${540+r*6},1920 L${540+r*0.6},${y} Z" fill="#FFF3C4" opacity="${0.12+p*0.2}"/><circle cx="540" cy="${y}" r="${r*2.4}" fill="#FFF3C4" opacity=".35" filter="url(#blur30)"/><circle cx="540" cy="${y}" r="${r}" fill="#FFFBE6"/>`;
+  // lluvia
+  for(let i=0;i<140;i++){const x=(i*73)%1180-60,yy=((i*157+t*1500)%2100)-100;g+=`<path d="M${x},${yy} l-18,60" stroke="#BFD6F2" stroke-width="3" opacity=".55"/>`;}
+  if(fl>0)g+=`<rect width="1080" height="1920" fill="#E8F0FF" opacity="${fl*0.7}"/>`;
+  return `<g transform="translate(${Math.sin(t*40)*fl*8},0)">${g}</g>`;}
+function revela(t,u){ // contrapicado de Bartolo con luz de contorno
+  const rev=seg(u,1.3,1.9);
+  let g=`<rect width="1080" height="1920" fill="url(#night)"/><circle cx="540" cy="700" r="${460+rev*120}" fill="#FFB46A" opacity="${0.25+rev*0.35}" filter="url(#blur60)"/>`;
+  for(let i=0;i<60;i++){const x=(i*91)%1180-60,yy=((i*157+t*1400)%2100)-100;g+=`<path d="M${x},${yy} l-14,50" stroke="#BFD6F2" stroke-width="3" opacity="${.45*(1-rev)}"/>`;}
+  // cuerpo (hombros) con camisa a cuadros de repartidor
+  g+=`<path d="M160,1920 C180,1500 330,1330 540,1320 C750,1330 900,1500 920,1920 Z" fill="url(#plaid)" ${ol(8)}/><path d="M540,1320 C750,1330 900,1500 920,1920 L700,1920 C720,1600 650,1420 540,1320 Z" fill="url(#hatch)"/>`;
+  g+=`<path d="M420,1340 L540,1480 L660,1340" fill="#F4DBB9" ${ol(6)}/>`;
+  const k=lerp(1.9,2.05,ease(seg(u,0,3)));
+  g+=cabeza(540,1080,k,{...BART,expr:rev>0.5?'decidido':'neutro',look:0,rim:'#FFD9A0'});
+  if(rev<1)g+=`<rect width="1080" height="1920" fill="#000" opacity="${0.55*(1-rev)}"/>`;
+  return `<g transform="translate(540,1300) scale(${1+u*0.02}) translate(-540,-1300)">${g}</g>`;}
+function moto(t,u){ // Bartolo en moto hacia la cámara, atardecer
+  let g=`<rect width="1080" height="1920" fill="url(#dusk)"/><circle cx="540" cy="1020" r="460" fill="url(#sunG)"/><circle cx="540" cy="1020" r="110" fill="#FFF3D0"/>`;
+  g+=`<path d="M0,1180 L220,1090 L420,1140 L640,1060 L860,1130 L1080,1080 V1320 H0 Z" fill="#8A5A7A"/>`;
+  g+=`<path d="M0,1250 L1080,1250 L1080,1920 L0,1920 Z" fill="url(#road)"/>`;
+  const off=(t*900)%220;for(let i=0;i<8;i++){const z=((i*220+off)%1600)/1600,y=1250+z*z*680,w=4+z*z*30;g+=`<rect x="${540-w/2}" y="${y}" width="${w}" height="${10+z*80}" fill="#F4E3B0" opacity=".85"/>`;}
+  for(let i=0;i<10;i++){const a=i*0.63,len=200+((i*53)%120);g+=`<path d="M${540+Math.cos(a)*420},${1400+Math.sin(a)*300} l${Math.cos(a)*len},${Math.sin(a)*len*0.7}" stroke="#FFF1D0" stroke-width="5" opacity=".55"/>`;}
+  const k=lerp(0.8,1.15,ease(u/5)),y=1420+Math.sin(t*20)*4;
+  let m=`<g transform="translate(540,${y}) scale(${k})">`;
+  m+=`<ellipse cx="0" cy="330" rx="300" ry="40" fill="#000" opacity=".35"/>`;
+  m+=`<path d="M-60,180 C-60,120 60,120 60,180 L60,320 C60,340 -60,340 -60,320 Z" fill="#2B2B33" ${ol(6)}/>`;  // rueda delantera
+  m+=`<path d="M-230,-10 C-170,-60 170,-60 230,-10 L200,120 C120,170 -120,170 -200,120 Z" fill="#C2624F" ${ol(7)}/><path d="M60,-40 C160,-40 220,0 210,90 L200,120 C140,150 90,160 40,160 Z" fill="url(#hatch)"/>`;
+  m+=`<circle cx="0" cy="40" r="56" fill="#FFF7DA" ${ol(6)}/><circle cx="0" cy="40" r="120" fill="#FFF3C4" opacity=".35" filter="url(#blur30)"/>`;
+  m+=`<path d="M-300,-90 L-150,-60 M300,-90 L150,-60" ${ol(10)}/><circle cx="-310" cy="-92" r="18" fill="${INK}"/><circle cx="310" cy="-92" r="18" fill="${INK}"/>`;
+  m+=`</g>`;
+  let tor=`<g transform="translate(540,${y}) scale(${k})"><path d="M-150,-60 C-170,-200 -110,-300 0,-300 C110,-300 170,-200 150,-60 Z" fill="url(#plaid)" ${ol(7)}/><path d="M40,-300 C120,-290 170,-200 150,-60 L60,-60 Z" fill="url(#hatch)"/><path d="M-130,-200 C-220,-170 -280,-120 -300,-92 M130,-200 C220,-170 280,-120 300,-92" stroke="#F1D9AC" stroke-width="44" stroke-linecap="round" fill="none"/><path d="M-130,-200 C-220,-170 -280,-120 -300,-92 M130,-200 C220,-170 280,-120 300,-92" ${ol(6)} fill="none" opacity=".0"/></g>`;
+  g+=tor+m+cabeza(540,y-260*k-120*k,0.95*k,{...BART,expr:'sonrisa',look:0,rim:'#FFE4B0'});
+  // caja de pedido detrás
+  g+=`<g transform="translate(${540+250*k},${y-150*k}) scale(${k}) rotate(8)"><rect x="-80" y="-70" width="160" height="140" rx="10" fill="#C2624F" ${ol(6)}/><circle cx="0" cy="0" r="30" fill="#F4DBB9"/></g>`;
+  return g;}
+function cierre(t,u){let g=`<rect width="1080" height="1920" fill="#1E3A44"/><circle cx="540" cy="820" r="${520+14*Math.sin(t*3)}" fill="#2F8F8D"/><rect width="1080" height="1920" filter="url(#grain)" opacity=".15"/>`;
+  g+=cabeza(540,760,1.2,{...BART,expr:'sonrisa',look:0});
+  const tx=(s,y,size,c,a)=>`<text x="540" y="${y}" font-family="Comic Neue" font-weight="700" font-size="${size}" fill="${c}" text-anchor="middle" stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="${seg(u,a,a+0.4)}">${s}</text>`;
+  g+=tx('Bartolo Pet Shop Delivery',1180,72,'#F4DBB9',0.1)+tx('WhatsApp 314 585 6688',1300,80,'#FFE14D',0.5)+tx('patitas.win · Bello',1410,60,'#fff',0.9);
+  return g;}
+const SC=[calleAtardecer,maxPlato,tormenta,revela,moto,cierre];
+function render(t){
+  let i=0;while(i<S.length-1&&t>=S[i+1])i++;
+  let g=SC[i](t,t-S[i]);
+  g+=`<rect width="1080" height="1920" filter="url(#grain)" opacity=".28"/><rect width="1080" height="1920" fill="url(#vig)"/>`;
+  g+=`<rect width="1080" height="96" fill="rgba(10,12,20,.7)"/><text x="540" y="62" font-family="Inter" font-weight="600" font-size="32" fill="#F4DBB9" text-anchor="middle">patitas.win · WhatsApp 314 585 6688</text>`;
+  g+=karaoke(t);
+  let f=0;for(const c of S.slice(1))f=Math.max(f,1-Math.abs(t-c)/0.18);f=Math.max(f,1-t/0.5,1-(DUR-t)/0.8);
+  if(f>0)g+=`<rect width="1080" height="1920" fill="#000" opacity="${clamp(f)}"/>`;
+  document.getElementById('s').innerHTML=DEFS+g;
+}
+window.render=render;render(parseFloat(new URLSearchParams(location.search).get('t'))||2);
+</script></body></html>
