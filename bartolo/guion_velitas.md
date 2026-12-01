@@ -4,7 +4,7 @@ Canal: Bartolo Pet Shop Delivery (Bello, Antioquia) · YouTube Shorts · vertica
 Publicación: **sábado 5 de diciembre** (antes de la noche de velitas, 7 de diciembre)
 Estilo: noche, andén y portería del conjunto con velitas y faroles de colores, corazones en pixel art, tipografía animada para el tip.
 Protagonista: **Max** (el perro del piloto y de la alborada). Narra Bartolo.
-Estado: **pendiente de validación por el veterinario Jovany.**
+Estado: **validado por el veterinario Jovany** (guion y video final).
 
 ## Guion
 

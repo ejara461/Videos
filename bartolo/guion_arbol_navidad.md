@@ -4,7 +4,7 @@ Canal: Bartolo Pet Shop Delivery (Bello, Antioquia) · YouTube Shorts · vertica
 Publicación: **jueves 3 de diciembre**
 Estilo: noche, sala con alumbrados decembrinos, corazones en pixel art, tipografía animada para el tip.
 Protagonista: **Lila** (la gata de los videos de la arena y la ventana). Narra Bartolo.
-Estado: **pendiente de validación por el veterinario Jovany.**
+Estado: **validado por el veterinario Jovany** (guion y video final).
 
 ## Guion
 

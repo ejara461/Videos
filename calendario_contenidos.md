@@ -21,9 +21,9 @@ Actualizado: 21 de noviembre de 2026. Lo listo cubre hasta el domingo 29 de novi
 | 3 | Mié 25 nov | "La Navidad de Canela": comidas de diciembre que le hacen daño | Alimentación / temporada | **Listo** · `navidad_canela_final.mp4` |
 | 4 | Vie 27 nov | "La ventana de Lila": mallas en ventanas y balcones | Cuidado (gatos) | **Listo** · `ventana_lila_final.mp4` |
 | 5 | Dom 29 nov | "La alborada de Max": pólvora (un día antes de la alborada del 30 de noviembre) | Salud / temporada | **Listo** · `polvora_max_final.mp4` |
-| 6 | Mar 1 dic | Uñas: cuándo y cómo cortarlas | Cuidado | Por escribir |
-| 7 | Jue 3 dic | El árbol de Navidad y tu mascota: adornos, cables y cintas | Convivencia / temporada | Por escribir |
-| 8 | Sáb 5 dic | Noche de velitas: velas, faroles y mascotas (antes del 7 de diciembre) | Convivencia / temporada | Por escribir |
+| 6 | Mar 1 dic | Uñas: cuándo y cómo cortarlas | Cuidado | **Listo** · `unas_canela_final.mp4` · validado |
+| 7 | Jue 3 dic | El árbol de Navidad y tu mascota: adornos, cables y cintas | Convivencia / temporada | **Listo (3D)** · `arbol_lila_3d_final.mp4` · validado |
+| 8 | Sáb 5 dic | Noche de velitas: velas, faroles y mascotas (antes del 7 de diciembre) | Convivencia / temporada | **Listo** · `velitas_max_final.mp4` · validado |
 | 9 | Lun 7 dic | Porciones de concentrado: no lo sobrealimentes | Alimentación | Por escribir |
 | 10 | Mié 9 dic | Rascador: por qué tu gato araña los muebles | Cuidado (gatos) | Por escribir |
 | 11 | Vie 11 dic | ¿Una mascota de regalo de Navidad? Adopción responsable | Convivencia | Por escribir |
@@ -40,6 +40,8 @@ Actualizado: 21 de noviembre de 2026. Lo listo cubre hasta el domingo 29 de novi
 | 22 | Sáb 2 ene | Calor e hidratación: agua fresca y sombra | Salud preventiva | Por escribir |
 | 23 | Lun 4 ene | Desparasitación: por qué es importante (consulta a tu veterinario) | Salud preventiva | Por escribir |
 | 24 | Mié 6 ene | Salud dental: cepillado y señales de alerta | Salud preventiva | Por escribir |
+
+**Extra (fuera del ritmo):** Lun 30 nov, "El refugio de Michi" (pólvora y gatos) · `refugio_michi_final.mp4` · validado.
 
 **Balance:** 24 publicaciones: 5 listas, 1 reutilización, 2 saludos cortos y 16 videos nuevos. Solo una es promoción directa de la tienda.
 

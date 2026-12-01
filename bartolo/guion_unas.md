@@ -4,7 +4,7 @@ Canal: Bartolo Pet Shop Delivery (Bello, Antioquia) · YouTube Shorts · vertica
 Publicación: **martes 1 de diciembre**
 Estilo: día, apartamento luminoso, corazones en pixel art, tipografía animada para el tip.
 Protagonista: **Canela** (la perrita del video de la lluvia). Narra Bartolo.
-Estado: **pendiente de validación por el veterinario Jovany.**
+Estado: **validado por el veterinario Jovany** (guion y video final).
 
 ## Guion
 
