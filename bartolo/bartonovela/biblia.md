@@ -1,6 +1,6 @@
 # Bartonovela, temporada 1: "De Sevilla a Bello"
 
-Serie de YouTube Shorts / Reels de Bartolo Pet Shop Delivery. Basada en la historia real de Bartolo, que existió y se llamaba así. Los nombres de las personas se cambian. Jovany autorizó que un personaje se inspire en él.
+Serie de YouTube Shorts / Reels de Bartolo Pet Shop Delivery. Basada en la historia real de Bartolo, que existió y se llamaba así. Llegó a la familia cuando Jairo y Jovany eran niños (según una foto familiar de Jairo, que no se sube al repositorio). Era un cachorro crema claro, peludo, de orejas suaves y caídas. Su nombre viene de la canción "Peso sobre peso" ("la Bartola"). Solo se nombra la canción; no se usa su audio ni su letra. Los nombres de las personas se cambian. Jovany autorizó que un personaje se inspire en él.
 
 - **Tono:** telenovela antioqueña, entre dramática y cómica. Zoom dramático, piano de tensión, truenos en el momento justo, dichos de la mamá y comentarios de los animales.
 - **Realismo con ficción:** lugares reales (Sevilla, corregimiento de Ebéjico, y Bello) y una historia de migración que viven muchas familias de Bello. Los diálogos y las situaciones son de novela.
@@ -24,8 +24,8 @@ Cada capítulo debe entenderse solo, sin haber visto los demás.
 | Personaje | Inspirado en | Cómo es | Voz (por definir con pruebas) |
 |---|---|---|---|
 | **Bartolo** | Bartolo, el perro real | Cachorro criollo color crema, curioso, noble y torpe. Le da miedo lo nuevo, pero es valiente cuando alguien lo necesita. De adulto, con su gorra roja de repartidor. | Habla solo con los otros animales: voz joven y simpática. Con los humanos, ladridos. |
-| **Joaquín, "Joaco"** | Jairo | Hermano mayor. Práctico, terco y de pocas palabras; siempre está sacando cuentas. Al principio no quiere el perro y termina siendo su mejor amigo. Tiene la idea del negocio. | Hombre de unos 30 años, antioqueño, seco pero cálido. |
-| **Esteban, "Teban"** | Jovany | Hermano menor. Cariñoso, sueña con ser veterinario y es el que encuentra a Bartolo. En Bello estudia veterinaria y es quien sabe cuidar a las mascotas. | Hombre joven, alegre y dulce. |
+| **Joaquín, "Joaco"** | Jairo | Hermano mayor. Niño de unos 9 años en los capítulos 1 y 2; joven adulto desde el capítulo 3. Práctico, terco y de pocas palabras; siempre está sacando cuentas. Al principio no quiere el perro y termina siendo su mejor amigo. Tiene la idea del negocio. | Hombre de unos 30 años, antioqueño, seco pero cálido. |
+| **Esteban, "Teban"** | Jovany | Hermano menor. Niño de unos 5 años en los capítulos 1 y 2; joven desde el capítulo 3. Cariñoso, sueña con ser veterinario y es el que encuentra a Bartolo. En Bello estudia veterinaria y es quien sabe cuidar a las mascotas. | Hombre joven, alegre y dulce. |
 | **Doña Rosa** | Personaje de ficción | La mamá. Matrona antioqueña, brava por fuera y blanda por dentro. "¡En esta casa no entra un perro!" y a la semana le está dando arepa. Llena de dichos. | Mujer mayor, antioqueña, enérgica. |
 | **Tico** | Ficción | El loro de la tienda de la plaza. Chismoso oficial de Sevilla; cuenta todo lo que pasa. | Voz chillona y graciosa. |
 | **Pancha** | Ficción (en la foto hay un caballo amarrado en la plaza) | La yegua de la plaza, vieja y sabia. Le da consejos a Bartolo. | Voz lenta y grave. |
@@ -54,8 +54,8 @@ Datos de Sevilla de fuentes públicas: fundada en 1912, antes se llamaba "Ceja A
 | Cap. | Fecha | Título | Qué pasa | Final abierto |
 |---|---|---|---|---|
 | 1 | Mar 8 dic | **Bajo la ceiba** | Tarde de aguacero. Esteban encuentra un cachorro tiritando bajo la ceiba y Joaquín no quiere problemas. Se lo llevan escondido y Tico lo grita a toda la plaza. | Doña Rosa: "¡En esta casa no entra un perro!" |
-| 2 | Jue 10 dic | **Un nombre para el intruso** | El cachorro intenta ganarse a doña Rosa y todo le sale mal, hasta que hace algo que la conquista. Lo llaman Bartolo. | Joaquín recibe una llamada: hay trabajo en Bello. |
-| 3 | Mar 15 dic | **Adiós, Sevilla** | La decisión de irse. Despedida de doña Rosa, de Tico y de Pancha, y la última tarde bajo la ceiba. | El bus arranca... y Bartolo no está. |
+| 2 | Jue 10 dic | **Un nombre para el intruso** | El cachorro intenta ganarse a doña Rosa y todo le sale mal, hasta que hace algo que la conquista. En la radio suena "Peso sobre peso" (solo se nombra; música propia) y de "la Bartola" sale su nombre: Bartolo. | Joaquín recibe una llamada: hay trabajo en Bello. |
+| 3 | Mar 15 dic | **Adiós, Sevilla** | **"Años después..."**: Bartolo ya es adulto y los hermanos son jóvenes. La decisión de irse. Despedida de doña Rosa, de Tico y de Pancha, y la última tarde bajo la ceiba. | El bus arranca... y Bartolo no está. |
 | 4 | Jue 17 dic | **La ciudad que no duerme** | Bartolo alcanza el bus. Llegada a Bello: ruido, metro, edificios y miedo. | En el conjunto, doña Gloria: "Aquí el reglamento es claro". |
 | 5 | Mar 22 dic | **Amor a primera vista** | Lo dejan quedarse. Bartolo conoce a Max, Lila y Michi... y ve a Canela. Zoom de novela y corazones. | Michi lo observa todo desde la ventana. |
 | 6 | Jue 24 dic | **La idea** | Navidad en Bello. Los vecinos no tienen tiempo de comprar la comida de sus mascotas. Joaquín tiene la idea: llevarla a domicilio, con Esteban y Bartolo en la moto. | El pedido de Canela desaparece. |
@@ -69,6 +69,6 @@ Datos de Sevilla de fuentes públicas: fundada en 1912, antes se llamaba "Ceja A
 - Lo que tenga que ver con salud dentro de la historia pasa por la validación de Jovany.
 
 ## Pendiente
-- **¿Por qué se llamó Bartolo?** Si hay una historia real del nombre, la uso en el capítulo 2.
-- **¿Cómo era el Bartolo real** (color, tamaño)? Para parecerse más.
+- Nombre: resuelto (canción "Peso sobre peso").
+- Apariencia: resuelto (crema claro, peludo, orejas caídas).
 - **Voces:** pruebas con Google para cada personaje antes del capítulo 1.
