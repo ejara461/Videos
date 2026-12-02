@@ -160,7 +160,7 @@ const Destello: React.FC<{ f: number }> = ({ f }) => {
   return null;
 };
 
-export const ArbolShort: React.FC = () => {
+export const ArbolShort: React.FC<{ sinAudio?: boolean }> = ({ sinAudio }) => {
   const f = useCurrentFrame(), t = f / FPS;
   const [tex, setTex] = useState<Record<string, THREE.Texture> | null>(null);
   const [h1] = useState(() => delayRender("texturas"));
@@ -173,7 +173,7 @@ export const ArbolShort: React.FC = () => {
   if (!tex) return null;
   return (
     <AbsoluteFill style={{ background: "#101826" }}>
-      <Audio src={staticFile("arbol_audio.mp3")} />
+      {sinAudio ? null : <Audio src={staticFile("arbol_audio.mp3")} />}
       {t < 51.9 ? (
         <ThreeCanvas width={1080} height={1920} shadows="percentage" gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }} camera={{ fov: 46, near: 0.1, far: 300 }}>
           <Inner tex={tex} />
