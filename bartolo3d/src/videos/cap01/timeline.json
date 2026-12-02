@@ -1,0 +1,257 @@
+{
+ "DUR": 162.45,
+ "shots": [
+  {
+   "id": "grito",
+   "a": 0.25,
+   "b": 3.99
+  },
+  {
+   "id": "rebobina",
+   "a": 3.99,
+   "b": 7.51
+  },
+  {
+   "id": "titulo",
+   "a": 7.51,
+   "b": 10.71
+  },
+  {
+   "id": "pano",
+   "a": 10.71,
+   "b": 26.71
+  },
+  {
+   "id": "escuela",
+   "a": 26.71,
+   "b": 43.48
+  },
+  {
+   "id": "corredor",
+   "a": 43.48,
+   "b": 55.9
+  },
+  {
+   "id": "joaco",
+   "a": 55.9,
+   "b": 71.8
+  },
+  {
+   "id": "teban",
+   "a": 71.8,
+   "b": 86.83
+  },
+  {
+   "id": "tienda",
+   "a": 86.83,
+   "b": 101.01
+  },
+  {
+   "id": "ceiba",
+   "a": 101.01,
+   "b": 108.64
+  },
+  {
+   "id": "encuentro",
+   "a": 108.64,
+   "b": 127.22
+  },
+  {
+   "id": "carrera",
+   "a": 127.22,
+   "b": 133.01
+  },
+  {
+   "id": "puerta",
+   "a": 133.01,
+   "b": 142.18
+  },
+  {
+   "id": "final",
+   "a": 142.18,
+   "b": 159.65
+  },
+  {
+   "id": "firma",
+   "a": 159.65,
+   "b": 162.25
+  }
+ ],
+ "lines": [
+  {
+   "k": "r2",
+   "who": "R",
+   "a": 0.25,
+   "d": 3.44,
+   "text": "¡En esta casa NO entra un perro!",
+   "shot": "grito"
+  },
+  {
+   "k": "na",
+   "who": "N",
+   "a": 3.99,
+   "d": 3.07,
+   "text": "Pero empecemos por el principio...",
+   "shot": "rebobina"
+  },
+  {
+   "k": "nb",
+   "who": "N",
+   "a": 11.01,
+   "d": 15.25,
+   "text": "En Sevilla, corregimiento de Ebéjico, al que llaman el Balconcito de Occidente, el tiempo se medía con dos relojes: las campanas de la iglesia... y la sombra de la vieja ceiba del parque.",
+   "shot": "pano"
+  },
+  {
+   "k": "nc",
+   "who": "N",
+   "a": 26.91,
+   "d": 16.12,
+   "text": "Allí vivía doña Rosa, la maestra de la escuela. Cariñosa con sus alumnos, estricta con las tareas... y con una regla que nadie se atrevía a romper: en su casa, cada cosa en su lugar.",
+   "shot": "escuela"
+  },
+  {
+   "k": "nd",
+   "who": "N",
+   "a": 43.68,
+   "d": 11.77,
+   "text": "Le gustaban sus begonias del corredor, el tinto de las cinco y las novelas de la radio. Lo que no le gustaba... era el desorden.",
+   "shot": "corredor"
+  },
+  {
+   "k": "ne",
+   "who": "N",
+   "a": 56.1,
+   "d": 15.25,
+   "text": "Su hijo mayor, Joaquín, \"Joaco\", tenía nueve años y cabeza de viejo: hacía cuentas de todo, ahorraba cada moneda en un tarro de galletas... y soñaba con tener, algún día, su propio negocio.",
+   "shot": "joaco"
+  },
+  {
+   "k": "nf",
+   "who": "N",
+   "a": 72.0,
+   "d": 14.38,
+   "text": "Y Esteban, \"Teban\", de cinco, no podía ver un animal sin querer curarlo: pajaritos con el ala rota, gatos flacos... y hasta una gallina coja que lo seguía a todas partes.",
+   "shot": "teban"
+  },
+  {
+   "k": "ng",
+   "who": "N",
+   "a": 87.23,
+   "d": 11.33,
+   "text": "Y en la tienda de la plaza vivía Tico, el loro, que se sabía la vida de todo el pueblo... y la contaba gratis.",
+   "shot": "tienda"
+  },
+  {
+   "k": "tico0",
+   "who": "C",
+   "a": 99.01,
+   "d": 1.7,
+   "text": "¡Buenos días, chismosos!",
+   "shot": "tienda"
+  },
+  {
+   "k": "nh",
+   "who": "N",
+   "a": 101.31,
+   "d": 5.68,
+   "text": "Pero una tarde de aguacero... bajo la vieja ceiba, alguien lloraba.",
+   "shot": "ceiba"
+  },
+  {
+   "k": "t1",
+   "who": "T",
+   "a": 109.44,
+   "d": 7.37,
+   "text": "¡Ey, chiquito! ¿Y vos qué hacés aquí solito? Está helado, hay que secarlo y abrigarlo.",
+   "shot": "encuentro"
+  },
+  {
+   "k": "j1",
+   "who": "J",
+   "a": 117.11,
+   "d": 2.94,
+   "text": "Teban, vámonos, que nos coge el agua.",
+   "shot": "encuentro"
+  },
+  {
+   "k": "t2",
+   "who": "T",
+   "a": 120.35,
+   "d": 2.8,
+   "text": "No lo podemos dejar aquí, Joaco.",
+   "shot": "encuentro"
+  },
+  {
+   "k": "j2",
+   "who": "J",
+   "a": 123.45,
+   "d": 3.47,
+   "text": "Ay, hermanito... mi mamá nos mata.",
+   "shot": "encuentro"
+  },
+  {
+   "k": "tico",
+   "who": "C",
+   "a": 127.72,
+   "d": 4.99,
+   "text": "¡Chisme, chisme! ¡Los muchachos de doña Rosa llevan un perro! ¡Un perro!",
+   "shot": "carrera"
+  },
+  {
+   "k": "r1",
+   "who": "R",
+   "a": 133.61,
+   "d": 1.33,
+   "text": "¿Y eso qué es?",
+   "shot": "puerta"
+  },
+  {
+   "k": "t3",
+   "who": "T",
+   "a": 135.24,
+   "d": 2.9,
+   "text": "Un perrito, amá...",
+   "shot": "puerta"
+  },
+  {
+   "k": "r2",
+   "who": "R",
+   "a": 138.44,
+   "d": 3.44,
+   "text": "¡En esta casa NO entra un perro!",
+   "shot": "puerta"
+  },
+  {
+   "k": "ni",
+   "who": "N",
+   "a": 142.58,
+   "d": 16.62,
+   "text": "Doña Rosa nunca rompía una regla. Pero esa noche, por primera vez... la lluvia no fue lo único que tocó a su puerta. ¿Se quedará el cachorro? No se pierda el próximo capítulo... este jueves.",
+   "shot": "final"
+  }
+ ],
+ "events": {
+  "truenos": [
+   0.15,
+   138.44
+  ],
+  "zoom": [
+   138.44
+  ]
+ },
+ "faltan": [
+  "r2",
+  "na",
+  "nb",
+  "nc",
+  "nd",
+  "ne",
+  "nf",
+  "ng",
+  "tico0",
+  "nh",
+  "r2",
+  "ni"
+ ]
+}
