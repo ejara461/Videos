@@ -1,0 +1,152 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="lib.js"></script><script src="lib_escenas.js"></script><script src="lib_bano.js"></script><script src="lib_gatos.js"></script><script src="lib_polvora.js"></script>
+<script>
+// Versión de 40 s (gancho al inicio) generada a partir de velitas.html: el render nuevo mapea cada instante a la escena vieja.
+// Short "Max y la noche de velitas" — tiempos ajustados a la voz de ElevenLabs (voz_velitas_elevenlabs.mp3, desplazada 0.3 s)
+const S=[0,3.5,10.3,14.6,19.1,23.5,29.7,37.3,41.0,44.9];
+const DUR=56.0;
+const SUBS=[
+ [0.3,3.3,['La noche de velitas,','Bello se ilumina.']],
+ [3.6,10.2,['La familia de Max prendió las velas en el andén...','y Max estaba suelto, feliz, al lado.']],
+ [10.4,14.5,['Con un movimiento de la cola, casi se quema...','y tumbó un farol.']],
+ [14.7,19.0,['Después quiso lamer la cera,','y con los voladores se asustó.']],
+ [23.6,29.6,['Mantenlo lejos de las velas: con correa','o, mejor, adentro, en un lugar tranquilo.']],
+ [29.8,37.2,['Pon las velas donde no las alcance y nunca','las dejes encendidas solas. Adentro, velas LED.']],
+ [41.1,44.8,['Este año, Max vio las velitas','desde adentro, tranquilo.']]];
+function cam(g,k,cx=540,cy=1200){return `<g transform="translate(${cx},${cy}) scale(${k}) translate(${-cx},${-cy})">${g}</g>`;}
+function mv(u,a,b,x0,x1,f=ease){const p=seg(u,a,b);return {x:lerp(x0,x1,f(p)),m:p>0&&p<1};}
+function subs(t,col){let g='';for(const [a,b,L] of SUBS){if(t<a||t>b)continue;const op=Math.min(seg(t,a,a+0.3),1-seg(t,b-0.3,b));L.forEach((l,i)=>g+=`<text x="540" y="${250+i*66}" font-family="Comic Neue" font-weight="700" font-size="46" fill="${col}" text-anchor="middle" stroke="${P.night}" stroke-width="8" paint-order="stroke" opacity="${op}">${l}</text>`);}return g;}
+function big(lines,y,p,col=P.cream,hl=P.terraL,size=96){if(p<=0)return '';const k=back(Math.min(1,p*1.6));let g='';
+  lines.forEach((l,i)=>{const c=l.startsWith('*')?hl:col;const s=l.replace('*','');g+=`<text x="540" y="${y+i*size*1.12}" font-family="Comic Neue" font-weight="700" font-size="${size}" fill="${c}" text-anchor="middle" stroke="${P.night}" stroke-width="10" paint-order="stroke">${s}</text>`;});
+  return `<g transform="translate(540,${y}) scale(${k}) translate(-540,${-y})">${g}</g>`;}
+function etiqueta(x,y,txt,p){if(p<=0)return '';const k=back(p);return `<g transform="translate(${x},${y}) scale(${k})"><rect x="${-txt.length*13-24}" y="-34" width="${txt.length*26+48}" height="64" rx="32" fill="${P.cream}" stroke="${P.navy}" stroke-width="5"/><text x="0" y="12" font-family="Inter" font-weight="800" font-size="34" fill="${P.navy}" text-anchor="middle">${txt}</text></g>`;}
+// ---------- velas y faroles ----------
+function llama(x,y,k,t,i){const f=1+0.12*Math.sin(t*17+i*2)+0.06*Math.sin(t*31+i);return `<g transform="translate(${x},${y}) scale(${k})"><circle cy="-16" r="40" fill="#FFD25A" opacity=".22" filter="url(#blur14)"/><path d="M0,0 C-12,-10 -10,-28 0,${-44*f} C10,-28 12,-10 0,0 Z" fill="#FFB347" ${ol(2)}/><path d="M0,-4 C-5,-10 -4,-20 0,${-28*f} C4,-20 5,-10 0,-4 Z" fill="#FFF3C4"/></g>`;}
+function vela(x,y,k,t,i,lit=true){return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><rect x="-14" y="-70" width="28" height="70" rx="4" fill="#F4F0E8" ${ol(4)}/><path d="M0,-70 v-10" stroke="${P.navy}" stroke-width="3"/></g>`+(lit?llama(x,y-80*k,k,t,i):'');}
+function farol(x,y,k,t,c,i,rot=0,lit=true){let g=`<g transform="translate(${x},${y}) rotate(${rot}) scale(${k})" filter="url(#wob)"><path d="M-40,0 L-34,-110 L34,-110 L40,0 Z" fill="${c}" opacity=".9" ${ol(4)}/><path d="M-34,-110 L-20,-130 L20,-130 L34,-110" fill="${P.navy}"/><path d="M-36,-40 h72 M-38,-75 h74" stroke="#fff" stroke-width="3" opacity=".5"/></g>`;
+  if(lit)g+=`<circle cx="${x}" cy="${y-55*k}" r="${70*k}" fill="${c}" opacity=".25" filter="url(#blur14)"/>`;return g;}
+function cera(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})"><path d="M-60,0 C-60,-14 -20,-20 0,-12 C20,-22 64,-14 60,0 Z" fill="#F4F0E8" ${ol(3)}/></g>`;}
+function fila(t,x0,x1,y,k,o={}){let g='';const n=o.n||6;for(let i=0;i<n;i++){const x=lerp(x0,x1,i/(n-1));g+=i%2?farol(x,y,k,t,XMAS[i%6],i):vela(x,y,k*0.9,t,i);}return g;}
+// ---------- ambientes ----------
+function andenNoche(t){let g=nightCity(t);
+  g+=`<rect x="0" y="1180" width="1080" height="320" fill="#2A3A44" ${ol(4)}/>`;   // muro bajo del conjunto
+  for(let i=0;i<9;i++)g+=`<rect x="${i*124+8}" y="1196" width="110" height="60" rx="6" fill="#33464F"/>`;
+  g+=`<rect x="0" y="1500" width="1080" height="420" fill="#5C6A70"/><path d="M0,1500 H1080" ${ol()}/>`;
+  for(let i=0;i<8;i++)g+=`<path d="M${i*150},1500 L${i*150-90},1920" stroke="#4E5B61" stroke-width="5"/>`;
+  return g;}
+function cuarto(t,o={}){let g=`<rect width="1080" height="1920" fill="#2B2F45"/>`;
+  g+=`<g filter="url(#wob)"><rect x="560" y="520" width="420" height="520" rx="20" fill="#0B1620" ${ol()}/></g>`;
+  for(let i=0;i<5;i++)g+=`<circle cx="${620+i*80}" cy="${960-(i%2)*30}" r="9" fill="${XMAS[i]}" opacity="${0.5+0.5*Math.sin(t*3+i)}"/>`;
+  for(let i=0;i<4;i++)g+=llama(640+i*90,1000,0.5,t,i);
+  g+=`<g filter="url(#wob)"><path d="M770,520 V1040 M560,780 H980" ${ol(6)}/></g>`;
+  g+=`<circle cx="300" cy="700" r="300" fill="#F4DBB9" opacity=".08" filter="url(#blur40)"/>`;
+  g+=`<rect x="0" y="1480" width="1080" height="440" fill="#232638"/><path d="M0,1480 H1080" ${ol()}/><ellipse cx="420" cy="1620" rx="380" ry="70" fill="${P.teal}" opacity=".5"/>`;
+  return g;}
+function correa(x1,y1,x2,y2){return `<path d="M${x1},${y1} Q${(x1+x2)/2},${Math.max(y1,y2)+60} ${x2},${y2}" stroke="${P.terra}" stroke-width="7" fill="none" stroke-linecap="round"/>`;}
+// ---------- corazones ----------
+let HX=540,HY=900;
+function heartState(t){
+  if(t<S[1]||(t>=S[4]&&t<S[8])||t>=S[9])return null;
+  if(t<12.1)return {n:5};
+  if(t<13.3)return {n:4,hit:seg(t,12.1,12.5)};
+  if(t<17.0)return {n:3,hit:seg(t,13.3,13.7)};
+  if(t<S[4])return {n:2,hit:seg(t,17.0,17.4)<1?seg(t,17.0,17.4):0,pulse:true};
+  if(t<41.3)return {n:2,dim:true};
+  if(t<43.2){const k=2+Math.min(3,Math.floor((t-41.3)/0.5)+1);return {n:k,gain:seg((t-41.3)%0.5,0,0.25)};}
+  return {n:5,shine:true};}
+// ---------- escenas ----------
+function e1(t,u){let g=streetBG(t);
+  const off=(t*260)%700;for(let i=-1;i<3;i++)g+=garland(i*700-off,560,i*700-off+700,600,70,t,18,i);
+  for(let i=-1;i<9;i++){const x=((i*150-t*260)%1500+1500)%1500-150;g+=(i%2?farol(x,1610,0.7,t,XMAS[(i+6)%6],i):vela(x,1610,0.7,t,i));}
+  const bob=Math.sin(t*18)*3;g+=`<ellipse cx="540" cy="1505" rx="230" ry="18" fill="#000" opacity=".4"/><g transform="translate(0,${bob})">`+bartolo(470,1425,1.0,{expr:'happy'})+`<g transform="translate(470,1425)" filter="url(#wob)">${HELMET}</g>`+scooterMin(540,1500,1.3,t)+`</g>`;
+  return cam(g,1+u*0.006);}
+function e2(t,u){HX=540;HY=1000;let g=andenNoche(t);
+  g+=duena(240,1580,1.0,{expr:'feliz',arm:'M54,-250 C90,-230 110,-190 120,-150'});
+  g+=fila(t,380,1020,1660,0.9,{n:6});
+  const m=mv(u,2.8,4.4,1200,720);g+=max2(m.x,1780,1.15,{expr:'happy',wag:Math.sin(t*16)*28,flip:true});
+  return cam(g,1.03-u*0.004,600,1500);}
+function e3(t,u){HX=540;HY=900;let g=andenNoche(t);
+  const wag=u<2.8?Math.sin(t*16)*34:0;
+  g+=vela(420,1700,1.3,t,1)+farol(620,1700,1.3,t,XMAS[2],2,u>2.6?lerp(0,80,ease(seg(u,2.6,3.1))):0,u<3.1);
+  if(u>3.1){for(let i=0;i<3;i++){const p=((u*0.7+i/3)%1);g+=`<circle cx="${700+Math.sin(p*5+i)*20}" cy="${1640-p*160}" r="${14+p*20}" fill="#8A949A" opacity="${0.6*(1-p)}"/>`;}}
+  g+=max2(250,1800,1.2,{expr:u>1.2&&u<2.4?'up':'happy',wag:-wag,flip:true});
+  if(u>1.0&&u<2.0){const p=seg(u,1.0,2.0);g+=`<g transform="translate(300,1500) scale(${back(Math.min(1,p*2))})"><text font-family="Inter" font-weight="900" font-size="80" fill="#FFD25A" stroke="${P.navy}" stroke-width="10" paint-order="stroke" text-anchor="middle">¡UY!</text></g>`;}
+  return cam(g,1.12,420,1600);}
+function e4(t,u){HX=540;HY=900;let g=andenNoche(t);
+  g+=firework(300,520,seg(u,1.8,3.2),'#C2624F',16,170)+firework(780,420,seg(u,2.4,3.8),'#9FE3D9',14,140);
+  g+=cera(560,1720,1.4)+vela(760,1700,1.1,t,3);
+  if(u<1.9)g+=max2(lerp(300,380,ease(seg(u,0,0.8))),1800,1.15,{expr:'up',chew:u>0.8?t*16:0});
+  else g+=maxAsustado(300,1800,1.15,{shake:true,t});
+  g+=boom(820,620,seg(u,1.9,2.9));
+  return cam(g,1.06,520,1500);}
+function e5(t,u){let g=`<rect width="1080" height="1920" fill="${P.night}"/><circle cx="540" cy="1050" r="600" fill="url(#tealglow)"/>`+garland(-20,160,1100,160,30,t,24,0);
+  g+=big(['Ellos no saben','*que el fuego quema'],560,seg(u,0.1,0.5),P.cream,P.terraL,88);
+  g+=`<g transform="translate(540,1100) scale(${back(seg(u,1.0,1.5))})">${vela(0,90,2.2,t,0)}</g>`;
+  const q=seg(u,2.7,3.2);if(q>0){const k=back(q);g+=`<g transform="translate(540,1520) scale(${k})"><rect x="-380" y="-80" width="760" height="140" rx="40" fill="${P.terra}" stroke="${P.cream}" stroke-width="6"/><text y="20" font-family="Comic Neue" font-weight="700" font-size="84" fill="#fff" text-anchor="middle">Velitas seguras</text></g>`;}
+  return g;}
+function e6(t,u){
+  if(u<2.7){HX=540;HY=1000;let g=andenNoche(t);g+=fila(t,620,1020,1660,0.85,{n:4});
+    g+=duena(200,1640,1.0,{expr:'feliz',arm:'M54,-250 C80,-220 92,-200 100,-180'});
+    g+=max2(330,1800,1.1,{expr:'happy',wag:Math.sin(t*8)*14,flip:false});
+    g+=correa(290,1462,450,1600);
+    g+=etiqueta(540,780,'LEJOS DE LAS VELAS',seg(u,0.2,0.6))+etiqueta(540,870,'CON CORREA',seg(u,1.8,2.2));
+    return cam(g,1.02,540,1450);}
+  const v=u-2.7;let g=cuarto(t);g+=maxLie(420,1600,1.1,{t,expr:'happy'});
+  g+=etiqueta(540,780,'MEJOR ADENTRO',seg(v,0.1,0.5))+etiqueta(540,870,'EN UN LUGAR TRANQUILO',seg(v,1.4,1.8));
+  return cam(g,1.0+v*0.006,500,1400);}
+function e7(t,u){
+  if(u<4.6){HX=540;HY=1000;let g=andenNoche(t);
+    for(let i=0;i<5;i++){const x=150+i*190;g+=farol(x,1180,0.9,t,XMAS[i],i);}   // sobre el muro, fuera de su alcance
+    g+=max2(540,1800,1.1,{expr:'happy',wag:Math.sin(t*8)*12});
+    g+=correa(480,1640,300,1500)+duena(240,1640,1.0,{expr:'feliz',arm:'M54,-250 C70,-220 70,-180 66,-150'});
+    g+=etiqueta(540,780,'FUERA DE SU ALCANCE',seg(u,0.3,0.7))+etiqueta(540,870,'NUNCA ENCENDIDAS SOLAS',seg(u,2.4,2.8));
+    return cam(g,1.02,540,1400);}
+  const v=u-4.6;let g=cuarto(t);
+  g+=`<g filter="url(#wob)"><rect x="90" y="1260" width="420" height="40" rx="10" fill="#8A5A3B" ${ol()}/><path d="M130,1300 V1480 M470,1300 V1480" stroke="#8A5A3B" stroke-width="20"/></g>`;
+  for(let i=0;i<3;i++){const x=180+i*120;g+=`<g transform="translate(${x},1260)" filter="url(#wob)"><rect x="-22" y="-80" width="44" height="80" rx="6" fill="#F4F0E8" ${ol(4)}/><path d="M0,-80 C-10,-90 -8,-110 0,-118 C8,-110 10,-90 0,-80 Z" fill="#FFE08A" ${ol(2)}/></g><circle cx="${x}" cy="1160" r="50" fill="#FFE08A" opacity=".25" filter="url(#blur14)"/>`;}
+  g+=maxLie(760,1640,1.0,{t,expr:'happy'});
+  g+=etiqueta(540,780,'ADENTRO: VELAS LED',seg(v,0.1,0.5));
+  return cam(g,1.0,540,1400);}
+function e8(t,u){let g=`<rect width="1080" height="1920" fill="${P.night}"/><circle cx="540" cy="1050" r="600" fill="url(#tealglow)"/>`;
+  const p=back(seg(u,0.1,0.6));g+=`<g transform="translate(540,800) scale(${p})"><circle r="150" fill="${P.cream}" ${ol(6)}/><path d="M-30,-90 h60 v60 h60 v60 h-60 v60 h-60 v-60 h-60 v-60 h60 Z" fill="${P.terra}" ${ol(5)}/></g>`;
+  const lines=[['¿Se quemó',P.cream,0.2],['o se comió la cera?',P.cream,0.6],['Llévalo al veterinario.',P.terraL,2.0]];
+  lines.forEach(([l,c,a],i)=>{const q=seg(u,a,a+0.4);if(q>0)g+=`<text x="540" y="${1130+i*105+(i>1?50:0)}" font-family="Comic Neue" font-weight="700" font-size="76" fill="${c}" text-anchor="middle" opacity="${q}">${l}</text>`;});
+  return g;}
+function e9(t,u){HX=470;HY=930;let g=cuarto(t);
+  g+=max2(560,1640,1.15,{expr:'happy',wag:Math.sin(t*6)*12});
+  return cam(g,1.06-u*0.01,620,1300);}
+function e10(t,u){let g=`<rect width="1080" height="1920" fill="${P.night}"/><circle cx="540" cy="900" r="560" fill="url(#tealglow)"/>`+garland(-20,170,1100,170,40,t,24,0);
+  g+=`<text x="540" y="400" font-family="Comic Neue" font-weight="700" font-size="104" fill="${P.cream}" text-anchor="middle" opacity="${seg(u,0.1,0.5)}">Bartolo</text><text x="540" y="470" font-family="Comic Neue" font-weight="700" font-size="48" fill="${P.terraL}" text-anchor="middle" opacity="${seg(u,0.1,0.5)}">Pet Shop Delivery · Bello</text>`;
+  g+=`<ellipse cx="560" cy="1135" rx="230" ry="20" fill="#000" opacity=".3"/>`+bartolo(500,1130,1.7,{expr:'happy'});
+  const p=back(seg(u,2.5,2.9));g+=`<g transform="translate(540,1340) scale(${p})"><rect x="-430" y="-90" width="860" height="180" rx="40" fill="#fff" stroke="${P.navy}" stroke-width="8"/><text x="0" y="36" font-family="Inter" font-weight="800" font-size="104" fill="${P.terra}" text-anchor="middle">314 585 6688</text></g>`;
+  g+=`<text x="540" y="1530" font-family="Comic Neue" font-weight="700" font-size="50" fill="#fff" text-anchor="middle" opacity="${seg(u,2.4,2.7)}">Pide por WhatsApp</text>`;
+  g+=`<text x="540" y="1640" font-family="Inter" font-weight="800" font-size="64" fill="${P.cream}" text-anchor="middle" opacity="${seg(u,7.7,8.1)}">patitas.win</text>`;
+  return g;}
+const SC=[e1,e2,e3,e4,e5,e6,e7,e8,e9,e10];
+function render(t){
+  let i=0;while(i<S.length-1&&t>=S[i+1])i++;
+  let g=SC[i](t,t-S[i]);
+  g+=heartBar(HX,HY,7,heartState(t),t);
+  g+=`<rect width="1080" height="1920" fill="url(#vig)"/>`+subs(t,P.cream)+barsC(i<9);
+  let f=0;for(const c of S.slice(1))f=Math.max(f,1-Math.abs(t-c)/0.25);f=Math.max(f,1-t/0.4,1-(DUR-t)/0.8);
+  if(f>0)g+=`<rect width="1080" height="1920" fill="#000" opacity="${clamp(f)}"/>`;
+  document.getElementById('s').innerHTML=defs+DEFS_DIA+g;
+}
+
+
+// ---- versión de 40 s ----
+const renderOld=render;
+const MAP=[[0.0, 10.3], [4.24, 14.6], [8.66, 19.1], [12.98, 23.5], [19.12, 29.7], [26.58, 37.3], [30.12, 44.9]], DUR40=41.22;
+function render40(t){
+  let k=0;while(k<MAP.length-1&&t>=MAP[k+1][0])k++;
+  const oldT=MAP[k][1]+(t-MAP[k][0]);
+  renderOld(oldT);
+  let g='';
+  if(t<3.0){const p=seg(t,0.15,0.5),q=1-seg(t,2.6,3.0);if(p>0)g+=`<g opacity="${q}" transform="translate(540,600) scale(${back(Math.min(1,p*1.4))})"><text y="0" font-family="Comic Neue" font-weight="700" font-size="112" fill="#FFD25A" text-anchor="middle" stroke="${P.night}" stroke-width="14" paint-order="stroke">¿Velitas</text><text y="120" font-family="Comic Neue" font-weight="700" font-size="112" fill="#fff" text-anchor="middle" stroke="${P.night}" stroke-width="14" paint-order="stroke">y mascotas?</text></g>`;}
+  if(DUR40-t<0.8)g+=`<rect width="1080" height="1920" fill="#000" opacity="${1-(DUR40-t)/0.8}"/>`;
+  if(g)document.getElementById('s').insertAdjacentHTML('beforeend',g);
+}
+window.render=render40;render40(parseFloat(new URLSearchParams(location.search).get('t'))||1);
+</script></body></html>
