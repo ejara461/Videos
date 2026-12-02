@@ -1,36 +1,41 @@
-# Bartonovela, capítulo 1: "Bajo la ceiba"
+# Bartonovela, capítulo 1: "Bajo la ceiba" (versión 2, con narrador de novela)
 
-Publicación: **martes 8 de diciembre**. Duración: unos 50 s. Vertical 9:16.
-Voces: Google Gemini, una por personaje (pruebas antes de producir). El narrador es la voz de Bartolo de siempre (Podcaster 1), en tono de novela.
-Estado: **aprobado por Jairo y Jovany.** Los hermanos son **niños** en este capítulo: Joaco de unos 9 años y Teban de unos 5.
+Publicación: **martes 8 de diciembre**. Duración: unos **85 a 95 s** (más contexto, por pedido de Jairo). Vertical 9:16.
+Voces: Google Gemini, ya aprobadas. El narrador es la voz de Bartolo de siempre (Podcaster 1), en tono de novela. Doña Rosa: opción A.
+Estado: **versión 2 para revisión de Jairo.** La versión 1 (más corta) quedó aprobada; esta agrega la presentación de los personajes.
+
+## Recurso de apertura
+Arranca **en el clímax**: el grito de doña Rosa en primer plano y un trueno. El narrador dice "Pero empecemos por el principio..." y la historia vuelve atrás. Engancha en el primer segundo y deja la pregunta abierta: ¿qué perro?
 
 ## Guion
 
-| # | Seg. | Qué se ve | Voz / diálogo | Sonido |
-|---|---|---|---|---|
-| 1 | 0–2 | **Gancho.** Relámpago sobre la silueta de la ceiba. Aparece el título "BARTONOVELA" con un golpe. | **Narrador:** Toda historia grande... empieza pequeñita. | Trueno y acorde de piano dramático |
-| 2 | 2–5 | Tarjeta: "Capítulo 1 · Bajo la ceiba". | — | Piano de novela |
-| 3 | 5–12 | Panorámica de Sevilla en la loma, entre montañas verdes, plataneras y potreros. La cámara baja hasta la plaza: la iglesia amarillo claro con su torre de reloj y la escalera roja. Nubes negras. | **Narrador:** Sevilla, Ebéjico. El Balconcito de Occidente. Una tarde de aguacero... | Viento y gotas que empiezan |
-| 4 | 12–18 | La gran ceiba de la plaza bajo la lluvia, con las bombillas de colores meciéndose. Entre las raíces, un cachorro crema, empapado y tiritando. | **Narrador:** ...bajo la vieja ceiba del parque, alguien lloraba. **Cachorro:** (gemido) Auuu... | Lluvia fuerte y gemido |
-| 5 | 18–28 | Teban, niño pequeño con botas de caucho, corre por la plaza y lo ve. Detrás llega Joaco, el hermano mayor, con un paraguas viejo más grande que él. | **Esteban:** ¡Ey, chiquito! ¿Y vos qué hacés aquí solito? Está helado, hay que secarlo y abrigarlo. **Joaco:** Teban, vámonos, que nos coge el agua. **Esteban:** No lo podemos dejar aquí, Joaco. **Joaco:** (suspira) Ay, hermanito... mi mamá nos mata. | Lluvia |
-| 6 | 28–34 | Corren por la calle con el cachorro escondido en la chaqueta. Desde la tienda de la plaza, Tico, el loro, los ve. | **Tico:** ¡Chisme, chisme! ¡Los muchachos de doña Rosa llevan un perro! ¡Un perro! | Aleteo y graznido |
-| 7 | 34–44 | La casa de teja con corredor. Se abre la puerta: doña Rosa, con las manos en la cintura y la cuchara de palo. El cachorro saca la cabeza de la chaqueta. Zoom dramático a cada cara (tres zooms de novela). | **Doña Rosa:** ¿Y eso qué es? **Esteban:** Un perrito, amá... **Doña Rosa:** ¡En esta casa NO entra un perro! | Trueno con cada zoom, "¡tan, tan, taaan!" |
-| 8 | 44–49 | El cachorro mira a doña Rosa con ojos enormes. La imagen se congela en sepia. | **Narrador:** ¿Se quedará el cachorro? No se pierda el próximo capítulo... este jueves. | Piano final |
-| 9 | 49–51 | Firma: "Bartolo Pet Shop Delivery presenta", con patitas.win. La franja de contacto va arriba todo el tiempo. | — | Cierre de la música |
+| # | Qué se ve | Voz / diálogo |
+|---|---|---|
+| 1 | **Gancho.** Puerta, noche de lluvia. Primerísimo plano de doña Rosa con la cuchara de palo. Trueno. | **Doña Rosa:** ¡En esta casa NO entra un perro! |
+| 2 | Imagen congelada, en blanco y negro, que se rebobina. | **Narrador:** Pero empecemos por el principio... |
+| 3 | Título **BARTONOVELA · De Sevilla a Bello** y tarjeta "Capítulo 1 · Bajo la ceiba". | — |
+| 4 | Panorámica del pueblo en la loma, al amanecer, con neblina en las montañas. | **Narrador:** En Sevilla, corregimiento de Ebéjico, al que llaman el Balconcito de Occidente, el tiempo se medía con dos relojes: las campanas de la iglesia... y la sombra de la vieja ceiba del parque. |
+| 5 | La iglesia amarillo claro y la escalera roja. Niños entrando a la escuela; doña Rosa en la puerta del salón, con una regla de madera y una sonrisa. | **Narrador:** Allí vivía doña Rosa, la maestra de la escuela. Cariñosa con sus alumnos, estricta con las tareas... y con una regla que nadie se atrevía a romper: en su casa, cada cosa en su lugar. |
+| 6 | La casa de teja: doña Rosa riega las begonias del corredor y en la radio suena una novela. | **Narrador:** Le gustaban sus begonias del corredor, el tinto de las cinco y las novelas de la radio. Lo que no le gustaba... era el desorden. |
+| 7 | Joaco, de 9 años, cuenta monedas y las mete en un tarro de galletas; tiene un cuaderno con números. | **Narrador:** Su hijo mayor, Joaquín, "Joaco", tenía nueve años y cabeza de viejo: hacía cuentas de todo, ahorraba cada moneda en un tarro de galletas... y soñaba con tener, algún día, su propio negocio. |
+| 8 | Teban, de 5, le pone una curita a un pajarito con un ala lastimada; detrás lo sigue una gallina coja. | **Narrador:** Y Esteban, "Teban", de cinco, no podía ver un animal sin querer curarlo: pajaritos con el ala rota, gatos flacos... y hasta una gallina coja que lo seguía a todas partes. |
+| 9 | La tienda de la plaza. Tico, el loro, en la ventana. | **Narrador:** Y en la tienda de la plaza vivía Tico, el loro, que se sabía la vida de todo el pueblo... y la contaba gratis. **Tico:** ¡Buenos días, chismosos! |
+| 10 | El cielo se pone negro sobre la ceiba y empieza el aguacero. | **Narrador:** Pero una tarde de aguacero... bajo la vieja ceiba, alguien lloraba. **Cachorro:** (gemido) Auuu... |
+| 11 | Teban encuentra al cachorro (Bartolo del logo, sin gorra) entre las raíces. Joaco llega con el paraguas. | **Teban:** ¡Ey, chiquito! ¿Y vos qué hacés aquí solito? Está helado, hay que secarlo y abrigarlo. **Joaco:** Teban, vámonos, que nos coge el agua. **Teban:** No lo podemos dejar aquí, Joaco. **Joaco:** (suspira) Ay, hermanito... mi mamá nos mata. |
+| 12 | Corren con el cachorro en la chaqueta. Tico los ve. | **Tico:** ¡Chisme, chisme! ¡Los muchachos de doña Rosa llevan un perro! ¡Un perro! |
+| 13 | La puerta: doña Rosa. Los tres zooms de novela con trueno. | **Doña Rosa:** ¿Y eso qué es? **Teban:** Un perrito, amá... **Doña Rosa:** ¡En esta casa NO entra un perro! |
+| 14 | Imagen congelada en sepia, con "Continuará... el jueves". | **Narrador:** Doña Rosa nunca rompía una regla. Pero esa noche, por primera vez... la lluvia no fue lo único que tocó a su puerta. ¿Se quedará el cachorro? No se pierda el próximo capítulo... este jueves. |
+| 15 | Firma: "Bartolo Pet Shop Delivery presenta", con patitas.win. | — |
 
-## Texto en pantalla
-- Título: **BARTONOVELA**
-- Tarjeta: **Capítulo 1 · Bajo la ceiba**
-- Al final: **Continuará... el jueves**
-- Subtítulos de todos los diálogos, con el nombre del personaje en color.
+## Lo que siembra este capítulo para el resto de la temporada
+- **Joaco y su tarro de monedas:** el ahorro con el que arranca el negocio en Bello (capítulo 6).
+- **Teban curando animales:** su vocación de veterinario, que respalda los consejos del canal.
+- **Las reglas de doña Rosa:** el conflicto del capítulo 2, cuando Bartolo se gana su corazón.
+- **Tico:** el chisme como recurso cómico recurrente.
 
-## Detalles de producción
-- **Escenarios a partir de las fotos:** la plaza con la ceiba (bombillas, casas de teja, puertas rojas, kioscos, la yegua Pancha amarrada al fondo), la iglesia amarillo claro con la escalera roja y la panorámica del pueblo en la loma.
-- **Lluvia** en todo el capítulo. En la escena 7, la luz cálida del fogón sale por la puerta.
-- **Cachorro Bartolo:** como el Bartolo real de la foto: crema claro, peludo, orejas suaves y caídas, patas torpes, sin gorra.
-- **Doña Rosa:** delantal, pelo recogido, cuchara de palo.
-- **Teban** (unos 5 años): pelo castaño, camiseta, botas de caucho. **Joaco** (unos 9 años): pelo castaño liso, camiseta blanca, jean, paraguas viejo.
+## Voces nuevas que hay que generar
+Las líneas nuevas son del narrador y una de Tico. Para cuidar el límite gratuito (10 por día), las líneas de cada personaje se agrupan en una sola solicitud y luego se cortan.
 
 ## Para validar
-- Diálogos y tono: aprobados por Jairo.
-- Línea de cuidado ("Está helado, hay que secarlo y abrigarlo"): aprobada.
+- **Jairo:** el tono del narrador, los rasgos de doña Rosa (maestra, begonias, tinto de las cinco, novelas de radio) y los de los hermanos.
+- **Jovany:** sin cambios en salud. La línea "hay que secarlo y abrigarlo" ya está aprobada; la curita al pajarito es un gesto de la historia, no un consejo.
