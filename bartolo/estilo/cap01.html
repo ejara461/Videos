@@ -23,27 +23,20 @@ function subs(t){const l=LN.find(([a,d])=>t>=a-0.05&&t<a+d+0.25);if(!l)return ''
   lines.forEach((ln,i)=>g+=`<text x="540" y="${y0+i*62}" font-family="Comic Neue" font-weight="700" font-size="54" fill="${w==='N'?P.cream:'#fff'}" font-style="${w==='N'?'italic':'normal'}" text-anchor="middle" stroke="${INK}" stroke-width="10" paint-order="stroke">${ln.join(' ')}</text>`);
   return `<g opacity="${op}">${g}</g>`;}
 // ---------------- personajes ----------------
-function cachorro(x,y,k,t,o={}){ // crema claro, peludo, orejas caídas (como el Bartolo real de la foto)
-  const c='#F2E4C6',d='#D8C29C',sh=o.shake?Math.sin(t*55)*3:0;let g='';
-  const fur=(cx,cy,rx,ry,n)=>{let p='';for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,r=1+(i%2?0.09:0);p+=(i?'L':'M')+(cx+Math.cos(a)*rx*r).toFixed(1)+','+(cy+Math.sin(a)*ry*r).toFixed(1);}return p+'Z';};
-  g+=limb('M-70,-50 Q-110,-70 -105,-110',c,16);
-  g+=`<path d="${fur(-10,-60,85,55,26)}" fill="${c}" ${ol()}/>`;
-  g+=limb('M-55,-20 L-60,0',c,16)+limb('M30,-20 L35,0',c,16);
-  let h=`<path d="${fur(55,-140,62,56,24)}" fill="${c}" ${ol()}/>`;
-  h+=`<path d="M10,-175 C-20,-170 -30,-110 -5,-90 C10,-85 20,-120 22,-150 Z" fill="${d}" ${ol(5)}/><path d="M100,-175 C130,-170 140,-110 115,-90 C100,-85 90,-120 88,-150 Z" fill="${d}" ${ol(5)}/>`;
-  const big=o.ojos??1;h+=`<circle cx="38" cy="-148" r="${11*big}" fill="${INK}"/><circle cx="74" cy="-148" r="${11*big}" fill="${INK}"/><circle cx="34" cy="-152" r="${4*big}" fill="#fff"/><circle cx="70" cy="-152" r="${4*big}" fill="#fff"/>`;
-  if(o.triste)h+=`<path d="M26,-170 L46,-164 M86,-170 L66,-164" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
-  h+=`<ellipse cx="56" cy="-122" rx="11" ry="8" fill="${INK}"/><path d="M56,-114 v8 M46,-104 q10,8 20,0" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
-  g+=`<g transform="translate(${sh},0)">${h}</g>`;
-  if(o.wet)for(let i=0;i<4;i++){const p=((t*1.2+i/4)%1);g+=`<path d="M${-60+i*40},${-40+p*50} q-5,9 0,12 q5,-3 0,-12 Z" fill="#BFE0F5" opacity="${1-p}"/>`;}
-  return `<g transform="translate(${x+sh},${y}) scale(${o.flip?-k:k},${k})" filter="url(#wob)">${g}</g>`;}
+function cachorro(x,y,k,t,o={}){ // Bartolo cachorro: el mismo diseño del logo, sin gorra ni morral, más pequeño
+  const sh=o.shake?Math.sin(t*55)*3:0;
+  const e=o.triste?'sad':(o.ojos>1.1?'worried':(o.feliz?'happy':'neutral'));
+  let g=bartolo(0,0,1,{noCap:true,noBag:true,expr:e}).replace('filter="url(#wob)"','');
+  if(o.wet)for(let i=0;i<5;i++){const p=((t*1.2+i/5)%1);g+=`<path d="M${-80+i*45},${-170+p*120} q-6,10 0,14 q6,-4 0,-14 Z" fill="#BFE0F5" opacity="${1-p}"/>`;}
+  if(o.shake)g+=`<path d="M-130,-180 q-12,10 0,20 q12,10 0,20 M250,-280 q12,10 0,20 q-12,10 0,20" stroke="#EAF2FF" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  return `<g transform="translate(${x+sh},${y}) scale(${(o.flip?-k:k)*0.62},${k*0.62})" filter="url(#wob)">${g}</g>`;}
 function nino(x,y,k,t,o={}){ // niño sencillo, estilo Bartolo. o: {shirt, size, talk, expr, umbrella, botas, carry, run}
   const skin='#E9BC93',hair='#6B4A33',shirt=o.shirt||'#F4F0E8';let g='';
   const run=o.run?Math.sin(t*16)*22:0;
   g+=limb(`M-14,-120 L${-18-run},-6`,'#3C5A86',22)+limb(`M14,-120 L${18+run},-6`,'#3C5A86',22);
   if(o.botas)g+=`<path d="M${-34-run},-36 h32 v34 h-36 Z" fill="#2E3B32" ${ol(4)}/><path d="M${2+run},-36 h32 v34 h-36 Z" fill="#2E3B32" ${ol(4)}/>`;
   g+=`<path d="M-44,-120 C-48,-190 -40,-232 0,-236 C40,-232 48,-190 44,-120 Z" fill="${shirt}" ${ol()}/>`;
-  if(o.carry)g+=cachorro(30,-150,0.42,t,{shake:true,wet:true,ojos:1.2}).replace('filter="url(#wob)"','');
+  if(o.carry)g+=cachorro(10,-150,0.62,t,{shake:true,wet:true,ojos:1.2}).replace('filter="url(#wob)"','');
   const armR=o.umbrella?'M34,-215 C60,-230 66,-280 60,-320':(o.carry?'M34,-215 C40,-180 30,-160 10,-160':'M36,-215 C52,-180 54,-150 50,-130');
   g+=limb('M-36,-215 C-52,-180 -54,-150 -50,-130',skin,16)+limb(armR,skin,16);
   if(o.umbrella)g+=`<path d="M60,-320 V-470" stroke="${INK}" stroke-width="6"/><path d="M-110,-460 Q60,-600 230,-460 Q200,-475 170,-460 Q140,-480 115,-460 Q90,-480 60,-460 Q30,-480 5,-460 Q-20,-480 -50,-460 Q-80,-478 -110,-460 Z" fill="#2B2B33" ${ol(5)}/><path d="M60,-470 L50,-560" stroke="${INK}" stroke-width="5"/>`;
@@ -179,12 +172,12 @@ function render(t){
     if(u<4.0){g+=cam(panorama(t),1.04+u*0.02,540,1100)+lluvia(t,.35);}
     else{const v=u-4.0;g+=cam(iglesia(t),1.12-v*0.02,540,1000)+lluvia(t,.45);}
   } else if(i===3){ // la ceiba bajo la lluvia y el cachorro entre las raíces
-    let s=plaza(t)+cachorro(560,1475,0.55,t,{shake:true,wet:true,triste:true});
+    let s=plaza(t)+cachorro(560,1475,0.8,t,{shake:true,wet:true,triste:true});
     g+=cam(s,lerp(1.0,1.9,ease(seg(u,0.3,4.6))),560,1420)+lluvia(t,.6);
   } else if(i===4){ // los hermanos encuentran al cachorro
     const tt=t;let s=plaza(t);
     const tx=lerp(-120,380,ease(seg(u,0,1.2))),jx=lerp(-300,200,ease(seg(u,6.6,8.0)));
-    s+=cachorro(560,1475,0.55,t,{shake:true,wet:true,triste:u<12,ojos:u>13?1.25:1});
+    s+=cachorro(560,1475,0.8,t,{shake:true,wet:true,triste:u<12,ojos:u>13?1.25:1});
     s+=nino(tx,1500,0.85,t,{shirt:'#7FB3D5',botas:true,talk:talking('T',t),run:u<1.2,expr:u<1.2?'neutro':'sorpresa'});
     if(u>6.6)s+=nino(jx,1500,1.0,t,{shirt:'#F4F0E8',umbrella:true,talk:talking('J',t),run:u<8.0,expr:'preocupado',flip:false});
     // planos: general, y acercamientos a quien habla
