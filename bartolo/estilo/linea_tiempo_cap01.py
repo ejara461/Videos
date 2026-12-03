@@ -45,6 +45,7 @@ for k,who,txt,shot in L:
     t+=d+(0.45 if who=='N' else 0.3)
     if k=='nh': t+=1.2   # gemido del cachorro
 shots[-1]['b']=round(t,2)
+shots[0]['a']=0.0
 DUR=round(t+0.2,2)
 ev={'truenos':[0.15]+[l['a'] for l in lines if l['shot']=='puerta' and l['k']=='r2'],'zoom':[l['a'] for l in lines if l['shot']=='puerta' and l['k']=='r2']}
 json.dump({'DUR':DUR,'shots':shots,'lines':lines,'events':ev,'faltan':faltan},open('../../bartolo3d/src/videos/cap01/timeline.json','w'),ensure_ascii=False,indent=1)
