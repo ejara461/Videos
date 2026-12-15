@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="lib.js"></script><script src="lib_escenas.js"></script><script src="lib_bano.js"></script><script src="lib_gatos.js"></script><script src="lib_lluvia.js"></script><script src="lib_ventana.js"></script><script src="lib_sevilla.js"></script>
+<script>
+// Tip "¿Encontraste un animalito perdido?" (53 s), ligado a la Bartonovela. Voz Gemini TTS (Podcaster 1), desplazada 0.3 s.
+const DUR=53.5, V=0.3;
+const S=[0,6.3,10.6,18.4,22.3,26.9,30.7,34.8,39.6,44.4];
+const SUBS=[[0,5.4,'Así encontraron a Bartolo: solo, mojado... bajo una ceiba.'],[6.72,9.84,'Si encuentras un animalito perdido, esto es lo que puedes hacer.'],[10.82,12.9,'Acércate con calma, sin asustarlo.'],
+ [13.98,17.82,'Si parece herido o agresivo, no lo fuerces: pide ayuda.'],[19.14,21.56,'Revisa si tiene placa o collar con un teléfono.'],[22.9,26.08,'Llévalo a una veterinaria: allí pueden ver si tiene microchip.'],
+ [27.34,29.92,'Tómale fotos y publícalas en los grupos de tu barrio.'],[31.06,34.04,'Y pregunta a los vecinos: alguien lo puede estar buscando.'],[35.14,38.86,'Bartolo tuvo suerte. Ayuda a que otros también la tengan.'],
+ [39.96,43.66,'Muy pronto, la historia de Bartolo... en la Bartonovela.']];
+function cam(g,k,cx=540,cy=1200){return `<g transform="translate(${cx},${cy}) scale(${k}) translate(${-cx},${-cy})">${g}</g>`;}
+function subs(t,col=DAY.text,st='#fff'){const l=SUBS.find(([a,b])=>t>=a+V-0.05&&t<b+V+0.25);if(!l)return '';const [a,b,txt]=l,op=Math.min(seg(t,a+V-0.05,a+V+0.2),1-seg(t,b+V,b+V+0.25));
+  const w=txt.split(' '),lines=[[]];let len=0;w.forEach(x=>{if(len+x.length>28&&lines[lines.length-1].length){lines.push([]);len=0;}lines[lines.length-1].push(x);len+=x.length+1;});
+  return `<g opacity="${op}">`+lines.map((ln,i)=>`<text x="540" y="${260+i*66}" font-family="Comic Neue" font-weight="700" font-size="54" fill="${col}" text-anchor="middle" stroke="${st}" stroke-width="10" paint-order="stroke">${ln.join(' ')}</text>`).join('')+`</g>`;}
+function paso(n,txt,p,y=560){if(p<=0)return '';const k=back(p);return `<g transform="translate(540,${y}) scale(${k})"><rect x="-430" y="-56" width="860" height="112" rx="56" fill="${P.cream}" ${ol(6)}/><circle cx="-370" cy="0" r="40" fill="${P.terra}" ${ol(5)}/><text x="-370" y="16" font-family="Inter" font-weight="900" font-size="46" fill="#fff" text-anchor="middle">${n}</text><text x="40" y="16" font-family="Inter" font-weight="900" font-size="42" fill="${P.navy}" text-anchor="middle">${txt}</text></g>`;}
+function calle(t){let g=streetDay(0);return g;}
+function canelaPerdida(x,y,k,t,o={}){return canela(x,y,k,{t,scared:o.miedo,happy:o.feliz,flip:o.flip})+(o.placa?`<g transform="translate(${x+(o.flip?-1:1)*70*k},${y-140*k})"><circle r="${14*k}" fill="#E3A93B" ${ol(3)}/></g>`:'');}
+function render(t){
+  let i=0;while(i<S.length-1&&t>=S[i+1])i++;const u=t-S[i];let g='';let dark=false;
+  if(i===0){dark=true;let s=plaza(t)+cachorro(560,1475,0.8,t,{shake:true,wet:true,triste:true});g+=cam(s,lerp(1.15,1.85,ease(seg(u,0.3,5.5))),560,1420)+lluvia(t,.6);
+    g+=`<g opacity="${seg(u,0.1,0.5)*(1-seg(u,5.6,6.2))}"><rect x="300" y="1600" width="480" height="70" rx="35" fill="rgba(20,20,30,.6)"/><text x="540" y="1648" font-family="Inter" font-weight="800" font-size="36" fill="${P.cream}" text-anchor="middle" letter-spacing="3">SEVILLA, EBÉJICO</text></g>`;
+  } else if(i===1){let s=calle(t)+canelaPerdida(560,1640,1.2,t,{miedo:true});
+    g+=cam(s,1.05+u*0.01,560,1450);
+    const p=back(seg(u,0.2,0.6));g+=`<g transform="translate(540,1000) scale(${p})"><path d="M0,-120 C60,-120 100,-80 100,-30 C100,30 0,110 0,110 C0,110 -100,30 -100,-30 C-100,-80 -60,-120 0,-120 Z" fill="${P.terra}" ${ol(6)}/><circle cx="0" cy="-30" r="36" fill="#fff"/><text y="-12" font-family="Inter" font-weight="900" font-size="46" fill="${P.terra}" text-anchor="middle">?</text></g>`;
+  } else if(i===2){let s=calle(t);const ap=ease(seg(u,0.2,2.0));
+    s+=canelaPerdida(640,1640,1.15,t,{miedo:u<2.4,flip:true});
+    s+=duena(lerp(150,380,ap),1650,0.95,{expr:'feliz',arm:'M54,-250 C100,-220 140,-180 170,-150',walk:ap<1?t*5:null});
+    g+=cam(s,1.05,500,1450);g+=paso(1,'ACÉRCATE CON CALMA',seg(u,0.3,0.7));
+    if(u>3.6){const q=back(seg(u,3.6,4.0));g+=`<g transform="translate(540,880) scale(${q})"><rect x="-420" y="-110" width="840" height="220" rx="30" fill="#FFF3D6" ${ol(6)}/><path d="M-340,50 L-290,-40 L-240,50 Z" fill="#E3A93B" ${ol(5)}/><text x="-290" y="36" font-family="Inter" font-weight="900" font-size="54" fill="${P.navy}" text-anchor="middle">!</text><text x="60" y="-20" font-family="Inter" font-weight="900" font-size="40" fill="${P.terra}" text-anchor="middle">¿HERIDO O AGRESIVO?</text><text x="60" y="44" font-family="Comic Neue" font-weight="700" font-size="44" fill="${P.navy}" text-anchor="middle">No lo fuerces: pide ayuda</text></g>`;}
+  } else if(i===3){g+=`<rect width="1080" height="1920" fill="${DAY.cream}"/><circle cx="540" cy="1100" r="600" fill="url(#tealsoft)"/>`;
+    g+=`<g transform="translate(540,1250)">${canela(-60,330,2.4,{t,flip:false}).replace('filter="url(#wob)"','')}</g>`;
+    const p=back(seg(u,0.4,0.9));g+=`<g transform="translate(605,1230) scale(${p*0.8})"><circle r="90" fill="#E3A93B" ${ol(7)}/><circle r="62" fill="#F3C24A"/><path d="M-26,-18 q8,-12 18,0 l-6,10 q6,14 18,20 l10,-6 q12,10 0,18 q-46,6 -40,-42 Z" fill="${P.navy}"/></g><g transform="translate(780,1090) rotate(20) scale(${p})"><circle r="70" fill="none" stroke="${P.navy}" stroke-width="14"/><path d="M50,50 L110,110" stroke="${P.navy}" stroke-width="22" stroke-linecap="round"/></g>`;
+    g+=paso(2,'¿TIENE PLACA O COLLAR?',seg(u,0.1,0.5));
+  } else if(i===4){let s=consultorio();s+=canela(380,1480,1.15,{t,flip:false});
+    const sc=ease(seg(u,0.5,1.4));s+=`<g transform="translate(${lerp(900,520,sc)},${lerp(1100,1300,sc)}) rotate(-20)"><rect x="-40" y="-90" width="80" height="150" rx="20" fill="#5E7F86" ${ol(5)}/><rect x="-26" y="-70" width="52" height="40" rx="6" fill="#BFF0E0"/></g>`;
+    g+=cam(s,1.08,480,1300);
+    if(u>1.6){const q=back(seg(u,1.6,2.0));g+=`<g transform="translate(700,900) scale(${q})"><rect x="-190" y="-60" width="380" height="120" rx="20" fill="#0E2A2A" ${ol(5)}/><text y="18" font-family="Inter" font-weight="900" font-size="46" fill="#7BFFC8" text-anchor="middle" letter-spacing="4">MICROCHIP</text></g>`;}
+    g+=paso(3,'LLÉVALO A UNA VETERINARIA',seg(u,0.1,0.5));
+  } else if(i===5){g+=`<rect width="1080" height="1920" fill="#16232c"/>`;
+    g+=`<g filter="url(#wob)"><rect x="240" y="520" width="600" height="1140" rx="70" fill="#111" ${ol()}/></g><rect x="270" y="560" width="540" height="1060" rx="40" fill="#F4F0E8"/>`;
+    g+=`<rect x="270" y="560" width="540" height="130" rx="40" fill="${P.teal}"/><rect x="270" y="640" width="540" height="50" fill="${P.teal}"/><text x="540" y="645" font-family="Inter" font-weight="800" font-size="36" fill="#fff" text-anchor="middle">Grupo del barrio</text>`;
+    const p=back(seg(u,0.3,0.8));g+=`<g transform="translate(540,1010) scale(${p})"><rect x="-240" y="-260" width="480" height="560" rx="24" fill="#fff" ${ol(5)}/><rect x="-210" y="-230" width="420" height="300" rx="14" fill="#DDEFEA"/><g transform="translate(-30,40) scale(1.2)">${canela(0,0,1,{t}).replace('filter="url(#wob)"','')}</g>`;
+    g+=`<text x="0" y="130" font-family="Comic Neue" font-weight="700" font-size="40" fill="${P.navy}" text-anchor="middle">¿Lo conoces?</text><text x="0" y="185" font-family="Comic Neue" font-weight="700" font-size="34" fill="${P.terra}" text-anchor="middle">Encontrado en el parque</text><text x="0" y="250" font-family="Inter" font-weight="800" font-size="30" fill="${P.navy}" text-anchor="middle">♥ Compartir</text></g>`;
+    g+=paso(4,'FOTOS EN EL GRUPO DEL BARRIO',seg(u,0.1,0.5),420);
+  } else if(i===6){let s=aptDay(t,{});s+=`<g filter="url(#wob)"><rect x="660" y="1040" width="260" height="440" fill="#8A5A3B" ${ol()}/><circle cx="890" cy="1270" r="10" fill="#E3A93B"/></g>`;
+    s+=duena(420,1480,0.95,{expr:'feliz'})+canela(250,1480,0.95,{t,flip:false});
+    s+=duena(800,1480,0.9,{expr:'neutral',flip:true});
+    if(u>1.0)s+=`<g transform="translate(560,980) scale(${back(seg(u,1.0,1.4))})"><path d="M-120,-60 h240 v100 h-170 l-40,40 v-40 h-30 Z" fill="#fff" ${ol(5)}/><text y="8" font-family="Comic Neue" font-weight="700" font-size="40" fill="${P.navy}" text-anchor="middle">¿Es suyo?</text></g>`;
+    g+=cam(s,1.05,540,1300);g+=paso(5,'PREGUNTA A LOS VECINOS',seg(u,0.1,0.5));
+  } else if(i===7){dark=u<2.4;if(u<2.4){let s=plaza(36)+nino(500,1500,0.85,t,{shirt:'#7FB3D5',botas:true,carry:true,expr:'feliz'});g+=`<g filter="url(#sepia)">${cam(s,1.4,520,1350)}</g>`;}
+    else{let s=aptDay(t,{sun:true})+bartolo(520,1480,1.2,{expr:'happy'});s+=sparkles(t,520,1100,360,200,7);g+=cam(s,1.05,540,1300);}
+  } else if(i===8){dark=true;g+=`<rect width="1080" height="1920" fill="#2A1A22"/><circle cx="540" cy="1000" r="520" fill="#7A1E2E" opacity=".55" filter="url(#blur40)"/>`;
+    g+=`<g opacity=".5"><ellipse cx="540" cy="1260" rx="330" ry="170" fill="#0B0F18"/><path d="M510,1720 C515,1560 520,1450 530,1380 L555,1380 C565,1450 570,1560 585,1720 Z" fill="#0B0F18"/></g>`;
+    const p=back(seg(u,0.2,0.7));g+=`<g transform="translate(540,760) scale(${p})"><text y="0" font-family="Comic Neue" font-weight="700" font-size="150" fill="#FFD25A" text-anchor="middle" stroke="#7A1E2E" stroke-width="16" paint-order="stroke">BARTO</text><text y="150" font-family="Comic Neue" font-weight="700" font-size="150" fill="#FFD25A" text-anchor="middle" stroke="#7A1E2E" stroke-width="16" paint-order="stroke">NOVELA</text></g>`;
+    g+=`<text x="540" y="1060" font-family="Comic Neue" font-weight="700" font-size="58" fill="${P.cream}" text-anchor="middle" opacity="${seg(u,0.8,1.2)}">De Sevilla a Bello</text><text x="540" y="1180" font-family="Inter" font-weight="900" font-size="56" fill="#F7A1C4" text-anchor="middle" letter-spacing="8" opacity="${seg(u,1.4,1.8)}">MUY PRONTO</text>`;
+  } else {g+=`<rect width="1080" height="1920" fill="${P.teal}"/><circle cx="540" cy="900" r="560" fill="#3BA3A0"/>`;
+    g+=`<ellipse cx="560" cy="905" rx="200" ry="18" fill="#000" opacity=".25"/>`+bartolo(500,900,1.35,{expr:'happy'});
+    g+=`<text x="540" y="1060" font-family="Comic Neue" font-weight="700" font-size="66" fill="#fff" text-anchor="middle" stroke="${P.navy}" stroke-width="10" paint-order="stroke" opacity="${seg(u,0.1,0.4)}">Pide por WhatsApp</text>`;
+    const p=back(seg(u,2.0,2.4));g+=`<g transform="translate(540,1220) scale(${p})"><rect x="-430" y="-90" width="860" height="180" rx="40" fill="#fff" stroke="${P.navy}" stroke-width="8"/><text x="0" y="36" font-family="Inter" font-weight="800" font-size="104" fill="${P.terra}" text-anchor="middle">314 585 6688</text></g>`;
+    g+=`<text x="540" y="1410" font-family="Inter" font-weight="800" font-size="62" fill="${P.cream}" text-anchor="middle" opacity="${seg(u,2.6,2.9)}">patitas.win</text>`;
+    g+=`<text x="540" y="1510" font-family="Comic Neue" font-weight="700" font-size="50" fill="#fff" text-anchor="middle" opacity="${seg(u,0.2,0.5)}">Bartolo Pet Shop Delivery · Bello</text>`;
+  }
+  g+=(i<9?(dark?subs(t,P.cream,P.navy):subs(t)):'')+barsC(i<9);
+  for(const c of S.slice(1)){const f=1-Math.abs(t-c)/0.1;if(f>0)g+=`<rect width="1080" height="1920" fill="#fff" opacity="${f*0.5}"/>`;}
+  if(DUR-t<0.5)g+=`<rect width="1080" height="1920" fill="#000" opacity="${1-(DUR-t)/0.5}"/>`;
+  document.getElementById('s').innerHTML=defs+DEFS_DIA+`<defs>${SKY}<filter id="sepia"><feColorMatrix type="matrix" values=".39 .77 .19 0 0  .35 .69 .17 0 0  .27 .53 .13 0 0  0 0 0 1 0"/></filter></defs>`+g;
+}
+window.render=render;render(parseFloat(new URLSearchParams(location.search).get('t'))||1);
+</script></body></html>
