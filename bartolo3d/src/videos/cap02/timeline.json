@@ -1,0 +1,591 @@
+{
+ "DUR": 141.98,
+ "shots": [
+  {
+   "id": "grito",
+   "a": 0.0,
+   "b": 3.32
+  },
+  {
+   "id": "rebobina",
+   "a": 3.32,
+   "b": 6.76
+  },
+  {
+   "id": "anterior",
+   "a": 6.76,
+   "b": 9.62
+  },
+  {
+   "id": "titulo",
+   "a": 9.62,
+   "b": 12.62
+  },
+  {
+   "id": "noche",
+   "a": 12.62,
+   "b": 23.6
+  },
+  {
+   "id": "mirada",
+   "a": 23.6,
+   "b": 28.43
+  },
+  {
+   "id": "rapida",
+   "a": 28.43,
+   "b": 37.74
+  },
+  {
+   "id": "huellas",
+   "a": 37.74,
+   "b": 42.55
+  },
+  {
+   "id": "chancla",
+   "a": 42.55,
+   "b": 45.02
+  },
+  {
+   "id": "begonias",
+   "a": 45.02,
+   "b": 50.8
+  },
+  {
+   "id": "pancha",
+   "a": 50.8,
+   "b": 63.75
+  },
+  {
+   "id": "sala",
+   "a": 63.75,
+   "b": 73.25
+  },
+  {
+   "id": "tv",
+   "a": 73.25,
+   "b": 82.37
+  },
+  {
+   "id": "acomp",
+   "a": 82.37,
+   "b": 86.01
+  },
+  {
+   "id": "nombre",
+   "a": 86.01,
+   "b": 93.96
+  },
+  {
+   "id": "asoman",
+   "a": 93.96,
+   "b": 99.59
+  },
+  {
+   "id": "huida",
+   "a": 99.59,
+   "b": 102.25
+  },
+  {
+   "id": "tiempo",
+   "a": 102.25,
+   "b": 119.99
+  },
+  {
+   "id": "voto",
+   "a": 119.99,
+   "b": 139.18
+  },
+  {
+   "id": "firma",
+   "a": 139.18,
+   "b": 141.98
+  }
+ ],
+ "lines": [
+  {
+   "k": "r_beg",
+   "who": "R",
+   "a": 0.3,
+   "d": 2.32,
+   "text": "¡¿Quién se comió mis begonias?!",
+   "shot": "grito"
+  },
+  {
+   "k": "n1",
+   "who": "N",
+   "a": 3.32,
+   "d": 3.04,
+   "text": "Pero no nos adelantemos... volvamos a aquella noche.",
+   "shot": "rebobina"
+  },
+  {
+   "k": "r_eco",
+   "who": "R",
+   "a": 6.76,
+   "d": 2.26,
+   "text": "¡En esta casa NO entra un perro!",
+   "shot": "anterior"
+  },
+  {
+   "k": "t1",
+   "who": "T",
+   "a": 13.02,
+   "d": 5.9,
+   "text": "Amá, solo por esta noche... mírelo, está temblando.",
+   "shot": "noche"
+  },
+  {
+   "k": "j1",
+   "who": "J",
+   "a": 19.22,
+   "d": 4.08,
+   "text": "Yo lo cuido, amá. Y no gasta nada... bueno, casi nada.",
+   "shot": "noche"
+  },
+  {
+   "k": "r_noche",
+   "who": "R",
+   "a": 25.2,
+   "d": 2.93,
+   "text": "Una noche. ¡Una sola! Y en el corredor.",
+   "shot": "mirada"
+  },
+  {
+   "k": "n2",
+   "who": "N",
+   "a": 28.63,
+   "d": 8.71,
+   "text": "Y así, una noche se volvió dos... dos se volvieron una semana... y esa semana fue la peor en la vida de doña Rosa.",
+   "shot": "rapida"
+  },
+  {
+   "k": "r_cada",
+   "who": "R",
+   "a": 38.04,
+   "d": 4.21,
+   "text": "¡Cada cosa en su lugar! ¡Cada cosa en su lugar!",
+   "shot": "huellas"
+  },
+  {
+   "k": "r_chancla",
+   "who": "R",
+   "a": 43.05,
+   "d": 0.67,
+   "text": "¡Mi chancla!",
+   "shot": "chancla"
+  },
+  {
+   "k": "tico1",
+   "who": "C",
+   "a": 46.52,
+   "d": 3.98,
+   "text": "¡Chisme, chisme! ¡El perro acabó con las matas de doña Rosa!",
+   "shot": "begonias"
+  },
+  {
+   "k": "b1",
+   "who": "B",
+   "a": 51.4,
+   "d": 2.4,
+   "text": "Ella no me quiere, Pancha.",
+   "shot": "pancha"
+  },
+  {
+   "k": "p1",
+   "who": "P",
+   "a": 54.1,
+   "d": 7.44,
+   "text": "Mijo... a doña Rosa no se le gana con travesuras. Se le gana con el corazón.",
+   "shot": "pancha"
+  },
+  {
+   "k": "b2",
+   "who": "B",
+   "a": 61.84,
+   "d": 1.61,
+   "text": "¿Y eso cómo se hace?",
+   "shot": "pancha"
+  },
+  {
+   "k": "n3",
+   "who": "N",
+   "a": 64.35,
+   "d": 8.5,
+   "text": "A las cinco de la tarde, doña Rosa se sentaba sola, con su tinto... y su programa favorito. Esa tarde... no estuvo sola.",
+   "shot": "sala"
+  },
+  {
+   "k": "jz",
+   "who": "Z",
+   "a": 73.65,
+   "d": 7.22,
+   "text": "¿Que el perro se comió sus begonias? Señora... ¡el perro solo quería compañía! ¡Caso juzgado!",
+   "shot": "tv"
+  },
+  {
+   "k": "r_acomp",
+   "who": "R",
+   "a": 83.57,
+   "d": 2.14,
+   "text": "Usted sí sabe acompañar, ¿cierto?",
+   "shot": "acomp"
+  },
+  {
+   "k": "r_nombre",
+   "who": "R",
+   "a": 86.81,
+   "d": 6.85,
+   "text": "Como en la canción de \"Peso sobre peso\"... la Bartola... ¡Bartolo! Usted se va a llamar Bartolo.",
+   "shot": "nombre"
+  },
+  {
+   "k": "t2",
+   "who": "T",
+   "a": 94.46,
+   "d": 1.18,
+   "text": "¿Entonces se queda, amá?",
+   "shot": "asoman"
+  },
+  {
+   "k": "r_queda",
+   "who": "R",
+   "a": 95.94,
+   "d": 3.35,
+   "text": "Se queda... pero cada cosa en su lugar.",
+   "shot": "asoman"
+  },
+  {
+   "k": "r_bartolo",
+   "who": "R",
+   "a": 99.89,
+   "d": 0.66,
+   "text": "¡Bartolooo!",
+   "shot": "huida"
+  },
+  {
+   "k": "n4",
+   "who": "N",
+   "a": 102.65,
+   "d": 16.14,
+   "text": "Bartolo se ganó un nombre, un hogar... y el corazón de doña Rosa. Años después, llegó una carta desde Bello: había trabajo para Joaco. Los hermanos empacaron sus maletas... pero en la flota les dijeron: \"perros no suben al bus\".",
+   "shot": "tiempo"
+  },
+  {
+   "k": "n5",
+   "who": "N",
+   "a": 120.39,
+   "d": 17.59,
+   "text": "¿Qué debería pasar? Comenta: A, si Bartolo se esconde en una maleta y viaja de polizón. B, si Bartolo corre detrás del bus por toda la carretera. C, si doña Rosa se le planta al conductor hasta que Bartolo suba. ¡Tú decides cómo sigue la Bartonovela!",
+   "shot": "voto"
+  }
+ ],
+ "subs": [
+  {
+   "who": "R",
+   "a": 0.3,
+   "d": 2.32,
+   "text": "¡¿Quién se comió mis begonias?!"
+  },
+  {
+   "who": "N",
+   "a": 3.32,
+   "d": 3.04,
+   "text": "Pero no nos adelantemos... volvamos a aquella noche."
+  },
+  {
+   "who": "R",
+   "a": 6.76,
+   "d": 2.26,
+   "text": "¡En esta casa NO entra un perro!"
+  },
+  {
+   "who": "T",
+   "a": 13.02,
+   "d": 5.9,
+   "text": "Amá, solo por esta noche... mírelo, está temblando."
+  },
+  {
+   "who": "J",
+   "a": 19.22,
+   "d": 4.08,
+   "text": "Yo lo cuido, amá. Y no gasta nada... bueno, casi nada."
+  },
+  {
+   "who": "R",
+   "a": 25.2,
+   "d": 2.93,
+   "text": "Una noche. ¡Una sola! Y en el corredor."
+  },
+  {
+   "who": "N",
+   "a": 28.63,
+   "d": 2.8,
+   "text": "Y así, una noche se volvió dos..."
+  },
+  {
+   "who": "N",
+   "a": 31.48,
+   "d": 2.55,
+   "text": "dos se volvieron una semana..."
+  },
+  {
+   "who": "N",
+   "a": 34.08,
+   "d": 3.21,
+   "text": "y esa semana fue la peor en la vida de doña Rosa."
+  },
+  {
+   "who": "R",
+   "a": 38.04,
+   "d": 4.21,
+   "text": "¡Cada cosa en su lugar! ¡Cada cosa en su lugar!"
+  },
+  {
+   "who": "R",
+   "a": 43.05,
+   "d": 0.67,
+   "text": "¡Mi chancla!"
+  },
+  {
+   "who": "C",
+   "a": 46.52,
+   "d": 3.98,
+   "text": "¡Chisme, chisme! ¡El perro acabó con las matas de doña Rosa!"
+  },
+  {
+   "who": "B",
+   "a": 51.4,
+   "d": 2.4,
+   "text": "Ella no me quiere, Pancha."
+  },
+  {
+   "who": "P",
+   "a": 54.1,
+   "d": 7.44,
+   "text": "Mijo... a doña Rosa no se le gana con travesuras. Se le gana con el corazón."
+  },
+  {
+   "who": "B",
+   "a": 61.84,
+   "d": 1.61,
+   "text": "¿Y eso cómo se hace?"
+  },
+  {
+   "who": "N",
+   "a": 64.35,
+   "d": 4.46,
+   "text": "A las cinco de la tarde, doña Rosa se sentaba sola, con su tinto..."
+  },
+  {
+   "who": "N",
+   "a": 68.86,
+   "d": 2.89,
+   "text": "y su programa favorito. Esa tarde..."
+  },
+  {
+   "who": "N",
+   "a": 71.8,
+   "d": 1.0,
+   "text": "no estuvo sola."
+  },
+  {
+   "who": "Z",
+   "a": 73.65,
+   "d": 7.22,
+   "text": "¿Que el perro se comió sus begonias? Señora... ¡el perro solo quería compañía! ¡Caso juzgado!"
+  },
+  {
+   "who": "R",
+   "a": 83.57,
+   "d": 2.14,
+   "text": "Usted sí sabe acompañar, ¿cierto?"
+  },
+  {
+   "who": "R",
+   "a": 86.81,
+   "d": 6.85,
+   "text": "Como en la canción de \"Peso sobre peso\"... la Bartola... ¡Bartolo! Usted se va a llamar Bartolo."
+  },
+  {
+   "who": "T",
+   "a": 94.46,
+   "d": 1.18,
+   "text": "¿Entonces se queda, amá?"
+  },
+  {
+   "who": "R",
+   "a": 95.94,
+   "d": 3.35,
+   "text": "Se queda... pero cada cosa en su lugar."
+  },
+  {
+   "who": "R",
+   "a": 99.89,
+   "d": 0.66,
+   "text": "¡Bartolooo!"
+  },
+  {
+   "who": "N",
+   "a": 102.65,
+   "d": 1.73,
+   "text": "Bartolo se ganó un nombre, un hogar..."
+  },
+  {
+   "who": "N",
+   "a": 104.43,
+   "d": 4.05,
+   "text": "y el corazón de doña Rosa."
+  },
+  {
+   "who": "N",
+   "a": 108.53,
+   "d": 2.75,
+   "text": "Años después, llegó una carta desde Bello:"
+  },
+  {
+   "who": "N",
+   "a": 111.33,
+   "d": 2.01,
+   "text": "había trabajo para Joaco."
+  },
+  {
+   "who": "N",
+   "a": 113.39,
+   "d": 1.99,
+   "text": "Los hermanos empacaron sus maletas..."
+  },
+  {
+   "who": "N",
+   "a": 115.43,
+   "d": 1.63,
+   "text": "pero en la flota les dijeron:"
+  },
+  {
+   "who": "N",
+   "a": 117.11,
+   "d": 1.63,
+   "text": "\"perros no suben al bus\"."
+  },
+  {
+   "who": "N",
+   "a": 120.39,
+   "d": 1.56,
+   "text": "¿Qué debería pasar? Comenta:"
+  },
+  {
+   "who": "N",
+   "a": 122.0,
+   "d": 5.43,
+   "text": "A, si Bartolo se esconde en una maleta y viaja de polizón."
+  },
+  {
+   "who": "N",
+   "a": 127.48,
+   "d": 3.91,
+   "text": "B, si Bartolo corre detrás del bus por toda la carretera."
+  },
+  {
+   "who": "N",
+   "a": 131.44,
+   "d": 3.69,
+   "text": "C, si doña Rosa se le planta al conductor hasta que Bartolo suba."
+  },
+  {
+   "who": "N",
+   "a": 135.18,
+   "d": 2.75,
+   "text": "¡Tú decides cómo sigue la Bartonovela!"
+  }
+ ],
+ "cuts": {
+  "r_beg": [
+   0,
+   2.32
+  ],
+  "n1": [
+   0,
+   3.04
+  ],
+  "r_eco": [
+   0,
+   2.26
+  ],
+  "t1": [
+   0,
+   5.9
+  ],
+  "j1": [
+   0,
+   4.08
+  ],
+  "r_noche": [
+   0.35,
+   3.28
+  ],
+  "n2": [
+   0.29,
+   9.0
+  ],
+  "r_cada": [
+   0.39,
+   4.6
+  ],
+  "r_chancla": [
+   0.19,
+   0.86
+  ],
+  "tico1": [
+   0,
+   3.98
+  ],
+  "b1": [
+   0,
+   2.4
+  ],
+  "p1": [
+   0,
+   7.44
+  ],
+  "b2": [
+   0.27,
+   1.88
+  ],
+  "n3": [
+   0.35,
+   8.85
+  ],
+  "jz": [
+   0,
+   7.22
+  ],
+  "r_acomp": [
+   0,
+   2.14
+  ],
+  "r_nombre": [
+   0.49,
+   7.34
+  ],
+  "t2": [
+   0.45,
+   1.63
+  ],
+  "r_queda": [
+   0.41,
+   3.76
+  ],
+  "r_bartolo": [
+   0.45,
+   1.11
+  ],
+  "n4": [
+   0,
+   16.14
+  ],
+  "n5": [
+   0.41,
+   18.0
+  ]
+ }
+}
