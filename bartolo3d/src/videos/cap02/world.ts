@@ -369,7 +369,7 @@ export class World {
       const fin = jz.a + jz.d, hablando = t >= jz.a && t < fin && Math.floor(t * 9) % 2 === 0;
       this.sprite(g, t >= fin - 0.05 ? "jueza_mazo" : hablando ? "jueza_habla" : "jueza", W / 2, 360, 300);
       g.fillStyle = "#4A2A14"; g.fillRect(W / 2 - 150, 250, 300, 134); g.fillStyle = "#8A5A3B"; g.fillRect(W / 2 - 150, 250, 300, 16); g.fillStyle = "#FFD25A"; g.beginPath(); g.arc(W / 2, 318, 30, 0, 7); g.fill(); g.fillStyle = "#4A2A14"; g.beginPath(); g.arc(W / 2, 318, 20, 0, 7); g.fill();
-      this.sprite(g, "vecina", 70, 384, 270); this.sprite(g, "perrito_tv", 440, 384, 110);
+      this.sprite(g, "vecina", 105, 384, 250); this.sprite(g, "perrito_tv", 405, 360, 105);
       g.fillStyle = "#C2243A"; g.fillRect(0, 336, W, 48); txt("CASO JUZGADO · Las begonias", W / 2, 372, 30, "#fff", "#5a0a18", 6);
       if (t >= fin) { const k = Math.min(1, (t - fin) / 0.2); g.save(); g.translate(W / 2, 200); g.rotate(-0.15); g.scale(2.4 - 1.4 * k, 2.4 - 1.4 * k); g.globalAlpha = k; txt("¡CASO JUZGADO!", 0, 0, 64, "#fff", "#C2243A", 14); g.restore(); }
       const fl = t >= fin + 0.1 && t < fin + 0.25 ? 1 - (t - fin - 0.1) / 0.15 : 0; if (fl > 0) { g.fillStyle = `rgba(255,255,255,${fl})`; g.fillRect(0, 0, W, H); }
@@ -432,9 +432,9 @@ export class World {
         if (t < r.a - 0.2) return cam(V(H.x - 0.85, 0.92, H.z + 2.85), V(H.x - 0.9, 0.8, H.z + 1.75), 36 - 6 * u, 14);
         return cam(L(V(H.x, 1.72, H.z + 2.9), V(H.x, 1.7, H.z + 2.5)), V(H.x, 1.62, H.z + 0.6), 32, 14, V(H.x, 1.6, H.z + 0.9));
       }
-      case "rapida": { const a = 0.5 - u * 1.0; return cam(V(H.x + 0.8 + Math.sin(a) * 4.2, 1.5, H.z + 1.6 + Math.cos(a) * 4.2), V(H.x + 0.8, 0.7, H.z + 1.6), 42); }
+      case "rapida": { const a = 0.08 - u * 0.16; return cam(V(H.x + 0.2 + Math.sin(a) * 3.4, 1.25, H.z + 2.2 + Math.cos(a) * 3.4), V(H.x + 0.2, 0.62, H.z + 2.2), 44); }
       case "huellas": return cam(L(V(H.x - 0.3, 2.5, H.z + 5.8), V(H.x - 0.2, 2.3, H.z + 5.3)), V(H.x - 0.2, 0.75, H.z + 1.6), 46);
-      case "chancla": { const x = H.x - 2.5 + u * 5; return cam(V(x, 1.2, H.z + 11.5), V(x, 0.7, H.z + 5.7), 44); }
+      case "chancla": { const x = H.x - 2.5 + u * 5; return cam(V(x, 1.1, H.z + 9.4), V(x, 0.65, H.z + 5.7), 50); }
       case "begonias": {
         const tc = lineOf("tico1")!;
         if (t < tc.a - 0.15) return cam(L(V(H.x - 2.4, 0.95, H.z + 2.1), V(H.x - 2.9, 0.85, H.z + 2.15)), V(H.x - 5.0, 0.45, H.z + 2.35), 50);
@@ -500,8 +500,8 @@ export class World {
       this.put("teban", V(H.x - 0.9, 0.3, H.z + 1.75), cam, { face: face("T", "teban_cachorro", "teban_cachorro_habla") });
       this.put("joaco", V(H.x - 1.55, 0.3, H.z + 1.9), cam, { face: face("J", "joaco_paraguas", "joaco_paraguas_habla") });
     } else if (s.id === "rapida") {
-      this.put("cachorro", V(H.x + 0.8, 0.3, H.z + 1.6), cam, { face: "cachorro_feliz_seco", hop: Math.abs(Math.sin(t * 6)) * 0.03 });
-      this.put("gallina", V(H.x - 3 + Math.sin(u) * 0.8, 0, H.z + 5), cam, { hop: Math.abs(Math.sin(u * 5)) * 0.04 });
+      this.put("cachorro", V(H.x + 0.2, 0.3, H.z + 2.3), cam, { face: "cachorro_feliz_seco", hop: Math.abs(Math.sin(t * 6)) * 0.03 });
+      this.put("gallina", V(H.x + 1.2 + Math.sin(u) * 0.5, 0, H.z + 4.6), cam, { hop: Math.abs(Math.sin(u * 5)) * 0.04 });
     } else if (s.id === "huellas") {
       this.put("rosa", V(H.x - 0.8, 0.3, H.z + 1.3), cam, { face: face("R", "rosa_brava", "rosa_brava_habla") });
       this.put("cachorro", V(H.x + 0.55, 0.3, H.z + 1.9), cam, { face: "cachorro_barro", hop: Math.abs(Math.sin(t * 7)) * 0.04 });
@@ -522,7 +522,7 @@ export class World {
       const n3 = lineOf("n3")!, entra = n3.a + 6.4;
       if (s.id === "sala") {
         this.put("rosa", V(S.x - 0.6, 0, S.z - 0.45), cam, { face: "rosa_sentada" });
-        if (t > entra) { const p = smoother(clamp01((t - entra) / 2.6)); this.put("cachorro", V(lerp(S.x - 2.5, S.x - 0.15, p), 0, lerp(S.z - 3.2, S.z - 0.05, p)), cam, { face: "cachorro_feliz_seco", hop: p < 1 ? step(t * 0.8) : 0 }); }
+        if (t > entra) { const p = smoother(clamp01((t - entra) / 2.6)), q1 = clamp01(p * 2), q2 = clamp01(p * 2 - 1); this.put("cachorro", p < 0.5 ? V(lerp(S.x - 2.5, S.x - 1.45, q1), 0, lerp(S.z - 3.2, S.z - 0.25, q1)) : V(lerp(S.x - 1.45, S.x - 0.15, q2), 0, lerp(S.z - 0.25, S.z - 0.05, q2)), cam, { face: "cachorro_feliz_seco", hop: p < 1 ? step(t * 0.8) : 0 }); }
       } else if (s.id === "tv") {
         this.put("rosa", V(S.x - 0.6, 0, S.z - 0.45), cam, { face: "rosa_sentada" });
       } else if (s.id === "acomp" || s.id === "nombre" || s.id === "asoman") {
@@ -532,7 +532,7 @@ export class World {
         if (s.id === "asoman") { this.put("teban", V(S.x - 2.75, 0, S.z - 3.35), cam, { face: face("T", "teban", "teban_habla") }); this.put("joaco", V(S.x - 2.3, 0, S.z - 3.55), cam, { face: "joaco_habla" }); }
       } else if (s.id === "huida") {
         this.put("rosa", V(S.x - 0.6, 0, S.z - 0.45), cam, { face: face("R", "rosa_brava", "rosa_brava_habla"), hop: talking("R", t) ? 0.03 : 0 });
-        const p = smoother(clamp01((u - 0.3) / 1.8)); this.put("cachorro", V(lerp(S.x - 0.15, S.x - 2.5, p), 0, lerp(S.z + 0.2, S.z - 3.4, p)), cam, { face: "cachorro_chancla", hop: p < 1 ? Math.abs(Math.sin(t * 14)) * 0.1 : 0 });
+        const p = smoother(clamp01((u - 0.3) / 1.8)), q1 = clamp01(p * 2), q2 = clamp01(p * 2 - 1); this.put("cachorro", p < 0.5 ? V(lerp(S.x - 0.15, S.x - 1.45, q1), 0, lerp(S.z + 0.2, S.z - 0.25, q1)) : V(lerp(S.x - 1.45, S.x - 2.5, q2), 0, lerp(S.z - 0.25, S.z - 3.4, q2)), cam, { face: "cachorro_chancla", hop: p < 1 ? Math.abs(Math.sin(t * 14)) * 0.1 : 0 });
         this.put("teban", V(S.x - 2.75, 0, S.z - 3.35), cam, { face: "teban_habla" }); this.put("joaco", V(S.x - 2.3, 0, S.z - 3.55), cam, { face: "joaco_habla" });
       }
       this.drawTV(t);
