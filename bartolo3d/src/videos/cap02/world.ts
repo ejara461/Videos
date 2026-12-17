@@ -424,7 +424,7 @@ export class World {
       case "titulo": return cam(L(V(C.x - 18, 14, C.z + 26), V(C.x - 12, 12, C.z + 20)), V(C.x, 6, C.z), 46, 4);
       case "noche": {
         if (talking("T", t)) return cam(V(H.x - 0.8, 1.0, H.z + 2.92), V(H.x - 0.9, 0.9, H.z + 1.75), 46);
-        if (talking("J", t)) return cam(V(H.x - 1.45, 1.25, H.z + 2.95), V(H.x - 1.55, 1.2, H.z + 1.9), 48);
+        if (talking("J", t)) return cam(V(H.x - 1.15, 1.55, H.z + 4.3), V(H.x - 1.5, 1.2, H.z + 2.5), 40);
         return cam(L(V(H.x - 0.6, 1.5, H.z + 7.0), V(H.x - 0.6, 1.45, H.z + 6.4)), V(H.x - 0.7, 1.05, H.z + 1.6), 46);
       }
       case "mirada": {
@@ -498,7 +498,7 @@ export class World {
       const rf = s.id === "anterior" ? face("R", "rosa_cuchara", "rosa_cuchara_habla") : s.id === "mirada" ? (talking("R", t) ? face("R", "rosa_sonrisa", "rosa_habla") : "rosa_brava") : "rosa_cuchara";
       this.put("rosa", V(H.x, 0.3, H.z + 0.95), cam, { face: rf, hop: s.id === "mirada" && !talking("R", t) && u > 1.0 ? Math.sin(u * 2) * 0.01 : 0 });
       this.put("teban", V(H.x - 0.9, 0.3, H.z + 1.75), cam, { face: face("T", "teban_cachorro", "teban_cachorro_habla") });
-      this.put("joaco", V(H.x - 1.55, 0.3, H.z + 1.9), cam, { face: face("J", "joaco_paraguas", "joaco_paraguas_habla") });
+      this.put("joaco", V(H.x - 1.5, 0.3, H.z + 2.5), cam, { face: face("J", "joaco_paraguas", "joaco_paraguas_habla") });
     } else if (s.id === "rapida") {
       this.put("cachorro", V(H.x + 0.2, 0.3, H.z + 2.3), cam, { face: "cachorro_feliz_seco", hop: Math.abs(Math.sin(t * 6)) * 0.03 });
       this.put("gallina", V(H.x + 1.2 + Math.sin(u) * 0.5, 0, H.z + 4.6), cam, { hop: Math.abs(Math.sin(u * 5)) * 0.04 });
