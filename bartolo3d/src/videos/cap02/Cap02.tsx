@@ -15,7 +15,7 @@ import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "../prueba/grade";
 
 export const CAP02_FRAMES = TOTAL;
 /** fecha de cierre de la votación; se puede cambiar al renderizar con --props='{"cierre":"..."}' */
-const CIERRE_POR_DEFECTO = "domingo 27 de diciembre";
+const CIERRE_POR_DEFECTO = "domingo 20 de diciembre";
 const FONT = "ComicNeueBartolo";
 const NAVY = "#182939", CREAM = "#F4DBB9", TERRA = "#C2624F", GOLD = "#FFD25A", WINE = "#7A1E2E", PINK = "#F7A1C4";
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
