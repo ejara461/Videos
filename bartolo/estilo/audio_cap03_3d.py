@@ -31,7 +31,6 @@ put_m('esperanza_first_light_on_the_porch.mp3',0,S('pancha')['a']-0.2,S('maleta'
 put_m('dia_coffee_and_clear_skies.mp3',0,S('despedida')['a']-0.2,S('conductor')['b']+0.3)
 put_m('alegre_golden_hour_fiesta.mp3',0,S('carretera')['a']-0.2,S('adentro')['b']+0.2,g=0.8)
 put_m('triste_the_fading_afternoon.mp3',25,S('continua')['a']-0.2,S('continua')['b']+0.3)
-put_m('dia_coffee_and_clear_skies.mp3',30,S('aviso')['a']-0.2,S('firma')['b'],g=0.7)
 fx=np.zeros(N)
 def add(sig,at,g): i=int(at*SR); j=min(N,i+len(sig)); fx[i:j]+=sig[:j-i]*g
 def piano(at,notes,g=0.35,d=1.6):

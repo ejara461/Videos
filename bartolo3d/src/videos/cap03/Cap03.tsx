@@ -1,6 +1,6 @@
 // Bartonovela, capítulo 3 "Polizón en la flota" (3D; ganó la opción A). Lienzo three.js + capas HTML: subtítulos por
 // frase con el nombre de cada personaje, "Anteriormente" con la tarjeta ganadora, título, imagen congelada en sepia,
-// "Continuará", aviso de seguridad (en la vida real no se viaja con mascotas en maletas), franja de contacto y firma.
+// "Continuará", franja de contacto y firma.
 // Audio mezclado aparte: public/cap03_audio.mp3.
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
@@ -62,7 +62,7 @@ const Inner: React.FC<{ tex: Record<string, THREE.Texture> }> = ({ tex }) => {
 const outline = (w: number, c = NAVY) => [[-w, 0], [w, 0], [0, -w], [0, w], [-w, -w], [w, w], [-w, w], [w, -w]].map(([x, y]) => `${x}px ${y}px 0 ${c}`).join(",");
 const WHO: Record<string, [string, string]> = { N: ["", CREAM], T: ["TEBAN", "#8FD8FF"], J: ["JOACO", "#FFB86B"], R: ["DOÑA ROSA", PINK], C: ["TICO", "#A8E86C"], B: ["BARTOLO", GOLD], P: ["PANCHA", "#E8C07A"], K: ["EL CONDUCTOR", "#FF9A9A"] };
 const Subs: React.FC<{ t: number }> = ({ t }) => {
-  const id = shotAt(t).id; if (id === "titulo" || id === "firma" || id === "aviso") return null;
+  const id = shotAt(t).id; if (id === "titulo" || id === "firma") return null;
   const l = SUBS.find((x) => t >= x.a - 0.05 && t < x.a + x.d + 0.2); if (!l) return null;
   const op = Math.min(seg(t, l.a - 0.05, l.a + 0.15), 1 - seg(t, l.a + l.d, l.a + l.d + 0.2));
   const [nm, col] = WHO[l.who];
@@ -128,36 +128,6 @@ const Continua: React.FC<{ t: number }> = ({ t }) => {
     </AbsoluteFill>
   ) : null;
 };
-const Guacal: React.FC = () => (
-  <svg width="420" height="300" viewBox="0 0 420 300">
-    <rect x="20" y="60" width="380" height="220" rx="34" fill="#E3C27A" stroke={NAVY} strokeWidth="10" />
-    <path d="M150,60 q60,-60 120,0" stroke={NAVY} strokeWidth="14" fill="none" strokeLinecap="round" />
-    <rect x="60" y="100" width="200" height="140" rx="16" fill="#3A3040" stroke={NAVY} strokeWidth="8" />
-    {[90, 125, 160, 195, 230].map((x) => <path key={x} d={`M${x},100 V240`} stroke="#B0B0B8" strokeWidth="8" />)}
-    {[0, 1, 2].map((i) => <circle key={i} cx={320} cy={120 + i * 50} r="12" fill="#3A3040" />)}
-    {[0, 1, 2].map((i) => <circle key={"b" + i} cx={355} cy={120 + i * 50} r="12" fill="#3A3040" />)}
-  </svg>
-);
-const Aviso: React.FC<{ t: number }> = ({ t }) => {
-  const s = shot("aviso"); if (t < s.a || t >= s.b + 0.3) return null; const u = t - s.a;
-  const l2 = SUBS.find((x) => x.a >= s.a && x.text.startsWith("Para viajar"));
-  const fila = (txt: string, si: boolean, at: number) => (
-    <div style={{ display: "flex", alignItems: "center", gap: 26, background: "rgba(255,255,255,.95)", border: `7px solid ${NAVY}`, borderRadius: 30, padding: "18px 30px", width: 900, opacity: seg(t, at, at + 0.3), transform: `translateX(${(1 - back(seg(t, at, at + 0.4))) * 160}px)` }}>
-      <div style={{ width: 96, height: 96, borderRadius: 48, background: si ? "#3FA65A" : "#C2243A", color: "#fff", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: 70, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{si ? "✓" : "✕"}</div>
-      <div style={{ fontFamily: FONT, fontSize: 52, color: NAVY, lineHeight: 1.12 }}>{txt}</div>
-    </div>
-  );
-  return (
-    <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 40%, #2F8F8D, #182939 75%)", alignItems: "center", paddingTop: 190, gap: 34, opacity: seg(u, 0, 0.3) }}>
-      <div style={{ fontFamily: FONT, fontSize: 92, color: GOLD, textShadow: outline(7, WINE), transform: `scale(${back(seg(u, 0.1, 0.6))})` }}>¡Ojo!</div>
-      <div style={{ fontFamily: "Inter, Arial", fontWeight: 900, fontSize: 46, letterSpacing: 5, color: CREAM, textShadow: outline(4) }}>EN LA VIDA REAL</div>
-      {fila("Nunca lleves a tu mascota en una maleta", false, s.a + 1.0)}
-      <div style={{ opacity: l2 ? seg(t, l2.a - 0.2, l2.a + 0.3) : 0, transform: `scale(${back(l2 ? seg(t, l2.a - 0.2, l2.a + 0.4) : 0)})` }}><Guacal /></div>
-      {fila("Viaja con guacal ventilado", true, l2 ? l2.a + 0.2 : s.b)}
-      {fila("Pregunta antes las condiciones de la empresa de transporte", true, l2 ? l2.a + 2.4 : s.b)}
-    </AbsoluteFill>
-  );
-};
 const Destellos: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   let o = 0; const pulse = (e: number, k = 0.85, d0 = 0.3) => { const d = t - e; if (d >= 0 && d < d0) o = Math.max(o, k * (1 - d / d0)); };
   pulse(0.05); pulse(shot("anterior").a + 0.1);
@@ -201,7 +171,7 @@ export const Cap03Short: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#101826" }}>
       <Audio src={staticFile("cap03_audio.mp3")} />
-      {t < shot("aviso").a + 0.4 ? (
+      {t < shot("firma").a + 0.4 ? (
         <AbsoluteFill style={{ filter: filtro }}>
           <ThreeCanvas width={1080} height={1920} shadows="percentage" gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }} camera={{ fov: 44, near: 0.05, far: 1500 }}>
             <Inner tex={tex} />
@@ -213,7 +183,6 @@ export const Cap03Short: React.FC = () => {
       <Titulo t={t} />
       <Subs t={t} />
       <Continua t={t} />
-      <Aviso t={t} />
       <Franja t={t} />
       <Firma t={t} />
       <Destellos t={t} f={f} />

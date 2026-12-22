@@ -27,12 +27,11 @@ L=[ # (archivo, quién, texto, toma)
  ('bg','B','¡Guau! ¡Guau!','hueco'),
  ('k1','K','¿Quién trae un perro en este bus?','hueco'),
  ('n5','N','¿Los bajarán del bus a mitad de camino? No se pierda el próximo capítulo... este jueves.','continua'),
- ('n6','N','Ojo: en la vida real, nunca meta a su mascota en una maleta. Para viajar, use un guacal con ventilación y pregunte antes las condiciones de la empresa de transporte.','aviso'),
  (None,None,None,'firma'),
 ]
 EXTRA={'titulo':3.0,'firma':2.8}
-LEAD={'gancho':0.9,'rebobina':0.2,'anterior':0.3,'pancha':0.6,'maleta':0.8,'despedida':0.5,'tico':0.4,'conductor':0.5,'carretera':0.6,'adentro':1.4,'hueco':0.9,'continua':0.2,'aviso':0.4}
-TAIL={'gancho':0.3,'anterior':0.9,'maleta':1.2,'tico':0.4,'conductor':0.9,'carretera':0.6,'adentro':0.3,'hueco':0.4,'continua':0.9,'aviso':1.6}
+LEAD={'gancho':0.9,'rebobina':0.2,'anterior':0.3,'pancha':0.6,'maleta':0.8,'despedida':0.5,'tico':0.4,'conductor':0.5,'carretera':0.6,'adentro':1.4,'hueco':0.9,'continua':0.2}
+TAIL={'gancho':0.3,'anterior':0.9,'maleta':1.2,'tico':0.4,'conductor':0.9,'carretera':0.6,'adentro':0.3,'hueco':0.4,'continua':0.9}
 def load(f):
     w=wave.open(f); sr=w.getframerate(); x=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768; return sr,x
 def voiced(x,sr):  # tramos con voz (inicio, fin) en segundos

@@ -4,7 +4,7 @@ Ganó la opción **A** de la votación del capítulo 2: Bartolo se esconde en un
 Duración estimada: 1,5 minutos. Vertical 9:16, en 3D. Publicación: martes 22 de diciembre.
 Voces: Google Gemini. Narrador (Podcaster 1), doña Rosa (Podcaster 13), Tico (Fenrir) y Pancha (Gacrux) como antes.
 **Nuevas:** Bartolo adulto (Puck, un poco más grave que el cachorro), Joaco joven (Charon), Teban joven (Achird) y el conductor de la flota (Algenib).
-Estado: producido. **El aviso final de seguridad debe validarlo Jovany.**
+Estado: producido.
 
 ## Guion
 
@@ -22,15 +22,14 @@ Estado: producido. **El aviso final de seguridad debe validarlo Jovany.**
 | 10 | La flota por la carretera de montaña. | **Narrador:** Y la flota arrancó, curva tras curva, montaña abajo... rumbo a Bello. |
 | 11 | Dentro del bus. La maleta se abre un poco y asoma la cabeza de Bartolo. | **Teban:** ¡Bartolo! ¿Usted qué hace aquí? **Joaco:** ¡Shhh! Si nos ven, nos bajan a los tres. |
 | 12 | Un hueco en la vía: todo salta. Bartolo ladra, los pasajeros voltean y el conductor mira por el espejo. Imagen congelada y trueno. | **Bartolo:** ¡Guau! ¡Guau! **Conductor:** ¿Quién trae un perro en este bus? **Narrador:** ¿Los bajarán del bus a mitad de camino? No se pierda el próximo capítulo... este jueves. |
-| 13 | **Aviso** en pantalla: "En la vida real: nunca lleves a tu mascota en una maleta. Viaja con guacal ventilado y pregunta antes las condiciones de la empresa de transporte." | **Narrador:** Ojo: en la vida real, nunca meta a su mascota en una maleta. Para viajar, use un guacal con ventilación y pregunte antes las condiciones de la empresa de transporte. |
-| 14 | Firma: "Bartolo Pet Shop Delivery presenta", con patitas.win. | — |
+| 13 | Firma: "Bartolo Pet Shop Delivery presenta", con patitas.win. | — |
 
 ## Notas
 - **Bartolo habla solo con los animales** (con Pancha). Con los humanos, solo ladra.
-- **Seguridad:** la maleta nunca va cerrada del todo y va en el puesto, no en la bodega. Pancha no aprueba la idea y el aviso final dice que no se haga en la vida real. No se cita ninguna norma de transporte porque no la verifiqué; el aviso solo recomienda preguntar a la empresa.
+- **Seguridad:** la maleta nunca va cerrada del todo y va en el puesto, no en la bodega. Pancha no aprueba la idea. El aviso de seguridad (no viajar con mascotas en maletas; guacal ventilado; preguntar a la empresa) va en un video de consejos aparte, validado por Jovany. No se cita ninguna norma de transporte porque no la verifiqué; el aviso solo recomienda preguntar a la empresa.
 - **Escenarios:** se reutilizan la plaza con la ceiba, la casa con corredor y el terminal del capítulo 2. Nuevos: la carretera de montaña y el interior del bus.
 - **Capítulo 4 (jueves 24):** qué hace el conductor y la llegada a Bello.
 
 ## Para validar
 - **Jairo:** diálogos y tono.
-- **Jovany:** el aviso final de seguridad (escena 13).
+- **Jovany:** no hay contenido de salud en el capítulo. El aviso de seguridad se valida en el video de consejos.

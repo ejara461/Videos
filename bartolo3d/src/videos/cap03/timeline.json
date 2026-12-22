@@ -1,5 +1,5 @@
 {
- "DUR": 109.12,
+ "DUR": 97.12,
  "shots": [
   {
    "id": "gancho",
@@ -67,14 +67,9 @@
    "b": 94.32
   },
   {
-   "id": "aviso",
-   "a": 94.32,
-   "b": 106.32
-  },
-  {
    "id": "firma",
-   "a": 106.32,
-   "b": 109.12
+   "a": 94.32,
+   "b": 97.12
   }
  ],
  "lines": [
@@ -261,14 +256,6 @@
    "d": 5.56,
    "text": "¿Los bajarán del bus a mitad de camino? No se pierda el próximo capítulo... este jueves.",
    "shot": "continua"
-  },
-  {
-   "k": "n6",
-   "who": "N",
-   "a": 94.72,
-   "d": 9.6,
-   "text": "Ojo: en la vida real, nunca meta a su mascota en una maleta. Para viajar, use un guacal con ventilación y pregunte antes las condiciones de la empresa de transporte.",
-   "shot": "aviso"
   }
  ],
  "subs": [
@@ -427,24 +414,6 @@
    "a": 89.98,
    "d": 2.99,
    "text": "No se pierda el próximo capítulo... este jueves."
-  },
-  {
-   "who": "N",
-   "a": 94.72,
-   "d": 0.64,
-   "text": "Ojo:"
-  },
-  {
-   "who": "N",
-   "a": 95.41,
-   "d": 3.29,
-   "text": "en la vida real, nunca meta a su mascota en una maleta."
-  },
-  {
-   "who": "N",
-   "a": 98.75,
-   "d": 5.52,
-   "text": "Para viajar, use un guacal con ventilación y pregunte antes las condiciones de la empresa de transporte."
   }
  ],
  "cuts": {
@@ -531,10 +500,6 @@
   "n5": [
    0,
    5.56
-  ],
-  "n6": [
-   0.33,
-   9.93
   ]
  }
 }
