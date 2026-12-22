@@ -1,0 +1,540 @@
+{
+ "DUR": 109.12,
+ "shots": [
+  {
+   "id": "gancho",
+   "a": 0.0,
+   "b": 4.64
+  },
+  {
+   "id": "rebobina",
+   "a": 4.64,
+   "b": 8.58
+  },
+  {
+   "id": "anterior",
+   "a": 8.58,
+   "b": 17.09
+  },
+  {
+   "id": "titulo",
+   "a": 17.09,
+   "b": 20.09
+  },
+  {
+   "id": "pancha",
+   "a": 20.09,
+   "b": 37.99
+  },
+  {
+   "id": "maleta",
+   "a": 37.99,
+   "b": 45.34
+  },
+  {
+   "id": "despedida",
+   "a": 45.34,
+   "b": 52.92
+  },
+  {
+   "id": "tico",
+   "a": 52.92,
+   "b": 57.7
+  },
+  {
+   "id": "conductor",
+   "a": 57.7,
+   "b": 67.59
+  },
+  {
+   "id": "carretera",
+   "a": 67.59,
+   "b": 75.18
+  },
+  {
+   "id": "adentro",
+   "a": 75.18,
+   "b": 82.52
+  },
+  {
+   "id": "hueco",
+   "a": 82.52,
+   "b": 87.26
+  },
+  {
+   "id": "continua",
+   "a": 87.26,
+   "b": 94.32
+  },
+  {
+   "id": "aviso",
+   "a": 94.32,
+   "b": 106.32
+  },
+  {
+   "id": "firma",
+   "a": 106.32,
+   "b": 109.12
+  }
+ ],
+ "lines": [
+  {
+   "k": "bg",
+   "who": "B",
+   "a": 0.9,
+   "d": 0.65,
+   "text": "¡Guau! ¡Guau!",
+   "shot": "gancho"
+  },
+  {
+   "k": "k1",
+   "who": "K",
+   "a": 1.85,
+   "d": 2.19,
+   "text": "¿Quién trae un perro en este bus?",
+   "shot": "gancho"
+  },
+  {
+   "k": "n1",
+   "who": "N",
+   "a": 4.84,
+   "d": 3.34,
+   "text": "Pero no nos adelantemos... volvamos a la víspera del viaje.",
+   "shot": "rebobina"
+  },
+  {
+   "k": "n2",
+   "who": "N",
+   "a": 8.88,
+   "d": 6.91,
+   "text": "En el capítulo anterior, en la flota les dijeron: \"perros no suben al bus\". Ustedes votaron... y ganó la A.",
+   "shot": "anterior"
+  },
+  {
+   "k": "b1",
+   "who": "B",
+   "a": 20.69,
+   "d": 5.04,
+   "text": "Pancha, mañana se van para Bello... y a mí no me dejan subir al bus.",
+   "shot": "pancha"
+  },
+  {
+   "k": "p1",
+   "who": "P",
+   "a": 26.03,
+   "d": 5.56,
+   "text": "Mijo, el que quiere de verdad... siempre encuentra la manera.",
+   "shot": "pancha"
+  },
+  {
+   "k": "b2",
+   "who": "B",
+   "a": 31.89,
+   "d": 1.29,
+   "text": "¿Y si me meto en una maleta?",
+   "shot": "pancha"
+  },
+  {
+   "k": "p2",
+   "who": "P",
+   "a": 33.48,
+   "d": 4.21,
+   "text": "Ay, mijo... eso no se lo aconsejo a nadie.",
+   "shot": "pancha"
+  },
+  {
+   "k": "n3",
+   "who": "N",
+   "a": 38.79,
+   "d": 4.95,
+   "text": "Esa noche, mientras todos dormían... alguien se metió en la maleta más grande.",
+   "shot": "maleta"
+  },
+  {
+   "k": "r1",
+   "who": "R",
+   "a": 45.84,
+   "d": 2.56,
+   "text": "Me llaman apenas lleguen. ¡Y se me portan bien!",
+   "shot": "despedida"
+  },
+  {
+   "k": "r2",
+   "who": "R",
+   "a": 48.7,
+   "d": 2.12,
+   "text": "¿Y Bartolo? Desde anoche no lo veo.",
+   "shot": "despedida"
+  },
+  {
+   "k": "t1",
+   "who": "T",
+   "a": 51.12,
+   "d": 1.5,
+   "text": "Debe estar donde Pancha, amá.",
+   "shot": "despedida"
+  },
+  {
+   "k": "c1",
+   "who": "C",
+   "a": 53.32,
+   "d": 3.68,
+   "text": "¡Chisme, chisme! ¡Esa maleta está más gorda que ayer!",
+   "shot": "tico"
+  },
+  {
+   "k": "k2",
+   "who": "K",
+   "a": 58.2,
+   "d": 2.15,
+   "text": "¿Esa maleta tan grande va para la bodega?",
+   "shot": "conductor"
+  },
+  {
+   "k": "j1",
+   "who": "J",
+   "a": 60.65,
+   "d": 1.92,
+   "text": "No, señor. Esta va conmigo.",
+   "shot": "conductor"
+  },
+  {
+   "k": "k3",
+   "who": "K",
+   "a": 62.87,
+   "d": 1.67,
+   "text": "¿Y qué lleva ahí, tan pesada?",
+   "shot": "conductor"
+  },
+  {
+   "k": "j2",
+   "who": "J",
+   "a": 64.84,
+   "d": 1.55,
+   "text": "Arepas... de mi amá.",
+   "shot": "conductor"
+  },
+  {
+   "k": "n4",
+   "who": "N",
+   "a": 68.19,
+   "d": 5.99,
+   "text": "Y la flota arrancó, curva tras curva, montaña abajo... rumbo a Bello.",
+   "shot": "carretera"
+  },
+  {
+   "k": "t2",
+   "who": "T",
+   "a": 76.58,
+   "d": 2.01,
+   "text": "¡Bartolo! ¿Usted qué hace aquí?",
+   "shot": "adentro"
+  },
+  {
+   "k": "j3",
+   "who": "J",
+   "a": 78.89,
+   "d": 3.03,
+   "text": "¡Shhh! Si nos ven, nos bajan a los tres.",
+   "shot": "adentro"
+  },
+  {
+   "k": "bg",
+   "who": "B",
+   "a": 83.42,
+   "d": 0.65,
+   "text": "¡Guau! ¡Guau!",
+   "shot": "hueco"
+  },
+  {
+   "k": "k1",
+   "who": "K",
+   "a": 84.37,
+   "d": 2.19,
+   "text": "¿Quién trae un perro en este bus?",
+   "shot": "hueco"
+  },
+  {
+   "k": "n5",
+   "who": "N",
+   "a": 87.46,
+   "d": 5.56,
+   "text": "¿Los bajarán del bus a mitad de camino? No se pierda el próximo capítulo... este jueves.",
+   "shot": "continua"
+  },
+  {
+   "k": "n6",
+   "who": "N",
+   "a": 94.72,
+   "d": 9.6,
+   "text": "Ojo: en la vida real, nunca meta a su mascota en una maleta. Para viajar, use un guacal con ventilación y pregunte antes las condiciones de la empresa de transporte.",
+   "shot": "aviso"
+  }
+ ],
+ "subs": [
+  {
+   "who": "B",
+   "a": 0.9,
+   "d": 0.65,
+   "text": "¡Guau! ¡Guau!"
+  },
+  {
+   "who": "K",
+   "a": 1.85,
+   "d": 2.19,
+   "text": "¿Quién trae un perro en este bus?"
+  },
+  {
+   "who": "N",
+   "a": 4.84,
+   "d": 3.34,
+   "text": "Pero no nos adelantemos... volvamos a la víspera del viaje."
+  },
+  {
+   "who": "N",
+   "a": 8.88,
+   "d": 2.5,
+   "text": "En el capítulo anterior, en la flota les dijeron:"
+  },
+  {
+   "who": "N",
+   "a": 11.43,
+   "d": 3.23,
+   "text": "\"perros no suben al bus\". Ustedes votaron..."
+  },
+  {
+   "who": "N",
+   "a": 14.71,
+   "d": 1.03,
+   "text": "y ganó la A."
+  },
+  {
+   "who": "B",
+   "a": 20.69,
+   "d": 5.04,
+   "text": "Pancha, mañana se van para Bello... y a mí no me dejan subir al bus."
+  },
+  {
+   "who": "P",
+   "a": 26.03,
+   "d": 5.56,
+   "text": "Mijo, el que quiere de verdad... siempre encuentra la manera."
+  },
+  {
+   "who": "B",
+   "a": 31.89,
+   "d": 1.29,
+   "text": "¿Y si me meto en una maleta?"
+  },
+  {
+   "who": "P",
+   "a": 33.48,
+   "d": 4.21,
+   "text": "Ay, mijo... eso no se lo aconsejo a nadie."
+  },
+  {
+   "who": "N",
+   "a": 38.79,
+   "d": 4.95,
+   "text": "Esa noche, mientras todos dormían... alguien se metió en la maleta más grande."
+  },
+  {
+   "who": "R",
+   "a": 45.84,
+   "d": 2.56,
+   "text": "Me llaman apenas lleguen. ¡Y se me portan bien!"
+  },
+  {
+   "who": "R",
+   "a": 48.7,
+   "d": 2.12,
+   "text": "¿Y Bartolo? Desde anoche no lo veo."
+  },
+  {
+   "who": "T",
+   "a": 51.12,
+   "d": 1.5,
+   "text": "Debe estar donde Pancha, amá."
+  },
+  {
+   "who": "C",
+   "a": 53.32,
+   "d": 3.68,
+   "text": "¡Chisme, chisme! ¡Esa maleta está más gorda que ayer!"
+  },
+  {
+   "who": "K",
+   "a": 58.2,
+   "d": 2.15,
+   "text": "¿Esa maleta tan grande va para la bodega?"
+  },
+  {
+   "who": "J",
+   "a": 60.65,
+   "d": 1.92,
+   "text": "No, señor. Esta va conmigo."
+  },
+  {
+   "who": "K",
+   "a": 62.87,
+   "d": 1.67,
+   "text": "¿Y qué lleva ahí, tan pesada?"
+  },
+  {
+   "who": "J",
+   "a": 64.84,
+   "d": 1.55,
+   "text": "Arepas... de mi amá."
+  },
+  {
+   "who": "N",
+   "a": 68.19,
+   "d": 5.99,
+   "text": "Y la flota arrancó, curva tras curva, montaña abajo... rumbo a Bello."
+  },
+  {
+   "who": "T",
+   "a": 76.58,
+   "d": 2.01,
+   "text": "¡Bartolo! ¿Usted qué hace aquí?"
+  },
+  {
+   "who": "J",
+   "a": 78.89,
+   "d": 3.03,
+   "text": "¡Shhh! Si nos ven, nos bajan a los tres."
+  },
+  {
+   "who": "B",
+   "a": 83.42,
+   "d": 0.65,
+   "text": "¡Guau! ¡Guau!"
+  },
+  {
+   "who": "K",
+   "a": 84.37,
+   "d": 2.19,
+   "text": "¿Quién trae un perro en este bus?"
+  },
+  {
+   "who": "N",
+   "a": 87.46,
+   "d": 2.47,
+   "text": "¿Los bajarán del bus a mitad de camino?"
+  },
+  {
+   "who": "N",
+   "a": 89.98,
+   "d": 2.99,
+   "text": "No se pierda el próximo capítulo... este jueves."
+  },
+  {
+   "who": "N",
+   "a": 94.72,
+   "d": 0.64,
+   "text": "Ojo:"
+  },
+  {
+   "who": "N",
+   "a": 95.41,
+   "d": 3.29,
+   "text": "en la vida real, nunca meta a su mascota en una maleta."
+  },
+  {
+   "who": "N",
+   "a": 98.75,
+   "d": 5.52,
+   "text": "Para viajar, use un guacal con ventilación y pregunte antes las condiciones de la empresa de transporte."
+  }
+ ],
+ "cuts": {
+  "bg": [
+   0.37,
+   1.02
+  ],
+  "k1": [
+   0.13,
+   2.32
+  ],
+  "n1": [
+   0,
+   3.34
+  ],
+  "n2": [
+   0.49,
+   7.4
+  ],
+  "b1": [
+   0,
+   5.04
+  ],
+  "p1": [
+   0,
+   5.56
+  ],
+  "b2": [
+   0.65,
+   1.94
+  ],
+  "p2": [
+   0.37,
+   4.58
+  ],
+  "n3": [
+   0.47,
+   5.42
+  ],
+  "r1": [
+   0,
+   2.56
+  ],
+  "r2": [
+   0.31,
+   2.43
+  ],
+  "t1": [
+   0,
+   1.5
+  ],
+  "c1": [
+   0,
+   3.68
+  ],
+  "k2": [
+   0.77,
+   2.92
+  ],
+  "j1": [
+   0,
+   1.92
+  ],
+  "k3": [
+   0.41,
+   2.08
+  ],
+  "j2": [
+   0.79,
+   2.34
+  ],
+  "n4": [
+   0.19,
+   6.18
+  ],
+  "t2": [
+   0.51,
+   2.52
+  ],
+  "j3": [
+   0.81,
+   3.84
+  ],
+  "n5": [
+   0,
+   5.56
+  ],
+  "n6": [
+   0.33,
+   9.93
+  ]
+ }
+}
