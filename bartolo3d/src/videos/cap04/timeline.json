@@ -1,0 +1,446 @@
+{
+ "DUR": 112.03,
+ "shots": [
+  {
+   "id": "gancho",
+   "a": 0.0,
+   "b": 4.35
+  },
+  {
+   "id": "rebobina",
+   "a": 4.35,
+   "b": 8.05
+  },
+  {
+   "id": "anterior",
+   "a": 8.05,
+   "b": 17.97
+  },
+  {
+   "id": "titulo",
+   "a": 17.97,
+   "b": 20.97
+  },
+  {
+   "id": "conductor",
+   "a": 20.97,
+   "b": 39.97
+  },
+  {
+   "id": "ciudad",
+   "a": 39.97,
+   "b": 54.73
+  },
+  {
+   "id": "llamada",
+   "a": 54.73,
+   "b": 66.5
+  },
+  {
+   "id": "conjunto",
+   "a": 66.5,
+   "b": 84.61
+  },
+  {
+   "id": "final",
+   "a": 84.61,
+   "b": 89.36
+  },
+  {
+   "id": "voto",
+   "a": 89.36,
+   "b": 109.23
+  },
+  {
+   "id": "firma",
+   "a": 109.23,
+   "b": 112.03
+  }
+ ],
+ "lines": [
+  {
+   "k": "g2",
+   "who": "G",
+   "a": 0.8,
+   "d": 2.85,
+   "text": "¿Y ese perro? Aquí el reglamento es claro...",
+   "shot": "gancho"
+  },
+  {
+   "k": "n1",
+   "who": "N",
+   "a": 4.55,
+   "d": 3.1,
+   "text": "Pero no nos adelantemos... volvamos a la flota.",
+   "shot": "rebobina"
+  },
+  {
+   "k": "n2",
+   "who": "N",
+   "a": 8.35,
+   "d": 6.33,
+   "text": "En el capítulo anterior, Bartolo viajó de polizón en una maleta... y el conductor lo descubrió.",
+   "shot": "anterior"
+  },
+  {
+   "k": "k0",
+   "who": "K",
+   "a": 15.08,
+   "d": 2.19,
+   "text": "¿Quién trae un perro en este bus?",
+   "shot": "anterior"
+  },
+  {
+   "k": "k1",
+   "who": "K",
+   "a": 21.37,
+   "d": 4.24,
+   "text": "A ver, a ver... ¿y este polizón de dónde salió?",
+   "shot": "conductor"
+  },
+  {
+   "k": "j1",
+   "who": "J",
+   "a": 25.91,
+   "d": 2.76,
+   "text": "Se nos metió solito, señor... no lo vaya a bajar.",
+   "shot": "conductor"
+  },
+  {
+   "k": "bg",
+   "who": "B",
+   "a": 28.97,
+   "d": 0.65,
+   "text": "¡Guau! ¡Guau!",
+   "shot": "conductor"
+  },
+  {
+   "k": "k2",
+   "who": "K",
+   "a": 29.92,
+   "d": 3.88,
+   "text": "Mmm... yo también tengo mi perrita en la casa.",
+   "shot": "conductor"
+  },
+  {
+   "k": "k3",
+   "who": "K",
+   "a": 34.1,
+   "d": 4.97,
+   "text": "Bueno, que siga el viaje. Pero esa maleta, abierta... que el animal respire.",
+   "shot": "conductor"
+  },
+  {
+   "k": "n3",
+   "who": "N",
+   "a": 40.57,
+   "d": 10.15,
+   "text": "Y después de muchas horas de curvas... llegaron a la ciudad. Pitos, motos, edificios... y luces de diciembre por todas partes.",
+   "shot": "ciudad"
+  },
+  {
+   "k": "t1",
+   "who": "T",
+   "a": 51.12,
+   "d": 2.81,
+   "text": "Tranquilo, Bartolo... aquí estamos con usted.",
+   "shot": "ciudad"
+  },
+  {
+   "k": "r1",
+   "who": "R",
+   "a": 55.13,
+   "d": 4.48,
+   "text": "¡Aló! ¿Ya llegaron, mijos? ¿Y Bartolo? ¡Desde ayer no aparece!",
+   "shot": "llamada"
+  },
+  {
+   "k": "j2",
+   "who": "J",
+   "a": 59.91,
+   "d": 2.55,
+   "text": "Eh... sí, amá... aquí está con nosotros.",
+   "shot": "llamada"
+  },
+  {
+   "k": "r2",
+   "who": "R",
+   "a": 62.76,
+   "d": 2.84,
+   "text": "¡Lo sabía! ¡Cada cosa en su lugar, pues!",
+   "shot": "llamada"
+  },
+  {
+   "k": "n4",
+   "who": "N",
+   "a": 67.0,
+   "d": 5.91,
+   "text": "Por fin, el conjunto donde iban a vivir... y en la portería, la administradora: doña Gloria.",
+   "shot": "conjunto"
+  },
+  {
+   "k": "g1",
+   "who": "G",
+   "a": 73.31,
+   "d": 8.0,
+   "text": "Bienvenidos. Aquí se respeta el reglamento: nada de ruido después de las diez, nada de ropa en los balcones...",
+   "shot": "conjunto"
+  },
+  {
+   "k": "g2",
+   "who": "G",
+   "a": 85.01,
+   "d": 2.85,
+   "text": "¿Y ese perro? Aquí el reglamento es claro...",
+   "shot": "final"
+  },
+  {
+   "k": "n5",
+   "who": "N",
+   "a": 89.76,
+   "d": 18.27,
+   "text": "¿Cómo se queda Bartolo en el conjunto? Comenta: A, si Bartolo encuentra las llaves perdidas de doña Gloria. B, si Teban le muestra el carné de vacunas: todo en regla. C, si Max, Lila y Canela arman alboroto a favor de Bartolo. ¡Tú decides cómo sigue la Bartonovela!",
+   "shot": "voto"
+  }
+ ],
+ "subs": [
+  {
+   "who": "G",
+   "a": 0.8,
+   "d": 2.85,
+   "text": "¿Y ese perro? Aquí el reglamento es claro..."
+  },
+  {
+   "who": "N",
+   "a": 4.55,
+   "d": 3.1,
+   "text": "Pero no nos adelantemos... volvamos a la flota."
+  },
+  {
+   "who": "N",
+   "a": 8.35,
+   "d": 4.7,
+   "text": "En el capítulo anterior, Bartolo viajó de polizón en una maleta..."
+  },
+  {
+   "who": "N",
+   "a": 13.1,
+   "d": 1.53,
+   "text": "y el conductor lo descubrió."
+  },
+  {
+   "who": "K",
+   "a": 15.08,
+   "d": 2.19,
+   "text": "¿Quién trae un perro en este bus?"
+  },
+  {
+   "who": "K",
+   "a": 21.37,
+   "d": 4.24,
+   "text": "A ver, a ver... ¿y este polizón de dónde salió?"
+  },
+  {
+   "who": "J",
+   "a": 25.91,
+   "d": 2.76,
+   "text": "Se nos metió solito, señor... no lo vaya a bajar."
+  },
+  {
+   "who": "B",
+   "a": 28.97,
+   "d": 0.65,
+   "text": "¡Guau! ¡Guau!"
+  },
+  {
+   "who": "K",
+   "a": 29.92,
+   "d": 3.88,
+   "text": "Mmm... yo también tengo mi perrita en la casa."
+  },
+  {
+   "who": "K",
+   "a": 34.1,
+   "d": 4.97,
+   "text": "Bueno, que siga el viaje. Pero esa maleta, abierta... que el animal respire."
+  },
+  {
+   "who": "N",
+   "a": 40.57,
+   "d": 2.66,
+   "text": "Y después de muchas horas de curvas..."
+  },
+  {
+   "who": "N",
+   "a": 43.28,
+   "d": 1.31,
+   "text": "llegaron a la ciudad."
+  },
+  {
+   "who": "N",
+   "a": 44.64,
+   "d": 3.49,
+   "text": "Pitos, motos, edificios..."
+  },
+  {
+   "who": "N",
+   "a": 48.18,
+   "d": 2.49,
+   "text": "y luces de diciembre por todas partes."
+  },
+  {
+   "who": "T",
+   "a": 51.12,
+   "d": 2.81,
+   "text": "Tranquilo, Bartolo... aquí estamos con usted."
+  },
+  {
+   "who": "R",
+   "a": 55.13,
+   "d": 4.48,
+   "text": "¡Aló! ¿Ya llegaron, mijos? ¿Y Bartolo? ¡Desde ayer no aparece!"
+  },
+  {
+   "who": "J",
+   "a": 59.91,
+   "d": 2.55,
+   "text": "Eh... sí, amá... aquí está con nosotros."
+  },
+  {
+   "who": "R",
+   "a": 62.76,
+   "d": 2.84,
+   "text": "¡Lo sabía! ¡Cada cosa en su lugar, pues!"
+  },
+  {
+   "who": "N",
+   "a": 67.0,
+   "d": 2.62,
+   "text": "Por fin, el conjunto donde iban a vivir..."
+  },
+  {
+   "who": "N",
+   "a": 69.67,
+   "d": 3.19,
+   "text": "y en la portería, la administradora: doña Gloria."
+  },
+  {
+   "who": "G",
+   "a": 73.31,
+   "d": 8.0,
+   "text": "Bienvenidos. Aquí se respeta el reglamento: nada de ruido después de las diez, nada de ropa en los balcones..."
+  },
+  {
+   "who": "G",
+   "a": 85.01,
+   "d": 2.85,
+   "text": "¿Y ese perro? Aquí el reglamento es claro..."
+  },
+  {
+   "who": "N",
+   "a": 89.76,
+   "d": 2.53,
+   "text": "¿Cómo se queda Bartolo en el conjunto? Comenta:"
+  },
+  {
+   "who": "N",
+   "a": 92.34,
+   "d": 4.51,
+   "text": "A, si Bartolo encuentra las llaves perdidas de doña Gloria."
+  },
+  {
+   "who": "N",
+   "a": 96.9,
+   "d": 3.11,
+   "text": "B, si Teban le muestra el carné de vacunas:"
+  },
+  {
+   "who": "N",
+   "a": 100.06,
+   "d": 1.85,
+   "text": "todo en regla."
+  },
+  {
+   "who": "N",
+   "a": 101.96,
+   "d": 3.81,
+   "text": "C, si Max, Lila y Canela arman alboroto a favor de Bartolo."
+  },
+  {
+   "who": "N",
+   "a": 105.82,
+   "d": 2.16,
+   "text": "¡Tú decides cómo sigue la Bartonovela!"
+  }
+ ],
+ "cuts": {
+  "g2": [
+   0.47,
+   3.32
+  ],
+  "n1": [
+   0,
+   3.1
+  ],
+  "n2": [
+   0.47,
+   6.8
+  ],
+  "k0": [
+   0.13,
+   2.32
+  ],
+  "k1": [
+   0,
+   4.24
+  ],
+  "j1": [
+   0,
+   2.76
+  ],
+  "bg": [
+   0.37,
+   1.02
+  ],
+  "k2": [
+   0,
+   3.88
+  ],
+  "k3": [
+   0.33,
+   5.3
+  ],
+  "n3": [
+   0.43,
+   10.58
+  ],
+  "t1": [
+   0,
+   2.81
+  ],
+  "r1": [
+   0,
+   4.48
+  ],
+  "j2": [
+   1.13,
+   3.68
+  ],
+  "r2": [
+   0.35,
+   3.19
+  ],
+  "n4": [
+   0.61,
+   6.52
+  ],
+  "g1": [
+   0,
+   8.0
+  ],
+  "n5": [
+   0,
+   18.27
+  ]
+ }
+}

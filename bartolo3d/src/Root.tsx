@@ -7,6 +7,7 @@ import { ArbolCortoShort, CORTO_FRAMES } from "./videos/arbol/ArbolCorto";
 import { Cap01Short, CAP01_FRAMES } from "./videos/cap01/Cap01";
 import { Cap02Short, CAP02_FRAMES } from "./videos/cap02/Cap02";
 import { Cap03Short, CAP03_FRAMES } from "./videos/cap03/Cap03";
+import { Cap04Short, CAP04_FRAMES } from "./videos/cap04/Cap04";
 // Registra cada short nuevo aquí, con su propio id.
 export const Root: React.FC = () => (
   <>
@@ -17,5 +18,6 @@ export const Root: React.FC = () => (
     <Composition id="Cap01" component={Cap01Short} durationInFrames={CAP01_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Cap02" component={Cap02Short} durationInFrames={CAP02_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Cap03" component={Cap03Short} durationInFrames={CAP03_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Cap04" component={Cap04Short} durationInFrames={CAP04_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
