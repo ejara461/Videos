@@ -1,0 +1,132 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="lib.js"></script><script src="lib_escenas.js"></script><script src="lib_bano.js"></script><script src="lib_gatos.js"></script><script src="lib_lluvia.js"></script><script src="lib_polvora.js"></script><script src="lib_navidad.js"></script><script src="lib_ventana.js"></script>
+<script>
+// Tip: "¿Viajas con tu mascota? Así NO" (59,7 s). Voz: Gemini TTS (Podcaster 1), desplazada 0,3 s.
+// Mensaje validado por el veterinario antes de publicar. Sin cifras ni requisitos de empresas: se remite a preguntar.
+const DUR=59.7, V=0.3;
+const at=x=>x+V;
+// escenas: gancho, toma nota, tips 1 a 6, cierre
+const S=[0,at(5.74),at(8.44),at(15.28),at(20.94),at(25.92),at(33.7),at(40.74),at(43.94)];
+const SUBS=[[5.84,8.2,'Si vas a viajar con tu mascota, toma nota.'],
+ [8.54,11.3,'Uno: nunca en una maleta ni en una bolsa cerrada.'],[11.62,15.0,'No le entra aire, se calienta, y se puede lastimar o asfixiar.'],
+ [15.38,18.3,'Dos: usa un guacal ventilado y de su tamaño,'],[18.44,20.9,'donde pueda pararse, darse vuelta y echarse.'],
+ [21.04,23.6,'Tres: pregunta antes a la empresa de transporte.'],[23.9,25.8,'Cada una tiene sus propias condiciones.'],
+ [26.02,28.6,'Cuatro: visita al veterinario antes del viaje,'],[28.84,31.1,'para que revise su salud y su carné de vacunas.'],[31.22,33.6,'Y no le des medicamentos sin su indicación.'],
+ [33.8,35.4,'Cinco: empaca lo suyo:'],[35.6,40.6,'agua, su comida de siempre, bolsitas, correa y una placa con tu número.'],
+ [40.84,43.8,'Seis: nunca lo dejes solo dentro de un carro cerrado.']];
+const BEAT=60/110,beat=t=>Math.abs(Math.sin(Math.PI*t/BEAT)),land=t=>Math.pow(1-beat(t),3);
+function subs(t){const l=SUBS.find(([a,b])=>t>=a+V-0.05&&t<b+V+0.25);if(!l)return '';const [a,b,s]=l,op=Math.min(seg(t,a+V-0.05,a+V+0.2),1-seg(t,b+V,b+V+0.25));
+  const w=s.split(' '),lines=[[]];let len=0;w.forEach(x=>{if(len+x.length>28&&lines[lines.length-1].length){lines.push([]);len=0;}lines[lines.length-1].push(x);len+=x.length+1;});
+  return `<g opacity="${op}">`+lines.map((ln,i)=>`<text x="540" y="${300+i*66}" font-family="Comic Neue" font-weight="700" font-size="54" fill="#fff" text-anchor="middle" stroke="${P.navy}" stroke-width="10" paint-order="stroke">${ln.join(' ')}</text>`).join('')+`</g>`;}
+function txt(s,x,y,p,o={}){if(p<=0)return '';const k=back(Math.min(1,p*1.6));return `<g transform="translate(${x},${y}) scale(${k}) rotate(${o.rot||0})"><text font-family="${o.font||'Comic Neue'}" font-weight="${o.w||700}" font-size="${o.size||90}" fill="${o.col||'#fff'}" text-anchor="middle" stroke="${o.stroke||P.navy}" stroke-width="${o.sw??12}" paint-order="stroke">${s}</text></g>`;}
+
+const X=(p,s=200)=>p>0?`<g opacity="${p}"><path d="M${-s},${-s} L${s},${s} M${s},${-s} L${-s},${s}" stroke="#C2243A" stroke-width="${s*0.19}" stroke-linecap="round" stroke-dasharray="${s*3} ${s*3}" stroke-dashoffset="${(1-p)*s*3}"/></g>`:'';
+const OK=(x,y,p,k=1)=>p>0?`<g transform="translate(${x},${y}) scale(${back(p)*k})"><circle r="52" fill="#4CAF50" ${ol(6)}/><path d="M-24,2 L-6,22 L28,-20" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`:'';
+function numero(n,p,col){if(p<=0)return '';return `<g transform="translate(540,560) scale(${back(p)})"><circle r="110" fill="${col}" ${ol(9)}/><text y="52" font-family="Inter" font-weight="900" font-size="150" fill="#fff" text-anchor="middle" stroke="${P.navy}" stroke-width="10" paint-order="stroke">${n}</text></g>`;}
+function maleta(x,y,k,abre){let g=`<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)">`;
+  g+=`<rect x="-210" y="-250" width="420" height="250" rx="30" fill="#8A5A3B" ${ol(7)}/><path d="M-210,-170 H210 M-210,-90 H210" stroke="#6E4630" stroke-width="10"/><rect x="-40" y="-290" width="80" height="44" rx="14" fill="none" stroke="${P.navy}" stroke-width="12"/><circle cx="-150" cy="10" r="18" fill="${P.navy}"/><circle cx="150" cy="10" r="18" fill="${P.navy}"/>`;
+  g+=`<g transform="rotate(${-abre*24},-210,-250)"><rect x="-216" y="-282" width="432" height="40" rx="16" fill="#9C6A48" ${ol(7)}/></g>`;return g+`</g>`;}
+function bolsaCerrada(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><path d="M-130,0 C-160,-120 -120,-240 -60,-270 L60,-270 C120,-240 160,-120 130,0 Z" fill="#7A8C99" ${ol(7)}/><path d="M-60,-270 Q0,-320 60,-270" stroke="${P.navy}" stroke-width="12" fill="none"/><path d="M-70,-290 l140,0" stroke="#C2243A" stroke-width="14" stroke-linecap="round"/></g>`;}
+function guacal(x,y,k,o={}){let g=`<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)">`;
+  g+=`<rect x="-300" y="-340" width="600" height="340" rx="46" fill="#E9E4D8" ${ol(8)}/><rect x="-300" y="-190" width="600" height="20" fill="#CFC8B8"/>`;
+  for(let i=0;i<6;i++)g+=`<rect x="${-250+i*62}" y="-300" width="34" height="90" rx="16" fill="#3C4A56"/>`;
+  g+=`<rect x="-120" y="-400" width="240" height="56" rx="24" fill="none" stroke="${P.navy}" stroke-width="16"/>`;
+  if(o.inside)g+=o.inside;
+  g+=`<rect x="150" y="-300" width="130" height="270" rx="18" fill="none" stroke="#5A6670" stroke-width="12"/>`;
+  for(let i=0;i<4;i++)g+=`<path d="M${170+i*30},-296 V-34" stroke="#5A6670" stroke-width="8"/>`;
+  return g+`</g>`;}
+function bus(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><rect x="-230" y="-200" width="460" height="170" rx="30" fill="#2F8F8D" ${ol(7)}/>${[0,1,2,3].map(i=>`<rect x="${-200+i*100}" y="-176" width="80" height="64" rx="10" fill="#BFE6F2" ${ol(4)}/>`).join('')}<rect x="-230" y="-90" width="460" height="18" fill="#FFD25A"/><circle cx="-130" cy="-24" r="36" fill="${P.navy}"/><circle cx="130" cy="-24" r="36" fill="${P.navy}"/></g>`;}
+function avion(x,y,k){return `<g transform="translate(${x},${y}) scale(${k}) rotate(-10)" filter="url(#wob)"><path d="M-230,0 C-230,-40 180,-50 230,-10 C240,0 230,20 200,22 L-200,30 C-225,30 -230,15 -230,0 Z" fill="#F4F0E8" ${ol(7)}/><path d="M-30,-8 L-110,-130 L-60,-130 L70,-10 Z M-20,20 L-90,130 L-40,130 L60,20 Z M-200,0 L-250,-90 L-210,-90 L-160,-6 Z" fill="#4FA3E0" ${ol(6)}/>${[0,1,2,3,4].map(i=>`<circle cx="${-120+i*55}" cy="-12" r="10" fill="#4FA3E0"/>`).join('')}</g>`;}
+function burbuja(x,y,p,s){if(p<=0)return '';return `<g transform="translate(${x},${y}) scale(${back(p)})"><path d="M-250,-70 H250 Q280,-70 280,-40 V40 Q280,70 250,70 H-40 L-90,120 L-80,70 H-250 Q-280,70 -280,40 V-40 Q-280,-70 -250,-70 Z" fill="#fff" ${ol(6)}/><text y="22" font-family="Comic Neue" font-weight="700" font-size="58" fill="${P.navy}" text-anchor="middle">${s}</text></g>`;}
+function carne(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><rect x="-200" y="-120" width="400" height="250" rx="22" fill="#F7F3EA" ${ol(7)}/><rect x="-200" y="-120" width="400" height="60" rx="22" fill="#3FA65A"/><text x="0" y="-78" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#fff">CARNÉ DE VACUNACIÓN</text>${[0,1,2].map(i=>`<rect x="-170" y="${-40+i*50}" width="220" height="12" rx="6" fill="#C9C2B4"/><circle cx="${110+(i%2)*30}" cy="${-30+i*50}" r="22" fill="none" stroke="#3A6FA0" stroke-width="6"/><path d="M${98+(i%2)*30},${-30+i*50} l8,8 l14,-16" stroke="#3A6FA0" stroke-width="6" fill="none"/>`).join('')}</g>`;}
+function pastillas(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><g transform="rotate(-30)"><rect x="-90" y="-36" width="180" height="72" rx="36" fill="#fff" ${ol(6)}/><path d="M0,-36 V36" stroke="${P.navy}" stroke-width="6"/><path d="M-90,0 a36,36 0 0 1 36,-36 H0 V36 H-54 a36,36 0 0 1 -36,-36 Z" fill="#F25C54"/></g></g>`;}
+function botella(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><rect x="-50" y="-210" width="100" height="210" rx="26" fill="#8FD8FF" ${ol(6)}/><rect x="-26" y="-250" width="52" height="44" rx="8" fill="#4FA3E0" ${ol(5)}/><path d="M-30,-130 q30,16 60,0" stroke="#fff" stroke-width="8" fill="none"/></g>`;}
+function bolsaComida(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><path d="M-90,0 L-80,-220 L80,-220 L90,0 Z" fill="${P.terra}" ${ol(6)}/><path d="M-80,-220 L-60,-250 L60,-250 L80,-220" fill="#B5503F" ${ol(5)}/><circle cx="0" cy="-110" r="44" fill="${P.cream}" ${ol(4)}/>${paw(0,-110,0.9,P.terra)}</g>`;}
+function bolsitas(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><rect x="-80" y="-120" width="160" height="120" rx="20" fill="#7BD36A" ${ol(6)}/><circle cx="0" cy="-60" r="38" fill="#5BB34A" ${ol(4)}/><circle cx="0" cy="-60" r="12" fill="${P.navy}"/><path d="M80,-40 q50,10 40,60 l-50,0 Z" fill="#9BE38A" ${ol(5)}/></g>`;}
+function correa(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><path d="M-80,-200 C80,-220 100,-60 -20,-40 C-120,-20 -40,40 60,0" stroke="${P.navy}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-80,-200 C80,-220 100,-60 -20,-40 C-120,-20 -40,40 60,0" stroke="#C2243A" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="-80" cy="-200" r="30" fill="none" stroke="${P.navy}" stroke-width="12"/></g>`;}
+function placa(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><circle cy="-140" r="16" fill="none" stroke="#B0B0B8" stroke-width="8"/><path d="M0,-124 C-70,-124 -90,-60 -70,-20 C-50,20 -10,10 0,0 C10,10 50,20 70,-20 C90,-60 70,-124 0,-124 Z" fill="#FFD25A" ${ol(6)}/><path d="M-22,-74 q-6,26 18,40 l10,-10 -12,-12 -6,4 q-10,-8 -8,-18 l6,-4 -6,-14 Z" fill="${P.navy}"/></g>`;}
+function carro(x,y,k,o={}){let g=`<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)">`;
+  g+=`<path d="M-320,-60 L-300,-150 C-290,-170 -270,-180 -250,-180 L-170,-180 L-90,-290 C-80,-300 -60,-310 -40,-310 L160,-310 C190,-310 210,-300 230,-280 L310,-180 C330,-175 340,-160 340,-140 L340,-60 Z" fill="#C2243A" ${ol(8)}/>`;
+  g+=`<path d="M-60,-280 L-130,-185 L40,-185 L40,-280 Z M70,-280 L70,-185 L270,-185 L200,-280 Z" fill="#BFE6F2" ${ol(5)}/>`;
+  if(o.inside)g+=`<clipPath id="vent"><path d="M-60,-280 L-130,-185 L40,-185 L40,-280 Z M70,-280 L70,-185 L270,-185 L200,-280 Z"/></clipPath><g clip-path="url(#vent)">${o.inside}</g><path d="M-60,-280 L-130,-185 L40,-185 L40,-280 Z M70,-280 L70,-185 L270,-185 L200,-280 Z" fill="#BFE6F2" opacity=".25" ${ol(5)}/>`;
+  g+=`<circle cx="-190" cy="-50" r="64" fill="${P.navy}"/><circle cx="-190" cy="-50" r="26" fill="#B0B0B8"/><circle cx="210" cy="-50" r="64" fill="${P.navy}"/><circle cx="210" cy="-50" r="26" fill="#B0B0B8"/>`;
+  return g+`</g>`;}
+function sol(x,y,t,k=1){let g=`<g transform="translate(${x},${y}) scale(${k*(1+0.05*Math.sin(t*6))}) rotate(${t*20})">`;for(let i=0;i<12;i++)g+=`<path d="M0,-120 L18,-170 L-18,-170 Z" fill="#FFB43A" transform="rotate(${i*30})"/>`;return g+`<circle r="100" fill="#FFD25A" ${ol(6)}/></g>`;}
+function termometro(x,y,p,k=1){const h=40+p*200;return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#wob)"><rect x="-30" y="-300" width="60" height="300" rx="30" fill="#fff" ${ol(6)}/><circle cy="10" r="50" fill="#F25C54" ${ol(6)}/><rect x="-14" y="${-h}" width="28" height="${h}" rx="14" fill="#F25C54"/></g>`;}
+function veterinaria(x,y,k){return persona(x,y,k,{shirt:'#FFFFFF',skin:'#C98E68'});}
+function render(t){
+  let i=0;while(i<S.length-1&&t>=S[i+1])i++;const u=t-S[i];let g='';
+  if(i===0){ // gancho: Bartolo en la maleta, como en la novela... y ¡ESO NO!
+    g+=`<rect width="1080" height="1920" fill="#3A2F4A"/><circle cx="540" cy="1250" r="${520+20*(1-beat(t))}" fill="#4A3D5E"/>`;
+    const no=at(4.2);
+    g+=txt('En la',540,560,seg(u,0.05,0.35),{size:70,col:P.cream})+txt('BARTONOVELA...',540,680,seg(u,0.25,0.6),{size:96,col:'#FFD25A'});
+    const pk=Math.min(1,seg(t,at(1.1),at(1.7)));
+    g+=`<g transform="translate(560,${1500-pk*190})">${bartolo(0,0,1.0,{expr:t<no?'happy':'worried',noBag:true})}</g>`+maleta(540,1640,1.35,0.55+0.1*Math.sin(t*8)*(t<no?1:0));
+    g+=txt('viajó en una maleta',540,820,seg(t,at(2.2),at(2.6)),{size:76});
+    if(t>=no){const p=seg(t,no,no+0.3);g+=`<rect width="1080" height="1920" fill="#000" opacity="${0.4*p}"/><g transform="translate(540,1420)">${X(seg(t,no,no+0.35),260)}</g>`;
+      g+=txt('¡EN LA VIDA REAL,',540,1000,p,{size:76,col:'#fff',stroke:'#C2243A',sw:16,rot:-4})+txt('ESO NO!',540,1150,seg(t,no+0.15,no+0.45),{size:170,col:'#fff',stroke:'#C2243A',sw:22,rot:-6});}
+  } else if(i===1){ // toma nota
+    g+=`<rect width="1080" height="1920" fill="${P.teal}"/><circle cx="540" cy="1150" r="${520+20*(1-beat(t))}" fill="#3BA3A0"/>`;
+    g+=txt('¿Viajas con',540,620,seg(u,0.05,0.4),{size:96})+txt('tu mascota?',540,740,seg(u,0.3,0.65),{size:110,col:'#FFD25A'});
+    g+=txt('Toma nota',540,1000,seg(t,at(7.54),at(7.9)),{size:92,col:'#fff',stroke:P.terra,sw:14,rot:-4});
+    g+=`<ellipse cx="540" cy="1722" rx="170" ry="18" fill="#000" opacity=".25"/>`+bartolo(500,1716-land(t)*14,1.15,{expr:'happy'});
+  } else if(i===2){ // 1. nunca en maleta ni bolsa cerrada
+    g+=`<rect width="1080" height="1920" fill="#3A2F4A"/><circle cx="540" cy="1250" r="${520+20*(1-beat(t))}" fill="#4A3D5E"/>`+numero(1,seg(u,0,0.3),'#C2243A');
+    g+=txt('NUNCA en maleta',540,780,seg(t,at(9.18),at(9.5)),{size:84,col:'#fff'})+txt('ni bolsa cerrada',540,890,seg(t,at(10.4),at(10.8)),{size:84,col:'#FFD25A'});
+    const xp=seg(t,at(10.9),at(11.3));
+    g+=`<g transform="translate(330,1330)">${maleta(0,0,0.75,0)}<g transform="translate(0,-120)">${X(xp,170)}</g></g><g transform="translate(780,1330)">${bolsaCerrada(0,0,0.95)}<g transform="translate(0,-130)">${X(xp,170)}</g></g>`;
+    const R=[['Sin aire',11.84,1500],['Se calienta',12.78,1610],['Se lastima',13.88,1720]];
+    R.forEach(([l,a,y])=>{const p=seg(t,at(a),at(a)+0.3);if(p>0)g+=`<g transform="translate(540,${y}) scale(${back(p)})"><rect x="-260" y="-46" width="520" height="92" rx="26" fill="${P.terra}" ${ol(6)}/><text y="22" font-family="Comic Neue" font-weight="700" font-size="60" fill="#fff" text-anchor="middle">${l}</text></g>`;});
+  } else if(i===3){ // 2. guacal ventilado y de su tamaño
+    g+=`<rect width="1080" height="1920" fill="${P.teal}"/><circle cx="540" cy="1250" r="${520+20*(1-beat(t))}" fill="#3BA3A0"/>`+numero(2,seg(u,0,0.3),'#4CAF50');
+    g+=txt('Guacal ventilado',540,780,seg(t,at(16.3),at(16.7)),{size:86,col:'#fff'})+txt('y de su tamaño',540,890,seg(t,at(17.5),at(17.9)),{size:86,col:'#FFD25A'});
+    const st=t<at(19.6)?0:t<at(20.38)?1:2;
+    const inside=st===2?`<g transform="translate(-30,-30)">${canelaLie(0,0,0.85,{t})}</g>`:`<g transform="translate(${st===1?-20:-60},-30) scale(${st===1?-1:1},1)">${canela(0,0,0.85,{t,happy:true})}</g>`;
+    g+=guacal(540,1420,0.95,{inside});
+    const R=[['Pararse',18.82,190],['Darse vuelta',19.6,540],['Echarse',20.38,890]];
+    R.forEach(([l,a,x])=>{const p=seg(t,at(a),at(a)+0.3);if(p>0)g+=`<g transform="translate(${x},1600) scale(${back(p)})"><rect x="-155" y="-46" width="310" height="92" rx="26" fill="#fff" ${ol(6)}/><text y="20" font-family="Comic Neue" font-weight="700" font-size="${l.length>8?48:54}" fill="${P.navy}" text-anchor="middle">${l}</text></g>`+OK(x+115,1540,seg(t,at(a)+0.2,at(a)+0.5),0.6);});
+  } else if(i===4){ // 3. pregunta a la empresa de transporte
+    g+=`<rect width="1080" height="1920" fill="#4FA3E0"/><circle cx="540" cy="1250" r="${520+20*(1-beat(t))}" fill="#6AB6EA"/>`+numero(3,seg(u,0,0.3),'#E3A93B');
+    g+=txt('Pregunta antes',540,780,seg(t,at(21.94),at(22.3)),{size:90,col:'#fff'})+txt('a la empresa',540,890,seg(t,at(22.6),at(23.0)),{size:90,col:'#FFD25A'});
+    g+=bus(320,1500,0.85)+avion(770,1300,0.75);
+    g+=burbuja(560,1100,seg(t,at(23.9),at(24.3)),'¿Sus condiciones?');
+    g+=`<g transform="translate(860,1640)">${bartolo(0,0,0.8,{expr:'neutral'})}</g>`;
+  } else if(i===5){ // 4. veterinario antes del viaje
+    g+=consultorio()+`<rect x="660" y="540" width="300" height="240" fill="#DCEFEC"/><g transform="translate(900,1000) scale(.6)"><rect x="-90" y="-90" width="180" height="180" rx="20" fill="#fff" ${ol(6)}/><path d="M0,-55 V55 M-55,0 H55" stroke="${P.terra}" stroke-width="30" stroke-linecap="round"/></g>`+numero(4,seg(u,0,0.3),'#7A4E8E');
+    g+=txt('Visita al',540,780,seg(t,at(26.36),at(26.7)),{size:80,col:P.navy,stroke:'#fff'})+txt('veterinario',540,890,seg(t,at(27.16),at(27.5)),{size:96,col:'#7A4E8E',stroke:'#fff'});
+    g+=veterinaria(920,1640,1.55)+`<g>${bartolo(620,1262,0.9,{expr:'happy'})}</g>`;
+    const cp=seg(t,at(30.22),at(30.6));if(cp>0&&t<at(31.4))g+=`<g transform="translate(290,1130) scale(${back(cp)*0.75})">${carne(0,0,1)}</g>${OK(420,1000,seg(t,at(30.5),at(30.8)),0.8)}`;
+    if(t>=at(31.4)){const p=seg(t,at(31.86),at(32.2));g+=`<g transform="translate(290,1100) scale(${back(seg(t,at(31.4),at(31.8)))})">${pastillas(0,0,1.1)}${X(p,140)}</g>`+txt('Solo con indicación',540,1660,seg(t,at(32.48),at(32.8)),{size:62,col:'#fff'})+txt('del veterinario',540,1750,seg(t,at(32.7),at(33.0)),{size:62,col:'#FFD25A'});}
+  } else if(i===6){ // 5. empaca lo suyo
+    g+=`<rect width="1080" height="1920" fill="${P.terra}"/><circle cx="540" cy="1250" r="${520+25*(1-beat(t))}" fill="#D07563"/>`+numero(5,seg(u,0,0.3),'#2F8F8D');
+    g+=txt('Empaca lo suyo',540,790,seg(t,at(34.46),at(34.8)),{size:96,col:'#FFE7A8',sw:14});
+    const it=[[botella,'AGUA',35.6,250,1240,1],[bolsaComida,'SU COMIDA',36.48,540,1240,0.9],[bolsitas,'BOLSITAS',37.7,830,1240,1],[correa,'CORREA',38.7,360,1610,1],[placa,'PLACA',39.5,720,1610,1]];
+    it.forEach(([f,l,a,x,y,k])=>{const p=seg(t,at(a),at(a)+0.35);if(p>0)g+=`<g transform="translate(0,${(1-back(p))*300})" opacity="${Math.min(1,p*2)}">${f(x,y,k)}</g>`+txt(l,x,y+70,seg(t,at(a)+0.1,at(a)+0.4),{size:50,font:'Inter',w:900});});
+    if(t>=at(39.8))g+=txt('con tu número',720,1760,seg(t,at(39.8),at(40.1)),{size:48,col:'#FFE7A8'});
+  } else if(i===7){ // 6. nunca solo en un carro cerrado
+    g+=`<rect width="1080" height="1920" fill="#F2B45A"/><circle cx="540" cy="1250" r="${520+20*(1-beat(t))}" fill="#F7C873"/>`+numero(6,seg(u,0,0.3),'#C2243A');
+    g+=txt('NUNCA solo',540,780,seg(t,at(41.68),at(42.0)),{size:96,col:'#fff'})+txt('en un carro cerrado',540,890,seg(t,at(42.42),at(42.9)),{size:78,col:'#FFE7A8'});
+    g+=sol(880,1050,t,0.9)+termometro(170,1450,seg(t,at(41.0),at(43.6)),0.9);
+    const inside=`<g transform="translate(160,-90)">${maxAsustado(0,0,0.6,{shake:true,t})}</g>`;
+    g+=carro(560,1620,1.05,{inside});
+    g+=`<g transform="translate(560,1450)">${X(seg(t,at(42.94),at(43.3)),230)}</g>`;
+  } else { // cierre
+    g+=`<rect width="1080" height="1920" fill="${P.teal}"/><circle cx="540" cy="900" r="${560+25*(1-beat(t))}" fill="#3BA3A0"/>`+garland(-20,170,1100,170,40,t,24,0);
+    g+=txt('¿Te vas de viaje',540,300,seg(u,0.05,0.4),{size:76,col:P.cream})+txt('estas fiestas?',540,400,seg(u,0.3,0.65),{size:76,col:P.cream});
+    g+=txt('Pide su comida y premios',540,520,seg(t,at(45.66),at(46.0)),{size:62,col:'#FFD25A'})+txt('a domicilio',540,600,seg(t,at(46.66),at(47.0)),{size:62,col:'#FFD25A'});
+    g+=`<ellipse cx="560" cy="968" rx="165" ry="18" fill="#000" opacity=".25"/>`+bartolo(500,962-land(t)*14,1.05,{expr:'happy'})+bolsaComida(780,960,0.6);
+    const pr=seg(t,at(47.96),at(48.3));if(pr>0)g+=`<g transform="translate(540,1090) scale(${back(pr)}) rotate(-3)"><rect x="-430" y="-70" width="860" height="140" rx="34" fill="#FFD25A" ${ol(7)}/><text y="-8" font-family="Comic Neue" font-weight="700" font-size="44" fill="${P.navy}" text-anchor="middle">Primera compra:</text><text y="46" font-family="Comic Neue" font-weight="700" font-size="50" fill="#C2243A" text-anchor="middle">domicilio gratis + 5% de descuento</text></g>`;
+    g+=txt('Escríbenos por WhatsApp',540,1250,seg(t,at(51.42),at(51.8)),{size:62});
+    const p=back(seg(t,at(52.5),at(52.9)));g+=`<g transform="translate(540,1400) scale(${p})"><rect x="-430" y="-90" width="860" height="180" rx="40" fill="#fff" stroke="${P.navy}" stroke-width="8"/><text x="0" y="36" font-family="Inter" font-weight="800" font-size="104" fill="${P.terra}" text-anchor="middle">314 585 6688</text></g>`;
+    g+=`<text x="540" y="1590" font-family="Inter" font-weight="800" font-size="72" fill="${P.cream}" text-anchor="middle" opacity="${seg(t,at(56.46),at(56.8))}">patitas.win</text>`;
+    g+=txt('Bartolo Pet Shop Delivery',540,1720,seg(t,at(56.8),at(57.2)),{size:58,col:'#FFD25A'});
+  }
+  g+=(i>=1&&i<=7?subs(t):'')+barsC(i<8);
+  for(const c of S.slice(1)){const f=1-Math.abs(t-c)/0.1;if(f>0)g+=`<rect width="1080" height="1920" fill="#fff" opacity="${f*0.55}"/>`;}
+  if(DUR-t<0.5)g+=`<rect width="1080" height="1920" fill="#000" opacity="${1-(DUR-t)/0.5}"/>`;
+  document.getElementById('s').innerHTML=defs+DEFS_DIA+g;
+}
+window.render=render;render(parseFloat(new URLSearchParams(location.search).get('t'))||1);
+</script></body></html>
