@@ -4,7 +4,7 @@ Temporada 1 "De Sevilla a Bello". Publicación: martes 29 de diciembre. Duració
 
 En el capítulo 4 no hubo votos: se tomó la opción B (Teban muestra el carné de vacunas) con apoyo de la C (Max, Lila y Canela arman alboroto). No se menciona en el video. Sin votación en este capítulo.
 
-**Validación pendiente de Jovany:** "vacunas al día" y la condición de recoger lo que haga el perro (reglamento ficticio de doña Gloria, no norma legal verificada).
+**Validado por Jovany (29 dic):** "vacunas al día" y la condición de recoger lo que haga el perro (reglamento ficticio de doña Gloria, no norma legal verificada).
 
 | Toma | Personaje | Texto |
 |---|---|---|
@@ -16,19 +16,19 @@ En el capítulo 4 no hubo votos: se tomó la opción B (Teban muestra el carné 
 | porteria | Doña Gloria | Mmm... a ver, a ver... |
 | porteria | Doña Gloria | Bueno. Pero con correa en las zonas comunes... y lo que haga, lo recogen. |
 | porteria | Max | ¡Guau! ¡Guau! ¡Guau! |
-| porteria | Lila | ¡Miaaau! |
+| porteria | Lila | ¡Miau! |
 | porteria | Canela | ¡Guau! ¡Guau! |
 | porteria | Doña Gloria | Está bien... se queda. Pero lo tengo vigilado. |
 | porteria | Joaco | Sí, señora. Muchas gracias. |
 | zona | Narrador | A la mañana siguiente, Bartolo salió a conocer a sus nuevos vecinos. |
 | zona | Max | ¡Hola, nuevo! Yo soy Max. ¿Trajiste algo de comer? |
-| zona | Bartolo | Eh... no. Me llamo Bartolo. Vengo de Sevilla. |
+| zona | Bartolo | No... Me llamo Bartolo. Vengo de Sevilla. |
 | zona | Lila | Mucho gusto. Yo soy Lila... y en mi balcón no se sube nadie, ¿entendido? |
 | zona | Bartolo | Entendido, señora Lila. |
 | zona | Max | No le pare bolas, ella es así con todos. |
 | canela | Narrador | Y entonces... la vio. |
 | canela | Canela | Hola... ¿tú eres el nuevo? |
-| canela | Bartolo | Eh... yo... sí... Bar... Bartolo. Me llamo Bartolo. |
+| canela | Bartolo | Yo... sí... Bartolo... Me llamo Bartolo. |
 | canela | Canela | Bienvenido al conjunto, Bartolo. |
 | canela | Max | Uy... se enamoró. |
 | final | Narrador | Pero alguien más lo observaba todo... desde la ventana. |

@@ -122,7 +122,7 @@
    "who": "L",
    "a": 39.54,
    "d": 1.12,
-   "text": "¡Miaaau!",
+   "text": "¡Miau!",
    "shot": "porteria"
   },
   {
@@ -170,7 +170,7 @@
    "who": "B",
    "a": 59.74,
    "d": 3.22,
-   "text": "Eh... no. Me llamo Bartolo. Vengo de Sevilla.",
+   "text": "No... Me llamo Bartolo. Vengo de Sevilla.",
    "shot": "zona"
   },
   {
@@ -218,7 +218,7 @@
    "who": "B",
    "a": 83.72,
    "d": 3.72,
-   "text": "Eh... yo... sí... Bar... Bartolo. Me llamo Bartolo.",
+   "text": "Yo... sí... Bartolo... Me llamo Bartolo.",
    "shot": "canela"
   },
   {
@@ -313,7 +313,7 @@
    "who": "L",
    "a": 39.54,
    "d": 1.12,
-   "text": "¡Miaaau!"
+   "text": "¡Miau!"
   },
   {
    "who": "C",
@@ -349,7 +349,7 @@
    "who": "B",
    "a": 59.74,
    "d": 3.22,
-   "text": "Eh... no. Me llamo Bartolo. Vengo de Sevilla."
+   "text": "No... Me llamo Bartolo. Vengo de Sevilla."
   },
   {
    "who": "L",
@@ -385,7 +385,7 @@
    "who": "B",
    "a": 83.72,
    "d": 3.72,
-   "text": "Eh... yo... sí... Bar... Bartolo. Me llamo Bartolo."
+   "text": "Yo... sí... Bartolo... Me llamo Bartolo."
   },
   {
    "who": "C",

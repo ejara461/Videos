@@ -462,7 +462,7 @@ export class World {
         if (talking("M", t)) return cam(V(Z.x - 1.4, 0.55, Z.z + 4.4), V(Z.x - 0.6, 0.42, Z.z + 2.1), 40);
         if (talking("L", t)) return cam(V(Z.x + 0.6, 0.95, Z.z + 3.9), V(Z.x + 1.25, 0.8, Z.z + 0.9), 38);
         if (talking("B", t)) return cam(V(Z.x - 0.3, 0.6, Z.z + 4.3), V(Z.x + 0.2, 0.42, Z.z + 2.0), 40);
-        return cam(V(Z.x - 0.2, 1.0, Z.z + 5.6), V(Z.x + 0.2, 0.5, Z.z + 1.6), 44);
+        return cam(V(Z.x - 0.5, 1.0, Z.z + 5.8), V(Z.x - 0.15, 0.5, Z.z + 1.6), 46);
       }
       case "canela": {
         const n4 = lineOf("n4")!, c1 = lineOf("c1", "canela")!;
@@ -517,7 +517,7 @@ export class World {
       const anda = s.id === "zona" ? smoother(seg(u, 0.2, 3.5)) : 1;
       this.put("adulto", V(lerp(Z.x - 2.5, Z.x, anda), 0.1, Z.z + 2.0), cam, { face: enamorado ? face("B", "adulto_enamorado", "adulto_enamorado_habla") : face("B", "adulto", "adulto_habla"), hop: anda < 1 ? Math.abs(Math.sin(t * 9)) * 0.03 : bob("B") });
       if (!enGancho) this.put("max", V(Z.x - 0.75, 0.1, Z.z + 2.15), cam, { face: "max", hop: bob("M") + (talking("M", t) ? 0.02 : 0) });
-      if (!enGancho) this.put("lila", V(Z.x + 1.35, 0.66, Z.z + 0.75), cam, { face: talking("L", t) ? "lila_asco" : s.id === "zona" ? "lila" : "lila_feliz", hop: bob("L") });
+      if (!enGancho) this.put("lila", V(Z.x + (enCanela || fin ? 3.4 : 1.35), 0.66, Z.z + 0.75), cam, { face: talking("L", t) ? "lila_asco" : s.id === "zona" ? "lila" : "lila_feliz", hop: bob("L") });
       if (conCanela) this.put("canela", V(lerp(Z.x + 3.6, Z.x + 1.05, llegaC), 0.1, Z.z + 2.4), cam, { face: "canela_feliz", flip: true, hop: llegaC < 1 ? Math.abs(Math.sin(t * 9)) * 0.03 : bob("C") });
       if (fin) this.put("michi", V(Z.x + 3, 3.9, Z.z - 5.6), cam, { face: fin && tm > lineOf("n5")!.a + 1.2 ? "michi_asco" : "michi", scale: 1.6 });
     }
