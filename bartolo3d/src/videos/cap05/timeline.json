@@ -1,0 +1,513 @@
+{
+ "DUR": 110.51,
+ "shots": [
+  {
+   "id": "gancho",
+   "a": 0.0,
+   "b": 7.5
+  },
+  {
+   "id": "rebobina",
+   "a": 7.5,
+   "b": 11.01
+  },
+  {
+   "id": "anterior",
+   "a": 11.01,
+   "b": 20.19
+  },
+  {
+   "id": "titulo",
+   "a": 20.19,
+   "b": 23.19
+  },
+  {
+   "id": "porteria",
+   "a": 23.19,
+   "b": 50.6
+  },
+  {
+   "id": "zona",
+   "a": 50.6,
+   "b": 77.23
+  },
+  {
+   "id": "canela",
+   "a": 77.23,
+   "b": 94.4
+  },
+  {
+   "id": "final",
+   "a": 94.4,
+   "b": 100.9
+  },
+  {
+   "id": "continua",
+   "a": 100.9,
+   "b": 107.71
+  },
+  {
+   "id": "firma",
+   "a": 107.71,
+   "b": 110.51
+  }
+ ],
+ "lines": [
+  {
+   "k": "c1",
+   "who": "C",
+   "a": 1.6,
+   "d": 3.4,
+   "text": "Hola... ¿tú eres el nuevo?",
+   "shot": "gancho"
+  },
+  {
+   "k": "n1",
+   "who": "N",
+   "a": 7.7,
+   "d": 2.91,
+   "text": "Pero no nos adelantemos... volvamos a la portería.",
+   "shot": "rebobina"
+  },
+  {
+   "k": "n2",
+   "who": "N",
+   "a": 11.31,
+   "d": 4.93,
+   "text": "En el capítulo anterior, Bartolo llegó por fin a Bello... y doña Gloria lo vio.",
+   "shot": "anterior"
+  },
+  {
+   "k": "g0",
+   "who": "G",
+   "a": 16.64,
+   "d": 2.85,
+   "text": "¿Y ese perro? Aquí el reglamento es claro...",
+   "shot": "anterior"
+  },
+  {
+   "k": "t1",
+   "who": "T",
+   "a": 23.59,
+   "d": 4.36,
+   "text": "Todo en regla, doña Gloria. Aquí está su carné, con las vacunas al día.",
+   "shot": "porteria"
+  },
+  {
+   "k": "g1",
+   "who": "G",
+   "a": 28.25,
+   "d": 2.43,
+   "text": "Mmm... a ver, a ver...",
+   "shot": "porteria"
+  },
+  {
+   "k": "g2",
+   "who": "G",
+   "a": 30.98,
+   "d": 6.69,
+   "text": "Bueno. Pero con correa en las zonas comunes... y lo que haga, lo recogen.",
+   "shot": "porteria"
+  },
+  {
+   "k": "ma",
+   "who": "M",
+   "a": 37.97,
+   "d": 1.27,
+   "text": "¡Guau! ¡Guau! ¡Guau!",
+   "shot": "porteria"
+  },
+  {
+   "k": "la",
+   "who": "L",
+   "a": 39.54,
+   "d": 1.12,
+   "text": "¡Miaaau!",
+   "shot": "porteria"
+  },
+  {
+   "k": "ca",
+   "who": "C",
+   "a": 40.96,
+   "d": 1.53,
+   "text": "¡Guau! ¡Guau!",
+   "shot": "porteria"
+  },
+  {
+   "k": "g3",
+   "who": "G",
+   "a": 42.79,
+   "d": 4.56,
+   "text": "Está bien... se queda. Pero lo tengo vigilado.",
+   "shot": "porteria"
+  },
+  {
+   "k": "j1",
+   "who": "J",
+   "a": 47.65,
+   "d": 1.85,
+   "text": "Sí, señora. Muchas gracias.",
+   "shot": "porteria"
+  },
+  {
+   "k": "n3",
+   "who": "N",
+   "a": 51.0,
+   "d": 3.53,
+   "text": "A la mañana siguiente, Bartolo salió a conocer a sus nuevos vecinos.",
+   "shot": "zona"
+  },
+  {
+   "k": "m1",
+   "who": "M",
+   "a": 54.93,
+   "d": 4.51,
+   "text": "¡Hola, nuevo! Yo soy Max. ¿Trajiste algo de comer?",
+   "shot": "zona"
+  },
+  {
+   "k": "b1",
+   "who": "B",
+   "a": 59.74,
+   "d": 3.22,
+   "text": "Eh... no. Me llamo Bartolo. Vengo de Sevilla.",
+   "shot": "zona"
+  },
+  {
+   "k": "l1",
+   "who": "L",
+   "a": 63.26,
+   "d": 7.41,
+   "text": "Mucho gusto. Yo soy Lila... y en mi balcón no se sube nadie, ¿entendido?",
+   "shot": "zona"
+  },
+  {
+   "k": "b2",
+   "who": "B",
+   "a": 70.97,
+   "d": 1.43,
+   "text": "Entendido, señora Lila.",
+   "shot": "zona"
+  },
+  {
+   "k": "m2",
+   "who": "M",
+   "a": 72.7,
+   "d": 3.73,
+   "text": "No le pare bolas, ella es así con todos.",
+   "shot": "zona"
+  },
+  {
+   "k": "n4",
+   "who": "N",
+   "a": 77.63,
+   "d": 1.99,
+   "text": "Y entonces... la vio.",
+   "shot": "canela"
+  },
+  {
+   "k": "c1",
+   "who": "C",
+   "a": 80.02,
+   "d": 3.4,
+   "text": "Hola... ¿tú eres el nuevo?",
+   "shot": "canela"
+  },
+  {
+   "k": "b3",
+   "who": "B",
+   "a": 83.72,
+   "d": 3.72,
+   "text": "Eh... yo... sí... Bar... Bartolo. Me llamo Bartolo.",
+   "shot": "canela"
+  },
+  {
+   "k": "c2",
+   "who": "C",
+   "a": 87.74,
+   "d": 3.04,
+   "text": "Bienvenido al conjunto, Bartolo.",
+   "shot": "canela"
+  },
+  {
+   "k": "m3",
+   "who": "M",
+   "a": 91.08,
+   "d": 1.82,
+   "text": "Uy... se enamoró.",
+   "shot": "canela"
+  },
+  {
+   "k": "n5",
+   "who": "N",
+   "a": 94.7,
+   "d": 3.6,
+   "text": "Pero alguien más lo observaba todo... desde la ventana.",
+   "shot": "final"
+  },
+  {
+   "k": "n6",
+   "who": "N",
+   "a": 101.2,
+   "d": 4.61,
+   "text": "¿Tu mascota también se enamoró a primera vista? Cuéntanos en los comentarios.",
+   "shot": "continua"
+  }
+ ],
+ "subs": [
+  {
+   "who": "C",
+   "a": 1.6,
+   "d": 3.4,
+   "text": "Hola... ¿tú eres el nuevo?"
+  },
+  {
+   "who": "N",
+   "a": 7.7,
+   "d": 2.91,
+   "text": "Pero no nos adelantemos... volvamos a la portería."
+  },
+  {
+   "who": "N",
+   "a": 11.31,
+   "d": 3.62,
+   "text": "En el capítulo anterior, Bartolo llegó por fin a Bello..."
+  },
+  {
+   "who": "N",
+   "a": 14.98,
+   "d": 1.21,
+   "text": "y doña Gloria lo vio."
+  },
+  {
+   "who": "G",
+   "a": 16.64,
+   "d": 2.85,
+   "text": "¿Y ese perro? Aquí el reglamento es claro..."
+  },
+  {
+   "who": "T",
+   "a": 23.59,
+   "d": 4.36,
+   "text": "Todo en regla, doña Gloria. Aquí está su carné, con las vacunas al día."
+  },
+  {
+   "who": "G",
+   "a": 28.25,
+   "d": 2.43,
+   "text": "Mmm... a ver, a ver..."
+  },
+  {
+   "who": "G",
+   "a": 30.98,
+   "d": 6.69,
+   "text": "Bueno. Pero con correa en las zonas comunes... y lo que haga, lo recogen."
+  },
+  {
+   "who": "M",
+   "a": 37.97,
+   "d": 1.27,
+   "text": "¡Guau! ¡Guau! ¡Guau!"
+  },
+  {
+   "who": "L",
+   "a": 39.54,
+   "d": 1.12,
+   "text": "¡Miaaau!"
+  },
+  {
+   "who": "C",
+   "a": 40.96,
+   "d": 1.53,
+   "text": "¡Guau! ¡Guau!"
+  },
+  {
+   "who": "G",
+   "a": 42.79,
+   "d": 4.56,
+   "text": "Está bien... se queda. Pero lo tengo vigilado."
+  },
+  {
+   "who": "J",
+   "a": 47.65,
+   "d": 1.85,
+   "text": "Sí, señora. Muchas gracias."
+  },
+  {
+   "who": "N",
+   "a": 51.0,
+   "d": 3.53,
+   "text": "A la mañana siguiente, Bartolo salió a conocer a sus nuevos vecinos."
+  },
+  {
+   "who": "M",
+   "a": 54.93,
+   "d": 4.51,
+   "text": "¡Hola, nuevo! Yo soy Max. ¿Trajiste algo de comer?"
+  },
+  {
+   "who": "B",
+   "a": 59.74,
+   "d": 3.22,
+   "text": "Eh... no. Me llamo Bartolo. Vengo de Sevilla."
+  },
+  {
+   "who": "L",
+   "a": 63.26,
+   "d": 7.41,
+   "text": "Mucho gusto. Yo soy Lila... y en mi balcón no se sube nadie, ¿entendido?"
+  },
+  {
+   "who": "B",
+   "a": 70.97,
+   "d": 1.43,
+   "text": "Entendido, señora Lila."
+  },
+  {
+   "who": "M",
+   "a": 72.7,
+   "d": 3.73,
+   "text": "No le pare bolas, ella es así con todos."
+  },
+  {
+   "who": "N",
+   "a": 77.63,
+   "d": 1.99,
+   "text": "Y entonces... la vio."
+  },
+  {
+   "who": "C",
+   "a": 80.02,
+   "d": 3.4,
+   "text": "Hola... ¿tú eres el nuevo?"
+  },
+  {
+   "who": "B",
+   "a": 83.72,
+   "d": 3.72,
+   "text": "Eh... yo... sí... Bar... Bartolo. Me llamo Bartolo."
+  },
+  {
+   "who": "C",
+   "a": 87.74,
+   "d": 3.04,
+   "text": "Bienvenido al conjunto, Bartolo."
+  },
+  {
+   "who": "M",
+   "a": 91.08,
+   "d": 1.82,
+   "text": "Uy... se enamoró."
+  },
+  {
+   "who": "N",
+   "a": 94.7,
+   "d": 3.6,
+   "text": "Pero alguien más lo observaba todo... desde la ventana."
+  },
+  {
+   "who": "N",
+   "a": 101.2,
+   "d": 4.61,
+   "text": "¿Tu mascota también se enamoró a primera vista? Cuéntanos en los comentarios."
+  }
+ ],
+ "cuts": {
+  "c1": [
+   0,
+   3.4
+  ],
+  "n1": [
+   0.01,
+   2.92
+  ],
+  "n2": [
+   0.01,
+   4.94
+  ],
+  "g0": [
+   0.47,
+   3.32
+  ],
+  "t1": [
+   0,
+   4.36
+  ],
+  "g1": [
+   0.01,
+   2.44
+  ],
+  "g2": [
+   0.01,
+   6.7
+  ],
+  "ma": [
+   0.09,
+   1.36
+  ],
+  "la": [
+   0,
+   1.12
+  ],
+  "ca": [
+   0,
+   1.53
+  ],
+  "g3": [
+   0.03,
+   4.59
+  ],
+  "j1": [
+   0.01,
+   1.86
+  ],
+  "n3": [
+   0.21,
+   3.74
+  ],
+  "m1": [
+   0.01,
+   4.52
+  ],
+  "b1": [
+   0,
+   3.22
+  ],
+  "l1": [
+   0.01,
+   7.42
+  ],
+  "b2": [
+   0.01,
+   1.44
+  ],
+  "m2": [
+   0.01,
+   3.74
+  ],
+  "n4": [
+   0.01,
+   2.0
+  ],
+  "b3": [
+   0.03,
+   3.75
+  ],
+  "c2": [
+   0.01,
+   3.05
+  ],
+  "m3": [
+   0.01,
+   1.83
+  ],
+  "n5": [
+   0,
+   3.6
+  ],
+  "n6": [
+   0.01,
+   4.62
+  ]
+ }
+}
