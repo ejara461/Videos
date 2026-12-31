@@ -1,0 +1,445 @@
+{
+ "DUR": 95.65,
+ "shots": [
+  {
+   "id": "gancho",
+   "a": 0.0,
+   "b": 5.14
+  },
+  {
+   "id": "rebobina",
+   "a": 5.14,
+   "b": 8.86
+  },
+  {
+   "id": "anterior",
+   "a": 8.86,
+   "b": 17.13
+  },
+  {
+   "id": "titulo",
+   "a": 17.13,
+   "b": 20.13
+  },
+  {
+   "id": "problema",
+   "a": 20.13,
+   "b": 38.2
+  },
+  {
+   "id": "idea",
+   "a": 38.2,
+   "b": 50.29
+  },
+  {
+   "id": "montaje",
+   "a": 50.29,
+   "b": 55.98
+  },
+  {
+   "id": "entregas",
+   "a": 55.98,
+   "b": 66.1
+  },
+  {
+   "id": "final",
+   "a": 66.1,
+   "b": 73.01
+  },
+  {
+   "id": "continua",
+   "a": 73.01,
+   "b": 78.6
+  },
+  {
+   "id": "marca",
+   "a": 78.6,
+   "b": 92.85
+  },
+  {
+   "id": "firma",
+   "a": 92.85,
+   "b": 95.65
+  }
+ ],
+ "lines": [
+  {
+   "k": "t4",
+   "who": "T",
+   "a": 1.4,
+   "d": 2.44,
+   "text": "¡El pedido de Canela... desapareció!",
+   "shot": "gancho"
+  },
+  {
+   "k": "n1",
+   "who": "N",
+   "a": 5.34,
+   "d": 3.12,
+   "text": "Pero no nos adelantemos... volvamos al conjunto.",
+   "shot": "rebobina"
+  },
+  {
+   "k": "n2",
+   "who": "N",
+   "a": 9.16,
+   "d": 5.05,
+   "text": "En el capítulo anterior, Bartolo conoció a sus vecinos... y se enamoró de Canela.",
+   "shot": "anterior"
+  },
+  {
+   "k": "m0",
+   "who": "M",
+   "a": 14.61,
+   "d": 1.82,
+   "text": "Uy... se enamoró.",
+   "shot": "anterior"
+  },
+  {
+   "k": "n3",
+   "who": "N",
+   "a": 20.53,
+   "d": 3.99,
+   "text": "Era treinta y uno de diciembre, y en el conjunto todos andaban a las carreras.",
+   "shot": "problema"
+  },
+  {
+   "k": "d1",
+   "who": "D",
+   "a": 24.92,
+   "d": 3.1,
+   "text": "¡Ay, se me acabó la comida de Max y no alcanzo a ir a la tienda!",
+   "shot": "problema"
+  },
+  {
+   "k": "e1",
+   "who": "E",
+   "a": 28.32,
+   "d": 3.84,
+   "text": "Y yo con la cena, las visitas... y Canela sin su comida.",
+   "shot": "problema"
+  },
+  {
+   "k": "l1",
+   "who": "L",
+   "a": 32.46,
+   "d": 4.94,
+   "text": "¿Y mi arena qué? Esto es una emergencia.",
+   "shot": "problema"
+  },
+  {
+   "k": "j1",
+   "who": "J",
+   "a": 38.6,
+   "d": 1.66,
+   "text": "¿Y si se la llevamos a la casa?",
+   "shot": "idea"
+  },
+  {
+   "k": "t2",
+   "who": "T",
+   "a": 40.56,
+   "d": 2.46,
+   "text": "¡Eso! ¡A domicilio!",
+   "shot": "idea"
+  },
+  {
+   "k": "b1",
+   "who": "B",
+   "a": 43.32,
+   "d": 0.9,
+   "text": "¡Guau! ¡Guau!",
+   "shot": "idea"
+  },
+  {
+   "k": "j2",
+   "who": "J",
+   "a": 44.52,
+   "d": 4.87,
+   "text": "Anote, Teban: comida para Max, arena para Lila... y el pedido de Canela.",
+   "shot": "idea"
+  },
+  {
+   "k": "t3",
+   "who": "T",
+   "a": 50.69,
+   "d": 2.59,
+   "text": "Y usted, Bartolo... va a ser la imagen.",
+   "shot": "montaje"
+  },
+  {
+   "k": "m1",
+   "who": "M",
+   "a": 56.58,
+   "d": 4.09,
+   "text": "¡Por fin! ¡Comida!",
+   "shot": "entregas"
+  },
+  {
+   "k": "b2",
+   "who": "B",
+   "a": 60.97,
+   "d": 1.46,
+   "text": "A la orden, Max.",
+   "shot": "entregas"
+  },
+  {
+   "k": "l2",
+   "who": "L",
+   "a": 62.73,
+   "d": 2.27,
+   "text": "Mmm... aceptable.",
+   "shot": "entregas"
+  },
+  {
+   "k": "e2",
+   "who": "E",
+   "a": 67.3,
+   "d": 1.27,
+   "text": "¿Y el pedido de Canela?",
+   "shot": "final"
+  },
+  {
+   "k": "t4",
+   "who": "T",
+   "a": 68.87,
+   "d": 2.44,
+   "text": "¡El pedido de Canela... desapareció!",
+   "shot": "final"
+  },
+  {
+   "k": "n4",
+   "who": "N",
+   "a": 73.31,
+   "d": 3.69,
+   "text": "¿Quién se llevó el pedido de Canela? No te pierdas el próximo capítulo.",
+   "shot": "continua"
+  },
+  {
+   "k": "n5",
+   "who": "N",
+   "a": 79.0,
+   "d": 11.95,
+   "text": "Y así, en esta historia, nació Bartolo Pet Shop Delivery. Pide la comida y la arena de tu mascota a domicilio en Bello: en tu primera compra, domicilio gratis y cinco por ciento de descuento. ¡Feliz año nuevo!",
+   "shot": "marca"
+  }
+ ],
+ "subs": [
+  {
+   "who": "T",
+   "a": 1.4,
+   "d": 2.44,
+   "text": "¡El pedido de Canela... desapareció!"
+  },
+  {
+   "who": "N",
+   "a": 5.34,
+   "d": 3.12,
+   "text": "Pero no nos adelantemos... volvamos al conjunto."
+  },
+  {
+   "who": "N",
+   "a": 9.16,
+   "d": 5.05,
+   "text": "En el capítulo anterior, Bartolo conoció a sus vecinos... y se enamoró de Canela."
+  },
+  {
+   "who": "M",
+   "a": 14.61,
+   "d": 1.82,
+   "text": "Uy... se enamoró."
+  },
+  {
+   "who": "N",
+   "a": 20.53,
+   "d": 3.94,
+   "text": "Era treinta y uno de diciembre, y en el conjunto todos andaban a las carreras."
+  },
+  {
+   "who": "D",
+   "a": 24.92,
+   "d": 3.1,
+   "text": "¡Ay, se me acabó la comida de Max y no alcanzo a ir a la tienda!"
+  },
+  {
+   "who": "E",
+   "a": 28.32,
+   "d": 3.84,
+   "text": "Y yo con la cena, las visitas... y Canela sin su comida."
+  },
+  {
+   "who": "L",
+   "a": 32.46,
+   "d": 4.94,
+   "text": "¿Y mi arena qué? Esto es una emergencia."
+  },
+  {
+   "who": "J",
+   "a": 38.6,
+   "d": 1.66,
+   "text": "¿Y si se la llevamos a la casa?"
+  },
+  {
+   "who": "T",
+   "a": 40.56,
+   "d": 2.46,
+   "text": "¡Eso! ¡A domicilio!"
+  },
+  {
+   "who": "B",
+   "a": 43.32,
+   "d": 0.9,
+   "text": "¡Guau! ¡Guau!"
+  },
+  {
+   "who": "J",
+   "a": 44.52,
+   "d": 4.87,
+   "text": "Anote, Teban: comida para Max, arena para Lila... y el pedido de Canela."
+  },
+  {
+   "who": "T",
+   "a": 50.69,
+   "d": 2.59,
+   "text": "Y usted, Bartolo... va a ser la imagen."
+  },
+  {
+   "who": "M",
+   "a": 56.58,
+   "d": 4.09,
+   "text": "¡Por fin! ¡Comida!"
+  },
+  {
+   "who": "B",
+   "a": 60.97,
+   "d": 1.46,
+   "text": "A la orden, Max."
+  },
+  {
+   "who": "L",
+   "a": 62.73,
+   "d": 2.27,
+   "text": "Mmm... aceptable."
+  },
+  {
+   "who": "E",
+   "a": 67.3,
+   "d": 1.27,
+   "text": "¿Y el pedido de Canela?"
+  },
+  {
+   "who": "T",
+   "a": 68.87,
+   "d": 2.44,
+   "text": "¡El pedido de Canela... desapareció!"
+  },
+  {
+   "who": "N",
+   "a": 73.31,
+   "d": 3.69,
+   "text": "¿Quién se llevó el pedido de Canela? No te pierdas el próximo capítulo."
+  },
+  {
+   "who": "N",
+   "a": 79.0,
+   "d": 4.08,
+   "text": "Y así, en esta historia, nació Bartolo Pet Shop Delivery."
+  },
+  {
+   "who": "N",
+   "a": 83.13,
+   "d": 3.03,
+   "text": "Pide la comida y la arena de tu mascota a domicilio en Bello:"
+  },
+  {
+   "who": "N",
+   "a": 86.21,
+   "d": 3.95,
+   "text": "en tu primera compra, domicilio gratis y cinco por ciento de descuento."
+  },
+  {
+   "who": "N",
+   "a": 90.21,
+   "d": 0.69,
+   "text": "¡Feliz año nuevo!"
+  }
+ ],
+ "cuts": {
+  "t4": [
+   0.01,
+   2.45
+  ],
+  "n1": [
+   0,
+   3.12
+  ],
+  "n2": [
+   0.29,
+   5.34
+  ],
+  "m0": [
+   0.01,
+   1.83
+  ],
+  "n3": [
+   0.01,
+   4.0
+  ],
+  "d1": [
+   0,
+   3.1
+  ],
+  "e1": [
+   0,
+   3.84
+  ],
+  "l1": [
+   0,
+   4.94
+  ],
+  "j1": [
+   0,
+   1.66
+  ],
+  "t2": [
+   0,
+   2.46
+  ],
+  "b1": [
+   0,
+   0.9
+  ],
+  "j2": [
+   0.01,
+   4.88
+  ],
+  "t3": [
+   0.01,
+   2.6
+  ],
+  "m1": [
+   0.01,
+   4.1
+  ],
+  "b2": [
+   0.21,
+   1.67
+  ],
+  "l2": [
+   0.01,
+   2.28
+  ],
+  "e2": [
+   0.01,
+   1.28
+  ],
+  "n4": [
+   0.01,
+   3.7
+  ],
+  "n5": [
+   0.01,
+   11.96
+  ]
+ }
+}
